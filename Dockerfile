@@ -245,6 +245,12 @@ RUN git clone "$HASKELL_REPO" /src \
 
 WORKDIR /src
 
+# cabal solves every package in the project, including the HaskellR source
+# package, and inline-r asks pkg-config for libR even when its flag is off.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends r-base-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 # Disable inline-r (requires libR) and cert (requires extra deps) — not needed for benchmarks
 RUN sed -i 's/flags: +with-inline-r/flags: -with-inline-r/' cabal.project \
     && sed -i 's/flags: +with-cert/flags: -with-cert/' cabal.project
