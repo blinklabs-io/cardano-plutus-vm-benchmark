@@ -18,11 +18,12 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-import { createRequire } from "module";
+import uplcPackage from "@harmoniclabs/uplc";
+import plutusMachinePackage from "../dist/index.js";
 
-const require = createRequire(import.meta.url);
-const { UPLCDecoder, showUPLC } = require("@harmoniclabs/uplc");
-const { CEKError, Machine } = require("../dist/index.js");
+// Static imports, so `bun build --compile` bundles the packages into the executable.
+const { UPLCDecoder, showUPLC } = uplcPackage;
+const { CEKError, Machine } = plutusMachinePackage;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.BENCH_DATA ?? join(HERE, "plutus_use_cases");
@@ -34,8 +35,11 @@ const WARMUP = Number(process.env.BENCH_WARMUP ?? 5);
 const MIN_ITERATIONS = Number(process.env.BENCH_MIN_ITERS ?? 50);
 const TIME_BUDGET_NS = Number(process.env.BENCH_BUDGET_NS ?? 5e9);
 
-// The runner checks this line: the benchmark is meant to run on Bun.
-console.log(`PVB_RUNTIME: ${process.versions.bun ? `bun ${process.versions.bun}` : `node ${process.versions.node}`}`);
+// The runner checks this line: the benchmark is meant to run on Bun, either
+// interpreted from source or as the executable `bun build --compile --bytecode`
+// makes, whose entry point lives in Bun's embedded filesystem.
+const COMPILED = typeof Bun !== "undefined" && Bun.main.startsWith("/$bunfs/");
+console.log(`PVB_RUNTIME: ${process.versions.bun ? `bun ${process.versions.bun}${COMPILED ? " compiled" : ""}` : `node ${process.versions.node}`}`);
 
 if (!existsSync(DATA_DIR)) {
   console.error(`no benchmark data at ${DATA_DIR}`);

@@ -21,7 +21,7 @@ Both tiers include whatever per-run setup a VM performs for each evaluation (for
 | Julc | — | `CekJavaBenchmark.bench`; decoding is in `@Setup`, and each call prepares the program (builtin availability walk and cost model construction) |
 | Amaru UPLC | our harness | our harness, `PVB_TIER=eval` |
 | Aiken UPLC | our harness (`harness/aiken`): flat decode, conversion to named De Bruijn and evaluation, as aiken's own ledger path does | our harness, `PVB_TIER=eval`: each iteration evaluates a clone of the decoded program, made in Criterion's untimed setup |
-| Harmonic Labs plutus-machine | our harness | our harness, `PVB_TIER=eval` |
+| Harmonic Labs plutus-machine (Bun, and Bun AOT) | our harness | our harness, `PVB_TIER=eval` |
 | opshin | our script | our script, `PVB_TIER=eval` |
 | Chrysalis (JIT and AOT) | upstream `DecodeAndEval` | `Eval`, added by `harness/chrysalis/eval-tier.patch` |
 | blaze-plutus (Node / V8 and Bun / JavaScriptCore) | upstream bench | `PVB_TIER=eval`, added by `harness/blaze/pvb.patch` |
@@ -43,6 +43,8 @@ Each run records the label, commit and toolchain of every VM in `versions.csv`, 
 ## Runtimes
 
 blaze-plutus runs twice, on Node (V8) and on Bun (JavaScriptCore). The Bun row runs `bun --bun run vitest`: vitest's command starts with `#!/usr/bin/env node`, and without `--bun` Bun hands it to Node. `harness/blaze/pvb.patch` makes the benchmark print the runtime that runs it, and each blaze runner fails if it is not the expected one.
+
+plutus-machine runs twice on Bun, from source and as the executable `bun build --compile --bytecode` makes from the same `bench.mjs`. The executable embeds the program, its packages, their precompiled bytecode and the Bun runtime, so it starts without parsing or compiling the JavaScript; JavaScriptCore still tiers hot code up at run time, and the timed loop runs after warmup, so the two rows are expected to differ little in steady state. Each runner checks the `PVB_RUNTIME` line the benchmark prints and fails if the run was not the one it asked for: the source row must report plain `bun`, and the AOT row `bun ... compiled`.
 
 ## Test Data
 
@@ -88,7 +90,7 @@ Each VM uses its own benchmark framework rather than a uniform harness:
 | Chrysalis | BenchmarkDotNet (`--job short`) | 3 iterations | 3 | Auto |
 | Amaru UPLC | Repository Criterion.rs adapter | Automatic (warmup phase) | Auto | Auto |
 | Aiken UPLC | Repository Criterion.rs adapter | Automatic (warmup phase) | Auto | Auto |
-| Harmonic Labs plutus-machine | Repository adapter on Bun | 5 iterations | 50 | 5s |
+| Harmonic Labs plutus-machine (Bun, Bun AOT) | Repository adapter on Bun | 5 iterations | 50 | 5s |
 | Plutigo | Go testing.B | Automatic (b.N scaling) | Auto | 5s |
 | blaze-plutus | Vitest bench | Automatic | Auto | Auto |
 | Plutuz | Custom | 5 iterations | 50 | 5s |

@@ -384,6 +384,10 @@ COPY --from=build-aiken /aiken-bench-bin /bench/aiken/bin/aiken-bench
 
 # Harmonic Labs plutus-machine: released package and its native benchmark
 COPY --from=build-plutus-machine /src /bench/plutus-machine
+# The same benchmark as an executable with its bytecode precompiled, for the
+# plutus-machine-aot row.
+RUN cd /bench/plutus-machine \
+    && bun build --compile --bytecode bench/bench.mjs --outfile bench/bench-aot
 
 # Plutigo: compiled test binary
 COPY --from=build-plutigo /plutigo-bench /bench/plutigo/plutigo-bench

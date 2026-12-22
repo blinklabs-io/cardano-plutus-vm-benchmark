@@ -22,8 +22,8 @@ run_tier() {
     local native_json="$BENCH_DIR/bench/results/plutus_use_cases${suffix}.json"
 
     BENCH_DATA="$DATA_DIR" PVB_TIER="$tier" bun "$BENCH_DIR/bench/bench.mjs" 2>&1 | tee "$raw_log"
-    if ! grep -q "PVB_RUNTIME: bun " "$raw_log"; then
-        echo "ERROR: plutus-machine did not run on bun: $(grep -o 'PVB_RUNTIME: .*' "$raw_log" | head -1)" >&2
+    if ! grep -Eq "PVB_RUNTIME: bun [0-9.]+$" "$raw_log"; then
+        echo "ERROR: plutus-machine did not run from source on bun: $(grep -o 'PVB_RUNTIME: .*' "$raw_log" | head -1)" >&2
         # Status 3 tells run-all.sh to abort rather than report this run.
         exit 3
     fi
