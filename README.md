@@ -9,6 +9,8 @@ This version is maintained by [Blink Labs](https://blinklabs.io). It continues t
 ## Latest Results (2026-12-22)
 
 > System: Intel Core i7-6700 @ 3.40 GHz, 8 logical cores, 15 GiB RAM, Linux kernel 6.8.0-155-generic
+>
+> The OpShin rows were measured separately, after the other VMs, on an amd64 host and not on the system above, with CPython 3.14 (the build default). That host's CPU model, kernel and exact Python version were not recorded; see each run's `environment.txt`.
 
 Each VM was built from the newest code on its default branch, or its newest published package (see [`versions.csv`](results/2026-12-22/versions.csv)). Each corpus and each tier is ranked separately; lower is better. The [page](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/) switches between them and lists every program measured.
 
