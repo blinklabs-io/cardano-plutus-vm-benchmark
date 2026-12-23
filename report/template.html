@@ -200,7 +200,7 @@
   </header>
 
   <h1>Cardano Plutus VM Benchmark</h1>
-  <p class="lede">How fast each Untyped Plutus Core evaluator runs real Cardano contracts: every VM, the same programs, one machine.</p>
+  <p class="lede">How fast each Untyped Plutus Core evaluator runs real Cardano contracts: every VM, the same programs, on one machine except where a run says otherwise.</p>
   <p class="lineage">Maintained by <a href="https://blinklabs.io">Blink Labs</a>, continuing the <a href="https://github.com/SAIB-Inc/cardano-plutus-vm-benchmark">original benchmark by SAIB Inc.</a> Each VM is built from the newest code on its default branch.</p>
 
   <div class="controls">
@@ -483,6 +483,9 @@ const env = {};
 const cpu = (env.cpu || '').replace(/\(R\)|\(TM\)| CPU/g, '').replace(/\s*\((x86_64|aarch64|arm64)\)/, '').replace(/\s+/g, ' ').trim();
 document.getElementById('machine-note').textContent = 'Measured on ' + run.date +
   (cpu ? ', on an ' + cpu + ' with ' + (env.cores || '?') + ' cores and ' + (env.memory || '?').replace(/Gi$/, ' GiB') + ' of memory' : '') + '.';
+if (env.opshin) {
+  document.getElementById('machine-note').textContent += ' The OpShin rows were measured separately, after the other VMs, on an amd64 host that was not this machine; that host\'s CPU model, kernel and Python version were not recorded.';
+}
 // Link a VM's source: its commit on GitHub, or its repository or package
 // page. Only http(s) URLs are linked; anything else is shown as text.
 function sourceLink(repo, revision) {
