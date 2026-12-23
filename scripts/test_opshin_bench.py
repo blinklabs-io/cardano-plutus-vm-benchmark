@@ -50,6 +50,11 @@ class LargeStackTests(unittest.TestCase):
             opshin_bench.run_with_large_stack(lambda: int("x"))
         self.assertEqual(sys.getrecursionlimit(), before)
 
+    def test_worker_is_a_daemon_thread(self):
+        # An interrupt of the caller's join() must not leave a non-daemon
+        # worker running past the restored recursion limit.
+        self.assertTrue(opshin_bench.run_with_large_stack(lambda: threading.current_thread().daemon))
+
     def test_propagates_exit_status_and_errors(self):
         with self.assertRaises(SystemExit) as raised:
             opshin_bench.run_with_large_stack(lambda: sys.exit(1))

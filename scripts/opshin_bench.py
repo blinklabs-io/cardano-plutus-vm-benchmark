@@ -56,7 +56,9 @@ def run_with_large_stack(fn):
     try:
         sys.setrecursionlimit(RECURSION_LIMIT)
         threading.stack_size(STACK_BYTES)
-        thread = threading.Thread(target=target)
+        # A daemon thread ends with the main thread, so an interrupt of join()
+        # does not leave a worker running past the restored recursion limit.
+        thread = threading.Thread(target=target, daemon=True)
         thread.start()
         thread.join()
     finally:
