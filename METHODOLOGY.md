@@ -46,6 +46,8 @@ blaze-plutus runs twice, on Node (V8) and on Bun (JavaScriptCore). The Bun row r
 
 plutus-machine runs twice on Bun, from source and as the executable `bun build --compile --bytecode` makes from the same `bench.mjs`. The executable embeds the program, its packages, their precompiled bytecode and the Bun runtime, so it starts without parsing or compiling the JavaScript; JavaScriptCore still tiers hot code up at run time, and the timed loop runs after warmup, so the two rows are expected to differ little in steady state. Each runner checks the `PVB_RUNTIME` line the benchmark prints and fails if the run was not the one it asked for: the source row must report plain `bun`, and the AOT row `bun ... compiled`.
 
+opshin runs on CPython 3.14. OpShin's decoder and machine are recursive, so `scripts/opshin_bench.py` raises the recursion limit to 1,000,000 and runs the whole benchmark, decoding and evaluation, on a thread with a 512 MiB stack; CPython's default limit of 1000 failed 19 of the 89 plutus-use-cases programs and 23 of the 102 mainnet programs for that reason alone. The script prints the exception behind every failed program. The failures that remain are limits of the VM: its `case` accepts only constructors (OpShin/uplc#55; the coop and guardrail programs), and one mainnet program passes a builtin an argument whose memory cost the machine cannot size.
+
 ## Test Data
 
 89 flat-encoded Plutus smart contract scripts from the `plutus-use-cases` test suite. These are real-world contracts covering:
