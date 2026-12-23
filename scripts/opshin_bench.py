@@ -51,14 +51,17 @@ def run_with_large_stack(fn):
         except BaseException as exc:  # re-raised on the calling thread
             outcome["error"] = exc
 
-    sys.setrecursionlimit(RECURSION_LIMIT)
-    previous = threading.stack_size(STACK_BYTES)
+    previous_limit = sys.getrecursionlimit()
+    previous_stack = threading.stack_size()
     try:
+        sys.setrecursionlimit(RECURSION_LIMIT)
+        threading.stack_size(STACK_BYTES)
         thread = threading.Thread(target=target)
         thread.start()
         thread.join()
     finally:
-        threading.stack_size(previous)
+        threading.stack_size(previous_stack)
+        sys.setrecursionlimit(previous_limit)
     if "error" in outcome:
         raise outcome["error"]
     return outcome.get("value")

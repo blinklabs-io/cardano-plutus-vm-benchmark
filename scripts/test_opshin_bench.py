@@ -39,6 +39,17 @@ class LargeStackTests(unittest.TestCase):
         self.assertNotEqual(ident, threading.main_thread().ident)
         self.assertEqual(threading.stack_size(), before)
 
+    def test_raises_the_recursion_limit_only_for_the_call(self):
+        self.addCleanup(sys.setrecursionlimit, sys.getrecursionlimit())
+        sys.setrecursionlimit(1000)
+        before = sys.getrecursionlimit()
+        inside = opshin_bench.run_with_large_stack(sys.getrecursionlimit)
+        self.assertEqual(inside, opshin_bench.RECURSION_LIMIT)
+        self.assertEqual(sys.getrecursionlimit(), before)
+        with self.assertRaises(ValueError):
+            opshin_bench.run_with_large_stack(lambda: int("x"))
+        self.assertEqual(sys.getrecursionlimit(), before)
+
     def test_propagates_exit_status_and_errors(self):
         with self.assertRaises(SystemExit) as raised:
             opshin_bench.run_with_large_stack(lambda: sys.exit(1))
