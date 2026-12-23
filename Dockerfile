@@ -12,10 +12,10 @@ ARG DOTNET_VERSION=10.0
 ARG AMARU_UPLC_RUST_VERSION=1.97
 ARG AIKEN_RUST_VERSION=1.97
 ARG GO_VERSION=1.27.3
-ARG BUN_VERSION=1.3.10
+ARG BUN_VERSION=1.5.0
 ARG PYTHON_VERSION=3.14
-ARG JDK_VERSION=21
-ARG NODE_MAJOR=22
+ARG JDK_VERSION=25
+ARG NODE_MAJOR=24
 
 # =============================================================================
 # Build stage: Chrysalis (.NET / BenchmarkDotNet)
@@ -429,7 +429,7 @@ RUN ln -sf /opt/sbt/bin/sbt /usr/local/bin/sbt
 # Julc: fat JMH benchmark JAR (no sbt/gradle needed at runtime)
 COPY --from=build-julc /src/julc-benchmark/build/libs/*-jmh.jar /bench/julc/julc-benchmark-jmh.jar
 
-# Install JDK 21 (full JDK: sbt recompiles Scalus Java sources with --release 11) for Scalus + GHC runtime deps for Haskell + libssl runtime for llvm-uplc
+# Install the JDK (full JDK: sbt recompiles Scalus Java sources with --release 11) for Scalus + GHC runtime deps for Haskell + libssl runtime for llvm-uplc
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openjdk-${JDK_VERSION}-jdk-headless \
     libgmp10 libsodium-dev libsecp256k1-dev libstdc++6 libssl3t64 \
