@@ -23,6 +23,36 @@ class RuntimeLabelTest(unittest.TestCase):
         self.assertIn("Node.js", self.label({}))
 
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class VersionRowTest(unittest.TestCase):
+    """versions.csv is read by csv.DictReader and by the page's comma splitter."""
+
+    def test_script_rows_match_header_width(self):
+        script = (REPO_ROOT / "scripts" / "run-all.sh").read_text()
+        default_vms = script.split('VMS="${BENCH_VMS:-', 1)[1].split("}", 1)[0].split(",")
+        start = script.index("version_row() {")
+        end = script.index("\n}\n", start) + 3
+        program = "bun() { echo 1.5.0; }\n" + script[start:end]
+        for vm in default_vms:
+            with self.subTest(vm=vm):
+                out = subprocess.run(
+                    ["bash", "-c", program + f'\nversion_row "{vm}"'],
+                    check=True, capture_output=True, text=True,
+                ).stdout
+                self.assertEqual(5, len(next(csv.reader([out]))), out)
+                self.assertEqual(5, len(out.strip().split(",")), out)
+
+    def test_committed_rows_match_header_width(self):
+        for path in sorted((REPO_ROOT / "results").glob("*/versions.csv")):
+            with self.subTest(path=path.parent.name):
+                rows = path.read_text().splitlines()
+                width = len(rows[0].split(","))
+                for row in rows[1:]:
+                    self.assertEqual(width, len(row.split(",")), row)
+
+
 class TransactionRankingTest(unittest.TestCase):
     def test_partial_transaction_is_excluded(self):
         complete_tx = "a" * 64

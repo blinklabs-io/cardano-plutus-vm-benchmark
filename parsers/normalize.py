@@ -21,6 +21,7 @@ VMS = [
     "amaru-uplc",
     "aiken",
     "plutus-machine",
+    "plutus-machine-aot",
     "plutigo",
     "blaze-jsc",
     "blaze-v8",

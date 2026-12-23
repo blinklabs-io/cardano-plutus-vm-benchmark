@@ -4,11 +4,11 @@
 import json
 import sys
 
-VM_NAME = "plutus-machine"
+DEFAULT_VM_NAME = "plutus-machine"
 HEADER = "vm,script,mean_ns,median_ns,min_ns,max_ns,stddev_ns,iterations"
 
 
-def parse(json_path: str) -> None:
+def parse(json_path: str, vm_name: str = DEFAULT_VM_NAME) -> None:
     print(HEADER)
 
     with open(json_path) as f:
@@ -16,7 +16,7 @@ def parse(json_path: str) -> None:
 
     for bench in data.get("benchmarks", []):
         print(
-            f"{VM_NAME},{bench['name']},"
+            f"{vm_name},{bench['name']},"
             f"{bench['mean_ns']},"
             f"{bench['median_ns']},"
             f"{bench['min_ns']},"
@@ -27,7 +27,7 @@ def parse(json_path: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print(f"Usage: {sys.argv[0]} <plutus-machine-raw.json>", file=sys.stderr)
+    if len(sys.argv) not in (2, 3):
+        print(f"Usage: {sys.argv[0]} <plutus-machine-raw.json> [vm-name]", file=sys.stderr)
         sys.exit(1)
-    parse(sys.argv[1])
+    parse(*sys.argv[1:])

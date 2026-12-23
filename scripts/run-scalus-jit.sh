@@ -22,7 +22,7 @@ FILE_LIST=$(ls bench/src/main/resources/data/*.flat | xargs -I{} basename {} | p
 # on every run, and a bench target left by an earlier run in this container
 # can make packaging look for generated class files that no longer exist
 # (FileNotFoundException under jmh_generated).
-sbt "bench/clean" "bench/Jmh/run -i 3 -wi 1 -w 5s -r 5s -f 1 -t 1 -rff $RUN_DIR/scalus-jit-jmh.csv -p file=$FILE_LIST .*JITBenchmark" \
+sbt "bench/clean; bench/Jmh/run -i 3 -wi 1 -w 5s -r 5s -f 1 -t 1 -rff $RUN_DIR/scalus-jit-jmh.csv -p file=$FILE_LIST .*JITBenchmark" \
     2>&1 | tee "$RUN_DIR/scalus-jit-raw.log"
 
 # Decoding and JIT compilation happen in @Setup: eval tier

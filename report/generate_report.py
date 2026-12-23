@@ -14,7 +14,7 @@ VM_ORDER = [
     "haskell", "scalus-jit", "scalus-cek",
     "julc-java",
     "llvm-uplc-jit",
-    "amaru-uplc", "aiken", "plutus-machine",
+    "amaru-uplc", "aiken", "plutus-machine", "plutus-machine-aot",
     "plutuz", "chrysalis", "chrysalis-aot",
     "plutigo", "blaze-jsc", "blaze-v8", "opshin",
 ]
@@ -22,6 +22,7 @@ VM_LABELS = {
     "amaru-uplc": "Amaru UPLC CEK (Rust)",
     "aiken": "Aiken UPLC CEK (Rust)",
     "plutus-machine": "Harmonic Labs plutus-machine CEK (TypeScript / Node.js)",
+    "plutus-machine-aot": "Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)",
     "plutuz": "Plutuz CEK (Zig)",
     "chrysalis": "Chrysalis CEK (C# / .NET)",
     "chrysalis-aot": "Chrysalis CEK (C# / .NET AOT)",
