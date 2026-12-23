@@ -2,7 +2,7 @@
 
 Reproducible, cross-language benchmark suite for Plutus (UPLC) virtual machine implementations.
 
-Builds 12 VMs from source or released packages inside Docker, runs each VM's benchmark framework, and generates a unified comparison report. [View full results](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/)
+Builds 13 VMs from source or released packages inside Docker, runs each VM's benchmark framework, and generates a unified comparison report. [View full results](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/)
 
 This version is maintained by [Blink Labs](https://blinklabs.io). It continues the [original benchmark by SAIB Inc.](https://github.com/SAIB-Inc/cardano-plutus-vm-benchmark) and tracks the newest code of each VM rather than only its latest stable release (see [Updating VM Versions](#updating-vm-versions)).
 
@@ -102,7 +102,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 
 *OpShin fails 1 of the 102 scripts, which succeeded on mainnet (a builtin argument whose type has no memory-cost size in OpShin's machine, `NotImplementedError`); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-22-mainnet_recent/report.md`](results/2026-12-22-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-22-mainnet_recent/corpus.txt) lists the programs.*
 
-*Full tier: each iteration decodes the whole `.flat` file, including its Data arguments, and evaluates it. Eval tier: the program is decoded before timing; JIT VMs (Scalus JIT, llvm-uplc) and Julc appear here only (see [METHODOLOGY.md](METHODOLOGY.md#what-is-measured)). Scalus JIT's three-sample JMH intervals are wide, so its results are low confidence.*
+*Full tier: each iteration decodes the whole `.flat` file, including its Data arguments, and evaluates it. Eval tier: the program is decoded before timing; JIT VMs (Scalus JIT, llvm-uplc) and Julc appear here only; Bean appears in both tiers (see [METHODOLOGY.md](METHODOLOGY.md#what-is-measured)). Scalus JIT's three-sample JMH intervals are wide, so its results are low confidence.*
 
 ## VMs Benchmarked
 
@@ -119,6 +119,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **opshin-uplc** | Python | Custom | [OpShin/uplc](https://github.com/OpShin/uplc) |
 | **Scalus** | Scala / JVM | JMH | [scalus3/scalus](https://github.com/scalus3/scalus) |
 | **Julc** | Java | JMH (CEK) | [bloxbean/julc](https://github.com/bloxbean/julc) |
+| **Bean** | Java / JVM | JMH (CEK) | [zw3rk/bean](https://github.com/zw3rk/bean) (`plutus-uplc`) |
 | **llvm-uplc** | C++ / LLVM | Custom (`uplcbench`, JSON) | [SeungheonOh/llvm-uplc](https://github.com/SeungheonOh/llvm-uplc) |
 
 ## What's Measured

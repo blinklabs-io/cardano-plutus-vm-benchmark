@@ -16,6 +16,7 @@ ARG BUN_VERSION=1.5.0
 ARG PYTHON_VERSION=3.14
 ARG JDK_VERSION=25
 ARG NODE_MAJOR=24
+ARG GRADLE_VERSION=9.4.1
 
 # =============================================================================
 # Build stage: Chrysalis (.NET / BenchmarkDotNet)
@@ -227,6 +228,48 @@ WORKDIR /src
 # Build fat JMH benchmark JAR (includes all dependencies)
 RUN ./gradlew :julc-benchmark:jmhJar --no-daemon
 
+
+# =============================================================================
+# Build stage: Bean (Java / JVM / JMH)
+# =============================================================================
+# Bean ships no Gradle wrapper, so the pinned Gradle distribution is fetched
+# explicitly. The harness in harness/bean is added to the pinned checkout as
+# the bean-benchmark subproject and built into a fat JMH JAR; no Gradle is
+# needed at runtime. libblst is built the way bean's own nix pins build it
+# (supranational/blst v0.3.16, ./build.sh -shared) for the BLS12-381 builtins,
+# which Bean evaluates through the FFM bindings in crypto-ffi-sodium.
+FROM eclipse-temurin:${JDK_VERSION}-jdk-noble AS build-bean
+
+ARG BEAN_REPO
+ARG BEAN_SHA
+ARG GRADLE_VERSION
+
+RUN apt-get update \
+    && apt-get install -y git curl unzip gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o /tmp/gradle.zip \
+    && unzip -q /tmp/gradle.zip -d /opt \
+    && ln -s "/opt/gradle-${GRADLE_VERSION}/bin/gradle" /usr/local/bin/gradle \
+    && rm /tmp/gradle.zip
+ENV JDK25=${JAVA_HOME}
+
+RUN git clone https://github.com/supranational/blst.git /blst-src \
+    && cd /blst-src && git checkout v0.3.16 \
+    && CC=gcc ./build.sh -shared -D__BLST_PORTABLE__ \
+    && cp libblst.so /libblst.so
+
+RUN git clone "$BEAN_REPO" /src \
+    && cd /src && (git checkout "$BEAN_SHA" || (git fetch origin "$BEAN_SHA" && git checkout "$BEAN_SHA"))
+
+# Add the JMH harness as a subproject of the pinned checkout.
+COPY harness/bean /src/bean-benchmark
+RUN echo 'include("bean-benchmark")' >> /src/settings.gradle.kts
+
+WORKDIR /src
+RUN gradle :bean-benchmark:jmhJar --no-daemon \
+    && cp bean-benchmark/build/libs/*-jmh.jar /bean-benchmark-jmh.jar
+
 # =============================================================================
 # Build stage: plutus-core / Haskell (GHC / Criterion)
 # =============================================================================
@@ -428,6 +471,12 @@ RUN ln -sf /opt/sbt/bin/sbt /usr/local/bin/sbt
 
 # Julc: fat JMH benchmark JAR (no sbt/gradle needed at runtime)
 COPY --from=build-julc /src/julc-benchmark/build/libs/*-jmh.jar /bench/julc/julc-benchmark-jmh.jar
+
+# Bean: fat JMH benchmark JAR (no Gradle needed at runtime) + libblst for
+# its BLS12-381 builtins (FFM via crypto-ffi-sodium)
+COPY --from=build-bean /bean-benchmark-jmh.jar /bench/bean/bean-benchmark-jmh.jar
+COPY --from=build-bean /libblst.so /usr/local/lib/libblst.so
+RUN ldconfig
 
 # Install the JDK (full JDK: sbt recompiles Scalus Java sources with --release 11) for Scalus + GHC runtime deps for Haskell + libssl runtime for llvm-uplc
 RUN apt-get update && apt-get install -y --no-install-recommends \

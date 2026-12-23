@@ -19,6 +19,8 @@ BENCH_TO_VM = {
     "CekJVMBenchmark.benchEval": ("scalus-cek", "eval"),
     "JITBenchmark.benchJIT": ("scalus-jit", "eval"),
     "CekJavaBenchmark.bench": ("julc-java", "eval"),
+    "BeanCekBenchmark.bench": ("bean", "full"),
+    "BeanCekBenchmark.benchEval": ("bean", "eval"),
 }
 
 # Unit conversion to nanoseconds

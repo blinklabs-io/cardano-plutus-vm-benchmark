@@ -86,7 +86,7 @@ cat "$RUN_DIR/environment.txt"
 echo ""
 
 # Track which VMs to run (default: all)
-VMS="${BENCH_VMS:-chrysalis,chrysalis-aot,amaru-uplc,aiken,plutus-machine,plutus-machine-aot,plutigo,blaze-jsc,blaze-v8,plutuz,opshin,haskell,scalus-cek,scalus-jit,julc-java,llvm-uplc-jit}"
+VMS="${BENCH_VMS:-chrysalis,chrysalis-aot,amaru-uplc,aiken,plutus-machine,plutus-machine-aot,plutigo,blaze-jsc,blaze-v8,plutuz,opshin,haskell,scalus-cek,scalus-jit,julc-java,bean,llvm-uplc-jit}"
 
 # The Bun the runners execute, not the version the image was asked to install.
 installed_bun_version() {
@@ -111,6 +111,7 @@ version_row() {
         haskell) repo="${HASKELL_REPO:-}"; version="${HASKELL_VERSION:-}"; revision="${HASKELL_SHA:-}"; toolchain="GHC ${GHC_VERSION:-unknown}" ;;
         scalus-cek|scalus-jit) repo="${SCALUS_REPO:-}"; version="${SCALUS_VERSION:-}"; revision="${SCALUS_SHA:-}"; toolchain="JDK ${JDK_VERSION:-unknown} / Scala 3" ;;
         julc-java) repo="${JULC_REPO:-}"; version="${JULC_VERSION:-}"; revision="${JULC_SHA:-}"; toolchain="GraalVM ${JDK_SDK_VERSION:-unknown}" ;;
+        bean) repo="${BEAN_REPO:-}"; version="${BEAN_VERSION:-}"; revision="${BEAN_SHA:-}"; toolchain="JDK ${JDK_VERSION:-unknown}" ;;
         llvm-uplc-jit) repo="${LLVM_UPLC_REPO:-}"; version="${LLVM_UPLC_VERSION:-}"; revision="${LLVM_UPLC_SHA:-}"; toolchain="LLVM ${LLVM_VERSION:-unknown}" ;;
     esac
     if [[ -z "$version" || "$version" == "commit" ]]; then
