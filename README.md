@@ -9,6 +9,8 @@ This version is maintained by [Blink Labs](https://blinklabs.io). It continues t
 ## Latest Results (2026-12-22)
 
 > System: Intel Core i7-6700 @ 3.40 GHz, 8 logical cores, 15 GiB RAM, Linux kernel 6.8.0-155-generic
+>
+> The OpShin rows were measured separately, after the other VMs, on an amd64 host and not on the system above. That host's CPU model, kernel and Python version were not recorded; see each run's `environment.txt`.
 
 Each VM was built from the newest code on its default branch, or its newest published package (see [`versions.csv`](results/2026-12-22/versions.csv)). Each corpus and each tier is ranked separately; lower is better. The [page](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/) switches between them and lists every program measured.
 
@@ -30,7 +32,7 @@ Each VM was built from the newest code on its default branch, or its newest publ
 | **Aiken UPLC CEK (Rust)** | Rust | 2.92 ms | 8.28x |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.62 ms | 27.27x |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.93 ms | 28.14x |
-| **opshin CEK (Python / CPython)** | Python / CPython | 77.76 ms | 220.39x |
+| **opshin CEK (Python / CPython)** | Python / CPython | 161.49 ms | 457.66x |
 
 #### Eval tier: evaluate a decoded program
 
@@ -51,9 +53,9 @@ Each VM was built from the newest code on its default branch, or its newest publ
 | **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 1.78 ms | 10.91x |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 7.85 ms | 48.24x |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 8.50 ms | 52.22x |
-| **opshin CEK (Python / CPython)** | Python / CPython | 66.02 ms | 405.78x |
+| **opshin CEK (Python / CPython)** | Python / CPython | 138.04 ms | 848.50x |
 
-*OpShin fails 30 scripts and Julc fails 11; failures use the slowest successful time for that script in the geometric mean. See [`results/2026-12-22/report.md`](results/2026-12-22/report.md).*
+*OpShin fails 11 scripts (its `case` accepts only constructors, [OpShin/uplc#55](https://github.com/OpShin/uplc/issues/55)) and Julc fails 11; failures use the slowest successful time for that script in the geometric mean. See [`results/2026-12-22/report.md`](results/2026-12-22/report.md).*
 
 ### Mainnet validators: every script of 40 of 522 transactions, seed 1
 
@@ -75,7 +77,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **Aiken UPLC CEK (Rust)** | Rust | 3.87 ms | 11.39x | 0 |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.28 ms | 27.31x | 0 |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.63 ms | 28.33x | 0 |
-| **opshin CEK (Python / CPython)** | Python / CPython | 26.87 ms | 79.07x | 24 |
+| **opshin CEK (Python / CPython)** | Python / CPython | 132.97 ms | 391.28x | 1 |
 
 #### Eval tier: evaluate a decoded program
 
@@ -96,9 +98,9 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 981.89 us | 9.38x | 0 |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 6.45 ms | 61.64x | 0 |
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 6.54 ms | 62.51x | 0 |
-| **opshin CEK (Python / CPython)** | Python / CPython | 18.23 ms | 174.17x | 24 |
+| **opshin CEK (Python / CPython)** | Python / CPython | 89.00 ms | 850.33x | 1 |
 
-*OpShin fails 24 of the 102 scripts, each of which succeeded on mainnet; a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-22-mainnet_recent/report.md`](results/2026-12-22-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-22-mainnet_recent/corpus.txt) lists the programs.*
+*OpShin fails 1 of the 102 scripts, which succeeded on mainnet (a builtin argument whose type has no memory-cost size in OpShin's machine, `NotImplementedError`); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-22-mainnet_recent/report.md`](results/2026-12-22-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-22-mainnet_recent/corpus.txt) lists the programs.*
 
 *Full tier: each iteration decodes the whole `.flat` file, including its Data arguments, and evaluates it. Eval tier: the program is decoded before timing; JIT VMs (Scalus JIT, llvm-uplc) and Julc appear here only (see [METHODOLOGY.md](METHODOLOGY.md#what-is-measured)). Scalus JIT's three-sample JMH intervals are wide, so its results are low confidence.*
 

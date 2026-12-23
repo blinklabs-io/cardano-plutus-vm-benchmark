@@ -46,6 +46,8 @@ blaze-plutus runs twice, on Node (V8) and on Bun (JavaScriptCore). The Bun row r
 
 plutus-machine runs twice on Bun, from source and as the executable `bun build --compile --bytecode` makes from the same `bench.mjs`. The executable embeds the program, its packages, their precompiled bytecode and the Bun runtime, so it starts without parsing or compiling the JavaScript; JavaScriptCore still tiers hot code up at run time, and the timed loop runs after warmup, so the two rows are expected to differ little in steady state. Each runner checks the `PVB_RUNTIME` line the benchmark prints and fails if the run was not the one it asked for: the source row must report plain `bun`, and the AOT row `bun ... compiled`.
 
+opshin runs on CPython; the Python version of the host that measured the 12-22 rows was not recorded. OpShin's decoder and machine are recursive, so `scripts/opshin_bench.py` raises the recursion limit to 1,000,000 and runs the whole benchmark, decoding and evaluation, on a thread with a 512 MiB stack; CPython's default limit of 1000 failed 19 of the 89 plutus-use-cases programs and 23 of the 102 mainnet programs for that reason alone. The script prints the exception behind every failed program. The failures that remain are limits of the VM: its `case` accepts only constructors (OpShin/uplc#55; the coop and guardrail programs), and one mainnet program passes a builtin an argument whose memory cost the machine cannot size.
+
 ## Test Data
 
 89 flat-encoded Plutus smart contract scripts from the `plutus-use-cases` test suite. These are real-world contracts covering:
@@ -94,7 +96,7 @@ Each VM uses its own benchmark framework rather than a uniform harness:
 | Plutigo | Go testing.B | Automatic (b.N scaling) | Auto | 5s |
 | blaze-plutus | Vitest bench | Automatic | Auto | Auto |
 | Plutuz | Custom | 5 iterations | 50 | 5s |
-| opshin-uplc | Custom | 5 iterations | 50 | 5s |
+| opshin-uplc | Custom | 3 iterations | 20 | 2s |
 | llvm-uplc | Custom (`uplcbench`) | 5 iterations | 50 | 5s |
 | Scalus, Julc | JMH (`-wi 1 -i 3 -f 1`) | 1 iteration | 3 | 5s |
 
@@ -104,6 +106,7 @@ Each framework handles warmup, iteration count, and outlier detection using its 
 
 - **Same data**: all VMs decode the same 89 `.flat` files
 - **Same machine**: all VMs run inside a single Docker container (`ubuntu:24.04`, glibc)
+  - Exception: the OpShin rows in the 2026-12-22 runs were re-measured separately, after the other VMs, on an amd64 host, after the recursion-limit fix. Their `environment.txt` lists this; the host's CPU model, kernel and exact Python version were not recorded.
 - **Sequential execution**: VMs run one at a time to avoid CPU contention
 - **Pinned versions**: every VM is pinned to an exact source revision or package version in `.env`, moved to the newest by `scripts/update-pins.sh` (see [VM Versions](#vm-versions))
 - **Implementation-owned benchmark paths**: each VM uses its native benchmark when one is published. The Amaru adapter exercises the released crate through the same Criterion loop as its source benchmark. The plutus-machine adapter exercises the exact npm package used by Pebble, on Bun; the runner fails if the benchmark reports another runtime.
