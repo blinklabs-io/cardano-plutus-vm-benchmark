@@ -106,7 +106,7 @@ Each framework handles warmup, iteration count, and outlier detection using its 
 
 - **Same data**: all VMs decode the same 89 `.flat` files
 - **Same machine**: all VMs run inside a single Docker container (`ubuntu:24.04`, glibc)
-  - Exception: the OpShin rows in the 2026-12-22 runs were re-measured separately, after the other VMs, on an amd64 host (CPython 3.14, the build default), after the recursion-limit fix. Their `environment.txt` lists this; the host's CPU model, kernel and exact Python version were not recorded.
+  - Exception: the OpShin rows in the 2026-12-22 runs were re-measured separately, after the other VMs, on an amd64 host, after the recursion-limit fix. Their `environment.txt` lists this; the host's CPU model, kernel and exact Python version were not recorded.
 - **Sequential execution**: VMs run one at a time to avoid CPU contention
 - **Pinned versions**: every VM is pinned to an exact source revision or package version in `.env`, moved to the newest by `scripts/update-pins.sh` (see [VM Versions](#vm-versions))
 - **Implementation-owned benchmark paths**: each VM uses its native benchmark when one is published. The Amaru adapter exercises the released crate through the same Criterion loop as its source benchmark. The plutus-machine adapter exercises the exact npm package used by Pebble, on Bun; the runner fails if the benchmark reports another runtime.
