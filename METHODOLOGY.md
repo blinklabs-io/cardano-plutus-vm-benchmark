@@ -96,7 +96,7 @@ Each VM uses its own benchmark framework rather than a uniform harness:
 | Plutigo | Go testing.B | Automatic (b.N scaling) | Auto | 5s |
 | blaze-plutus | Vitest bench | Automatic | Auto | Auto |
 | Plutuz | Custom | 5 iterations | 50 | 5s |
-| opshin-uplc | Custom | 5 iterations | 50 | 5s |
+| opshin-uplc | Custom | 3 iterations | 20 | 2s |
 | llvm-uplc | Custom (`uplcbench`) | 5 iterations | 50 | 5s |
 | Scalus, Julc | JMH (`-wi 1 -i 3 -f 1`) | 1 iteration | 3 | 5s |
 

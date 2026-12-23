@@ -7,7 +7,7 @@ program unchanged.
 
 OpShin's decoder, variable transformers and CEK machine are recursive, so a
 deep program overruns CPython's default recursion limit of 1000 (the uplc
-command line raises it with --recursion-limit for the same reason). The whole
+command line offers --recursion-limit for the same reason). The whole
 benchmark, decoding and evaluation included, runs on a thread with a large
 stack and a raised limit, so a script fails only when the machine itself
 cannot evaluate it. Each skipped script prints the exception that skipped it.
