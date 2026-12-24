@@ -19,6 +19,7 @@ Both tiers include whatever per-run setup a VM performs for each evaluation (for
 | Scalus JIT | — | `JITBenchmark.benchJIT`; decoding and JIT compilation are in `@Setup` |
 | llvm-uplc | — | `uplcbench --mode compiled`; decoding and JIT compilation are before timing |
 | Julc | — | `CekJavaBenchmark.bench`; decoding is in `@Setup`, and each call prepares the program (builtin availability walk and cost model construction) |
+| Bean CEK | `BeanCekBenchmark.bench`: decodes and evaluates in each iteration | `BeanCekBenchmark.benchEval`: `UplcFlatDecoder.decode` in `@Setup`, each iteration evaluates `program.term()` |
 | Amaru UPLC | our harness | our harness, `PVB_TIER=eval` |
 | Aiken UPLC | our harness (`harness/aiken`): flat decode, conversion to named De Bruijn and evaluation, as aiken's own ledger path does | our harness, `PVB_TIER=eval`: each iteration evaluates a clone of the decoded program, made in Criterion's untimed setup |
 | Harmonic Labs plutus-machine (Bun, and Bun AOT) | our harness | our harness, `PVB_TIER=eval` |
@@ -98,7 +99,7 @@ Each VM uses its own benchmark framework rather than a uniform harness:
 | Plutuz | Custom | 5 iterations | 50 | 5s |
 | opshin-uplc | Custom | 3 iterations | 20 | 2s |
 | llvm-uplc | Custom (`uplcbench`) | 5 iterations | 50 | 5s |
-| Scalus, Julc | JMH (`-wi 1 -i 3 -f 1`) | 1 iteration | 3 | 5s |
+| Scalus, Julc, Bean | JMH (`-wi 1 -i 3 -f 1`) | 1 iteration | 3 | 5s |
 
 Each framework handles warmup, iteration count, and outlier detection using its own proven methodology. Reimplementing this in a uniform harness would be less accurate and harder to maintain.
 
@@ -111,6 +112,7 @@ Each framework handles warmup, iteration count, and outlier detection using its 
 - **Pinned versions**: every VM is pinned to an exact source revision or package version in `.env`, moved to the newest by `scripts/update-pins.sh` (see [VM Versions](#vm-versions))
 - **Implementation-owned benchmark paths**: each VM uses its native benchmark when one is published. The Amaru adapter exercises the released crate through the same Criterion loop as its source benchmark. The plutus-machine adapter exercises the exact npm package used by Pebble, on Bun; the runner fails if the benchmark reports another runtime.
 - **Amaru release profile**: its adapter is compiled with fat LTO and one codegen unit. Its default V3/PV11 cost model is constructed once per process and cloned for each `Program::eval`, matching the upstream adapter.
+- **Bean CEK**: the harness (`harness/bean`) builds `plutus-uplc` from the pinned checkout as a Gradle subproject and runs a fat JMH JAR on the runner's OpenJDK. It evaluates every program as Plutus V3 in restricting mode (`CekMachine.evaluateWithinBudget`) with bean's default variant-E (PV11 PlutusV3) cost model, whose machine and builtin tables are parsed once into static fields; each iteration constructs a fresh `CostModel` against an unbounded ceiling, so no JSON cost-model parsing is timed. Its BLS12-381 and Ed25519 builtins call native libraries through the FFM API (`--enable-native-access=ALL-UNNAMED`): the runner image provides `libsodium` and the `build-bean` stage builds `libblst.so` (supranational/blst v0.3.16, as bean's nix pins do) for them.
 - **Aiken UPLC**: the harness builds the `uplc` crate of aiken-lang/aiken from source, with the release profile of the Amaru adapter (fat LTO, one codegen unit) and aiken's own `Cargo.lock`. It evaluates each program as Plutus V3 at protocol version 11 with the crate's default V3 cost model for that protocol version, and runs one process per script.
 
 ## Unified Output
@@ -129,7 +131,7 @@ Times are in **nanoseconds**. The summary uses **geometric mean** across all 89 
 - **Go bench lacks stddev/min/max**: only reports mean ns/op in default output.
 - **Unavailable statistics**: `-1` marks a statistic the framework does not provide. Vitest's text output has no median or standard deviation; its RME is retained in the raw log and is not a standard deviation. JMH CSV provides a confidence interval, not median, minimum, maximum, or standard deviation; the raw JMH CSV retains that confidence interval. Rankings use `mean_ns` only.
 - **Short BenchmarkDotNet job**: `--job short` takes 3 measurement iterations, so on noisy scripts the Chrysalis 99.9% confidence error can exceed the mean.
-- **Short JMH job**: Scalus JIT, Scalus CEK and Julc use three measurement samples. Scalus JIT's raw 99.9% confidence intervals are wider than the mean for most scripts in the published runs, so its aggregate should be treated as low confidence.
+- **Short JMH job**: Scalus JIT, Scalus CEK, Julc and Bean use three measurement samples. Scalus JIT's raw 99.9% confidence intervals are wider than the mean for most scripts in the published runs, so its aggregate should be treated as low confidence.
 - **JIT compilation**: llvm-uplc and Scalus JIT compile each script before timing, so they appear only in the eval tier. llvm-uplc retains its compilation time as `compile_ns` in the raw JSON.
 - **Results before tiers**: runs recorded before tiers were introduced have no `tier` column and are read as the full tier, but their plutus-core, Julc, Scalus JIT and llvm-uplc rows measured evaluation without decoding.
 - **blaze-plutus on Bun before the runtime check**: runs recorded before the runtime check ran their "Bun JSC" row with `bun run vitest`, which runs on Node. Those rows measured Node (V8), not JavaScriptCore.
