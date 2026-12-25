@@ -55,7 +55,7 @@ Each VM was built from the newest code on its default branch, or its newest publ
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 8.08 ms | 49.61x |
 | **opshin CEK (Python / CPython)** | Python / CPython | 204.18 ms | 1254.34x |
 
-*Julc fails 11 scripts in the eval tier (the coop and guardrail programs; its harness reports only `Failure`); failures use the slowest successful time for that script in the geometric mean. OpShin 1.4.0 runs all 89 programs. See [`results/2026-12-24/report.md`](results/2026-12-24/report.md).*
+*Julc fails 11 scripts in the eval tier (the coop and guardrail programs; its harness reports only `Failure`); failures use the slowest successful time for that script in the geometric mean. OpShin 1.4.0 runs all 89 programs. Its full-tier geometric mean was 161.49 ms in the 2026-12-22 run, with OpShin 1.3.3, where 11 OpShin programs failed and counted at the slowest successful time and the OpShin rows were measured on another host; the cause of the difference was not isolated by experiment. Each ranking is one run. See [`results/2026-12-24/report.md`](results/2026-12-24/report.md).*
 
 ### Mainnet validators: every script of 40 of 522 transactions, seed 1
 
@@ -102,7 +102,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 6.33 ms | 62.59x | 0 |
 | **opshin CEK (Python / CPython)** | Python / CPython | 92.39 ms | 912.84x | 1 |
 
-*OpShin fails 1 of the 102 scripts, which succeeded on mainnet (its machine raises `RuntimeError: Invalid arguments for builtin IfThenElse` on a `Constr` argument); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-25-mainnet_recent/report.md`](results/2026-12-25-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-25-mainnet_recent/corpus.txt) lists the programs.*
+*OpShin fails 1 of the 102 scripts, which succeeded on mainnet (the harness prints `RuntimeError: Invalid arguments for builtin BuiltInFun.IfThenElse` with a `Constr` among the arguments); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-25-mainnet_recent/report.md`](results/2026-12-25-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-25-mainnet_recent/corpus.txt) lists the programs.*
 
 *Full tier: each iteration decodes the whole `.flat` file, including its Data arguments, and evaluates it. Eval tier: the program is decoded before timing; JIT VMs (Scalus JIT, llvm-uplc) and Julc appear here only; Bean appears in both tiers (see [METHODOLOGY.md](METHODOLOGY.md#what-is-measured)). Scalus JIT's three-sample JMH intervals are wide, so its results are low confidence.*
 
