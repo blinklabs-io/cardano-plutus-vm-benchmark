@@ -6,13 +6,11 @@ Builds 13 VMs from source or released packages inside Docker, runs each VM's ben
 
 This version is maintained by [Blink Labs](https://blinklabs.io). It continues the [original benchmark by SAIB Inc.](https://github.com/SAIB-Inc/cardano-plutus-vm-benchmark) and tracks the newest code of each VM rather than only its latest stable release (see [Updating VM Versions](#updating-vm-versions)).
 
-## Latest Results (2026-12-22)
+## Latest Results (2026-12-24 and 2026-12-25)
 
-> System: Intel Core i7-6700 @ 3.40 GHz, 8 logical cores, 15 GiB RAM, Linux kernel 6.8.0-155-generic
->
-> The OpShin rows were measured separately, after the other VMs, on an amd64 host and not on the system above. That host's CPU model, kernel and Python version were not recorded; see each run's `environment.txt`.
+> System: Intel Core i7-6700 @ 3.40 GHz, 8 logical cores, 15 GiB RAM, Linux kernel 6.8.0-155-generic. Every VM, OpShin included, ran in the same container on this system.
 
-Each VM was built from the newest code on its default branch, or its newest published package (see [`versions.csv`](results/2026-12-22/versions.csv)). Each corpus and each tier is ranked separately; lower is better. The [page](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/) switches between them and lists every program measured.
+Each VM was built from the newest code on its default branch, or its newest published package (see [`versions.csv`](results/2026-12-24/versions.csv)). Each corpus and each tier is ranked separately; lower is better. The [page](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/) switches between them and lists every program measured.
 
 ### Plutus use cases: all 89 programs
 
@@ -20,42 +18,44 @@ Each VM was built from the newest code on its default branch, or its newest publ
 
 | VM | Language | Geo Mean | vs Fastest |
 |---|---|---|---|
-| **Plutigo CEK (Go)** | Go | 352.85 us | 1.00x |
-| **Amaru UPLC CEK (Rust)** | Rust | 362.93 us | 1.03x |
-| **Scalus CEK (Scala / JVM)** | Scala / JVM | 438.63 us | 1.24x |
-| **Plutuz CEK (Zig)** | Zig | 660.21 us | 1.87x |
-| **Chrysalis CEK (C# / .NET)** | C# / .NET | 707.13 us | 2.00x |
-| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 731.14 us | 2.07x |
-| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 833.42 us | 2.36x |
-| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 2.18 ms | 6.17x |
-| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 2.77 ms | 7.86x |
-| **Aiken UPLC CEK (Rust)** | Rust | 2.92 ms | 8.28x |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.62 ms | 27.27x |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.93 ms | 28.14x |
-| **opshin CEK (Python / CPython)** | Python / CPython | 161.49 ms | 457.66x |
+| **Plutigo CEK (Go)** | Go | 353.67 us | 1.00x |
+| **Amaru UPLC CEK (Rust)** | Rust | 362.34 us | 1.02x |
+| **Scalus CEK (Scala / JVM)** | Scala / JVM | 452.95 us | 1.28x |
+| **Bean CEK (Java / JVM)** | Java / JVM | 551.72 us | 1.56x |
+| **Plutuz CEK (Zig)** | Zig | 659.66 us | 1.87x |
+| **Chrysalis CEK (C# / .NET)** | C# / .NET | 704.99 us | 1.99x |
+| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 731.21 us | 2.07x |
+| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 772.94 us | 2.19x |
+| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 2.15 ms | 6.07x |
+| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 2.78 ms | 7.85x |
+| **Aiken UPLC CEK (Rust)** | Rust | 2.94 ms | 8.32x |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.64 ms | 27.26x |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.99 ms | 28.26x |
+| **opshin CEK (Python / CPython)** | Python / CPython | 233.35 ms | 659.79x |
 
 #### Eval tier: evaluate a decoded program
 
 | VM | Language | Geo Mean | vs Fastest |
 |---|---|---|---|
-| **llvm-uplc post-JIT execution (C++ / LLVM)** | C++ / LLVM | 162.69 us | 1.00x |
-| **Scalus UPLC→JVM JIT (Scala / JVM)** | Scala / JVM | 188.65 us | 1.16x |
-| **Amaru UPLC CEK (Rust)** | Rust | 245.37 us | 1.51x |
-| **Plutigo CEK (Go)** | Go | 250.72 us | 1.54x |
-| **Scalus CEK (Scala / JVM)** | Scala / JVM | 271.10 us | 1.67x |
-| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 315.27 us | 1.94x |
-| **Plutuz CEK (Zig)** | Zig | 452.39 us | 2.78x |
-| **Chrysalis CEK (C# / .NET)** | C# / .NET | 502.27 us | 3.09x |
-| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 527.94 us | 3.25x |
-| **Julc CEK (Java / GraalVM)** | Java / GraalVM | 705.95 us | 4.34x |
-| **Aiken UPLC CEK (Rust)** | Rust | 791.37 us | 4.86x |
-| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 1.70 ms | 10.43x |
-| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 1.78 ms | 10.91x |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 7.85 ms | 48.24x |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 8.50 ms | 52.22x |
-| **opshin CEK (Python / CPython)** | Python / CPython | 138.04 ms | 848.50x |
+| **llvm-uplc post-JIT execution (C++ / LLVM)** | C++ / LLVM | 162.78 us | 1.00x |
+| **Scalus UPLC→JVM JIT (Scala / JVM)** | Scala / JVM | 187.46 us | 1.15x |
+| **Amaru UPLC CEK (Rust)** | Rust | 248.04 us | 1.52x |
+| **Plutigo CEK (Go)** | Go | 251.49 us | 1.54x |
+| **Scalus CEK (Scala / JVM)** | Scala / JVM | 305.69 us | 1.88x |
+| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 306.66 us | 1.88x |
+| **Bean CEK (Java / JVM)** | Java / JVM | 412.89 us | 2.54x |
+| **Plutuz CEK (Zig)** | Zig | 451.54 us | 2.77x |
+| **Chrysalis CEK (C# / .NET)** | C# / .NET | 501.52 us | 3.08x |
+| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 525.92 us | 3.23x |
+| **Aiken UPLC CEK (Rust)** | Rust | 794.48 us | 4.88x |
+| **Julc CEK (Java / GraalVM)** | Java / GraalVM | 1.02 ms | 6.28x |
+| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 1.68 ms | 10.29x |
+| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 1.78 ms | 10.95x |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 7.95 ms | 48.82x |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 8.08 ms | 49.61x |
+| **opshin CEK (Python / CPython)** | Python / CPython | 204.18 ms | 1254.34x |
 
-*OpShin fails 11 scripts (its `case` accepts only constructors, [OpShin/uplc#55](https://github.com/OpShin/uplc/issues/55)) and Julc fails 11; failures use the slowest successful time for that script in the geometric mean. See [`results/2026-12-22/report.md`](results/2026-12-22/report.md).*
+*Julc fails 11 scripts in the eval tier (the coop and guardrail programs; its harness reports only `Failure`); failures use the slowest successful time for that script in the geometric mean. OpShin 1.4.0 runs all 89 programs. Its full-tier geometric mean was 161.49 ms in the 2026-12-22 run, with OpShin 1.3.3, where 11 OpShin programs failed and counted at the slowest successful time and the OpShin rows were measured on another host; the cause of the difference was not isolated by experiment. Each ranking is one run. See [`results/2026-12-24/report.md`](results/2026-12-24/report.md).*
 
 ### Mainnet validators: every script of 40 of 522 transactions, seed 1
 
@@ -65,42 +65,44 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 
 | VM | Language | Geo Mean | vs Fastest | Failed transactions |
 |---|---|---|---|---|
-| **Plutigo CEK (Go)** | Go | 339.84 us | 1.00x | 0 |
-| **Amaru UPLC CEK (Rust)** | Rust | 340.73 us | 1.00x | 0 |
-| **Scalus CEK (Scala / JVM)** | Scala / JVM | 406.70 us | 1.20x | 0 |
-| **Chrysalis CEK (C# / .NET)** | C# / .NET | 525.46 us | 1.55x | 0 |
-| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 541.15 us | 1.59x | 0 |
-| **Plutuz CEK (Zig)** | Zig | 848.22 us | 2.50x | 0 |
-| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 963.57 us | 2.84x | 0 |
-| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 1.66 ms | 4.89x | 0 |
+| **Plutigo CEK (Go)** | Go | 340.09 us | 1.00x | 0 |
+| **Amaru UPLC CEK (Rust)** | Rust | 340.65 us | 1.00x | 0 |
+| **Bean CEK (Java / JVM)** | Java / JVM | 393.51 us | 1.16x | 0 |
+| **Scalus CEK (Scala / JVM)** | Scala / JVM | 406.57 us | 1.20x | 0 |
+| **Chrysalis CEK (C# / .NET)** | C# / .NET | 526.75 us | 1.55x | 0 |
+| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 542.15 us | 1.59x | 0 |
+| **Plutuz CEK (Zig)** | Zig | 846.34 us | 2.49x | 0 |
+| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 907.54 us | 2.67x | 0 |
+| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 1.66 ms | 4.87x | 0 |
 | **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 2.06 ms | 6.06x | 0 |
-| **Aiken UPLC CEK (Rust)** | Rust | 3.87 ms | 11.39x | 0 |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.28 ms | 27.31x | 0 |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.63 ms | 28.33x | 0 |
-| **opshin CEK (Python / CPython)** | Python / CPython | 132.97 ms | 391.28x | 1 |
+| **Aiken UPLC CEK (Rust)** | Rust | 3.88 ms | 11.40x | 0 |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 9.28 ms | 27.28x | 0 |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 9.44 ms | 27.76x | 0 |
+| **opshin CEK (Python / CPython)** | Python / CPython | 133.51 ms | 392.56x | 1 |
 
 #### Eval tier: evaluate a decoded program
 
 | VM | Language | Geo Mean | vs Fastest | Failed transactions |
 |---|---|---|---|---|
-| **Scalus UPLC→JVM JIT (Scala / JVM)** | Scala / JVM | 104.66 us | 1.00x | 0 |
-| **Scalus CEK (Scala / JVM)** | Scala / JVM | 149.43 us | 1.43x | 0 |
-| **Amaru UPLC CEK (Rust)** | Rust | 151.32 us | 1.45x | 0 |
-| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 158.97 us | 1.52x | 0 |
-| **llvm-uplc post-JIT execution (C++ / LLVM)** | C++ / LLVM | 159.43 us | 1.52x | 0 |
-| **Plutigo CEK (Go)** | Go | 160.01 us | 1.53x | 0 |
-| **Chrysalis CEK (C# / .NET)** | C# / .NET | 250.93 us | 2.40x | 0 |
-| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 258.90 us | 2.47x | 0 |
-| **Aiken UPLC CEK (Rust)** | Rust | 355.69 us | 3.40x | 0 |
-| **Julc CEK (Java / GraalVM)** | Java / GraalVM | 374.37 us | 3.58x | 0 |
-| **Plutuz CEK (Zig)** | Zig | 523.38 us | 5.00x | 0 |
-| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 852.97 us | 8.15x | 0 |
-| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 981.89 us | 9.38x | 0 |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 6.45 ms | 61.64x | 0 |
-| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 6.54 ms | 62.51x | 0 |
-| **opshin CEK (Python / CPython)** | Python / CPython | 89.00 ms | 850.33x | 1 |
+| **Scalus UPLC→JVM JIT (Scala / JVM)** | Scala / JVM | 101.21 us | 1.00x | 0 |
+| **plutus-core CEK (Haskell / GHC)** | Haskell / GHC | 149.25 us | 1.47x | 0 |
+| **Scalus CEK (Scala / JVM)** | Scala / JVM | 149.30 us | 1.48x | 0 |
+| **Amaru UPLC CEK (Rust)** | Rust | 150.64 us | 1.49x | 0 |
+| **Plutigo CEK (Go)** | Go | 159.02 us | 1.57x | 0 |
+| **llvm-uplc post-JIT execution (C++ / LLVM)** | C++ / LLVM | 162.87 us | 1.61x | 0 |
+| **Bean CEK (Java / JVM)** | Java / JVM | 201.21 us | 1.99x | 0 |
+| **Chrysalis CEK (C# / .NET)** | C# / .NET | 251.15 us | 2.48x | 0 |
+| **Chrysalis CEK (C# / .NET AOT)** | C# / .NET AOT | 258.82 us | 2.56x | 0 |
+| **Aiken UPLC CEK (Rust)** | Rust | 355.81 us | 3.52x | 0 |
+| **Julc CEK (Java / GraalVM)** | Java / GraalVM | 372.52 us | 3.68x | 0 |
+| **Plutuz CEK (Zig)** | Zig | 522.57 us | 5.16x | 0 |
+| **blaze-plutus CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 856.00 us | 8.46x | 0 |
+| **blaze-plutus CEK (TypeScript / Node V8)** | TypeScript / Node V8 | 986.42 us | 9.75x | 0 |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun JSC)** | TypeScript / Bun JSC | 6.25 ms | 61.80x | 0 |
+| **Harmonic Labs plutus-machine CEK (TypeScript / Bun AOT)** | TypeScript / Bun AOT | 6.33 ms | 62.59x | 0 |
+| **opshin CEK (Python / CPython)** | Python / CPython | 92.39 ms | 912.84x | 1 |
 
-*OpShin fails 1 of the 102 scripts, which succeeded on mainnet (a builtin argument whose type has no memory-cost size in OpShin's machine, `NotImplementedError`); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-22-mainnet_recent/report.md`](results/2026-12-22-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-22-mainnet_recent/corpus.txt) lists the programs.*
+*OpShin fails 1 of the 102 scripts, which succeeded on mainnet (the harness prints `RuntimeError: Invalid arguments for builtin BuiltInFun.IfThenElse` with a `Constr` among the arguments); a failed transaction uses the slowest successful total for it in the geometric mean. [`results/2026-12-25-mainnet_recent/report.md`](results/2026-12-25-mainnet_recent/report.md) also ranks per script run, and [`corpus.txt`](results/2026-12-25-mainnet_recent/corpus.txt) lists the programs.*
 
 *Full tier: each iteration decodes the whole `.flat` file, including its Data arguments, and evaluates it. Eval tier: the program is decoded before timing; JIT VMs (Scalus JIT, llvm-uplc) and Julc appear here only; Bean appears in both tiers (see [METHODOLOGY.md](METHODOLOGY.md#what-is-measured)). Scalus JIT's three-sample JMH intervals are wide, so its results are low confidence.*
 

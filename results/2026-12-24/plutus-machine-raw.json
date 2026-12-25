@@ -1,0 +1,805 @@
+{
+  "benchmarks": [
+    {
+      "name": "auction_1-1",
+      "mean_ns": 4052122,
+      "median_ns": 3770160,
+      "min_ns": 3514954,
+      "max_ns": 9715185,
+      "stddev_ns": 807222,
+      "iterations": 1234
+    },
+    {
+      "name": "auction_1-2",
+      "mean_ns": 8756818,
+      "median_ns": 7542987,
+      "min_ns": 6369658,
+      "max_ns": 14003587,
+      "stddev_ns": 2248102,
+      "iterations": 571
+    },
+    {
+      "name": "auction_1-3",
+      "mean_ns": 11605197,
+      "median_ns": 11596956,
+      "min_ns": 8414978,
+      "max_ns": 17666337,
+      "stddev_ns": 1299117,
+      "iterations": 431
+    },
+    {
+      "name": "auction_1-4",
+      "mean_ns": 7980705,
+      "median_ns": 7931679,
+      "min_ns": 5151500,
+      "max_ns": 10644316,
+      "stddev_ns": 1023445,
+      "iterations": 627
+    },
+    {
+      "name": "auction_2-1",
+      "mean_ns": 6086416,
+      "median_ns": 6053559,
+      "min_ns": 3616499,
+      "max_ns": 10108044,
+      "stddev_ns": 1009047,
+      "iterations": 822
+    },
+    {
+      "name": "auction_2-2",
+      "mean_ns": 11825853,
+      "median_ns": 11917020,
+      "min_ns": 8610701,
+      "max_ns": 17415596,
+      "stddev_ns": 1187648,
+      "iterations": 423
+    },
+    {
+      "name": "auction_2-3",
+      "mean_ns": 14685193,
+      "median_ns": 14777071,
+      "min_ns": 10360707,
+      "max_ns": 18252470,
+      "stddev_ns": 1367441,
+      "iterations": 341
+    },
+    {
+      "name": "auction_2-4",
+      "mean_ns": 12273799,
+      "median_ns": 12437154,
+      "min_ns": 8474956,
+      "max_ns": 14530380,
+      "stddev_ns": 1137101,
+      "iterations": 408
+    },
+    {
+      "name": "auction_2-5",
+      "mean_ns": 8079542,
+      "median_ns": 8063247,
+      "min_ns": 4979759,
+      "max_ns": 10796922,
+      "stddev_ns": 1039234,
+      "iterations": 619
+    },
+    {
+      "name": "coop-1",
+      "mean_ns": 8421059,
+      "median_ns": 8262055,
+      "min_ns": 5267462,
+      "max_ns": 14148778,
+      "stddev_ns": 1179295,
+      "iterations": 594
+    },
+    {
+      "name": "coop-2",
+      "mean_ns": 25857187,
+      "median_ns": 25433238,
+      "min_ns": 22195540,
+      "max_ns": 33430228,
+      "stddev_ns": 2088802,
+      "iterations": 194
+    },
+    {
+      "name": "coop-3",
+      "mean_ns": 33643349,
+      "median_ns": 33395166,
+      "min_ns": 29276758,
+      "max_ns": 42365012,
+      "stddev_ns": 2217987,
+      "iterations": 149
+    },
+    {
+      "name": "coop-4",
+      "mean_ns": 23907624,
+      "median_ns": 23783284,
+      "min_ns": 20307201,
+      "max_ns": 29871772,
+      "stddev_ns": 1722945,
+      "iterations": 210
+    },
+    {
+      "name": "coop-5",
+      "mean_ns": 13125176,
+      "median_ns": 13032659,
+      "min_ns": 10396454,
+      "max_ns": 18188147,
+      "stddev_ns": 1231143,
+      "iterations": 381
+    },
+    {
+      "name": "coop-6",
+      "mean_ns": 24478136,
+      "median_ns": 24249157,
+      "min_ns": 20319680,
+      "max_ns": 29227840,
+      "stddev_ns": 1824394,
+      "iterations": 205
+    },
+    {
+      "name": "coop-7",
+      "mean_ns": 11937792,
+      "median_ns": 11566991,
+      "min_ns": 9534479,
+      "max_ns": 19072942,
+      "stddev_ns": 1181995,
+      "iterations": 419
+    },
+    {
+      "name": "crowdfunding-success-1",
+      "mean_ns": 7500929,
+      "median_ns": 7362396,
+      "min_ns": 4586633,
+      "max_ns": 11588781,
+      "stddev_ns": 1155297,
+      "iterations": 667
+    },
+    {
+      "name": "crowdfunding-success-2",
+      "mean_ns": 7518381,
+      "median_ns": 7451465,
+      "min_ns": 4645752,
+      "max_ns": 10700610,
+      "stddev_ns": 1090457,
+      "iterations": 665
+    },
+    {
+      "name": "crowdfunding-success-3",
+      "mean_ns": 7549528,
+      "median_ns": 7459259,
+      "min_ns": 4526367,
+      "max_ns": 10323665,
+      "stddev_ns": 1110186,
+      "iterations": 663
+    },
+    {
+      "name": "currency-1",
+      "mean_ns": 6230306,
+      "median_ns": 6137428,
+      "min_ns": 3574338,
+      "max_ns": 8841696,
+      "stddev_ns": 891555,
+      "iterations": 803
+    },
+    {
+      "name": "escrow-redeem_1-1",
+      "mean_ns": 9433797,
+      "median_ns": 9469079,
+      "min_ns": 6283530,
+      "max_ns": 15855797,
+      "stddev_ns": 1011225,
+      "iterations": 530
+    },
+    {
+      "name": "escrow-redeem_1-2",
+      "mean_ns": 9424687,
+      "median_ns": 9470912,
+      "min_ns": 5922519,
+      "max_ns": 11912216,
+      "stddev_ns": 887571,
+      "iterations": 531
+    },
+    {
+      "name": "escrow-redeem_2-1",
+      "mean_ns": 10309131,
+      "median_ns": 10521447,
+      "min_ns": 7674665,
+      "max_ns": 13356192,
+      "stddev_ns": 1079599,
+      "iterations": 485
+    },
+    {
+      "name": "escrow-redeem_2-2",
+      "mean_ns": 10661927,
+      "median_ns": 10869925,
+      "min_ns": 7541439,
+      "max_ns": 13523007,
+      "stddev_ns": 1038406,
+      "iterations": 469
+    },
+    {
+      "name": "escrow-redeem_2-3",
+      "mean_ns": 10774085,
+      "median_ns": 10912112,
+      "min_ns": 7670534,
+      "max_ns": 13215105,
+      "stddev_ns": 904258,
+      "iterations": 465
+    },
+    {
+      "name": "escrow-refund-1",
+      "mean_ns": 5910967,
+      "median_ns": 5743850,
+      "min_ns": 3669270,
+      "max_ns": 9492501,
+      "stddev_ns": 1028931,
+      "iterations": 846
+    },
+    {
+      "name": "future-increase-margin-1",
+      "mean_ns": 6132376,
+      "median_ns": 6080212,
+      "min_ns": 3700817,
+      "max_ns": 9547698,
+      "stddev_ns": 890387,
+      "iterations": 816
+    },
+    {
+      "name": "future-increase-margin-2",
+      "mean_ns": 12969483,
+      "median_ns": 13183499,
+      "min_ns": 9776070,
+      "max_ns": 15556646,
+      "stddev_ns": 1113751,
+      "iterations": 386
+    },
+    {
+      "name": "future-increase-margin-3",
+      "mean_ns": 13019943,
+      "median_ns": 13169246,
+      "min_ns": 9014475,
+      "max_ns": 17813919,
+      "stddev_ns": 1309524,
+      "iterations": 385
+    },
+    {
+      "name": "future-increase-margin-4",
+      "mean_ns": 11194479,
+      "median_ns": 11298450,
+      "min_ns": 8351303,
+      "max_ns": 14675846,
+      "stddev_ns": 1202258,
+      "iterations": 447
+    },
+    {
+      "name": "future-increase-margin-5",
+      "mean_ns": 14639572,
+      "median_ns": 14687549,
+      "min_ns": 11221657,
+      "max_ns": 18346587,
+      "stddev_ns": 1217865,
+      "iterations": 342
+    },
+    {
+      "name": "future-pay-out-1",
+      "mean_ns": 5932696,
+      "median_ns": 5830893,
+      "min_ns": 3824214,
+      "max_ns": 10200026,
+      "stddev_ns": 1014611,
+      "iterations": 843
+    },
+    {
+      "name": "future-pay-out-2",
+      "mean_ns": 12179347,
+      "median_ns": 12243723,
+      "min_ns": 8907915,
+      "max_ns": 15849392,
+      "stddev_ns": 1011632,
+      "iterations": 411
+    },
+    {
+      "name": "future-pay-out-3",
+      "mean_ns": 12330848,
+      "median_ns": 12401292,
+      "min_ns": 9211078,
+      "max_ns": 15227381,
+      "stddev_ns": 992400,
+      "iterations": 406
+    },
+    {
+      "name": "future-pay-out-4",
+      "mean_ns": 14487315,
+      "median_ns": 14461831,
+      "min_ns": 10982835,
+      "max_ns": 21192450,
+      "stddev_ns": 1256772,
+      "iterations": 346
+    },
+    {
+      "name": "future-settle-early-1",
+      "mean_ns": 5727052,
+      "median_ns": 5544357,
+      "min_ns": 3672977,
+      "max_ns": 9879039,
+      "stddev_ns": 985320,
+      "iterations": 873
+    },
+    {
+      "name": "future-settle-early-2",
+      "mean_ns": 12314838,
+      "median_ns": 12429137,
+      "min_ns": 9167281,
+      "max_ns": 16238714,
+      "stddev_ns": 1030262,
+      "iterations": 406
+    },
+    {
+      "name": "future-settle-early-3",
+      "mean_ns": 12003085,
+      "median_ns": 12186137,
+      "min_ns": 8977786,
+      "max_ns": 15381981,
+      "stddev_ns": 1099590,
+      "iterations": 417
+    },
+    {
+      "name": "future-settle-early-4",
+      "mean_ns": 11992380,
+      "median_ns": 12010281,
+      "min_ns": 9387150,
+      "max_ns": 17933466,
+      "stddev_ns": 1244765,
+      "iterations": 418
+    },
+    {
+      "name": "game-sm-success_1-1",
+      "mean_ns": 9865722,
+      "median_ns": 9735322,
+      "min_ns": 6670405,
+      "max_ns": 13732033,
+      "stddev_ns": 1187288,
+      "iterations": 507
+    },
+    {
+      "name": "game-sm-success_1-2",
+      "mean_ns": 6738183,
+      "median_ns": 6563513,
+      "min_ns": 4615968,
+      "max_ns": 11537486,
+      "stddev_ns": 1161623,
+      "iterations": 742
+    },
+    {
+      "name": "game-sm-success_1-3",
+      "mean_ns": 12872947,
+      "median_ns": 12908714,
+      "min_ns": 9626699,
+      "max_ns": 15888368,
+      "stddev_ns": 970760,
+      "iterations": 389
+    },
+    {
+      "name": "game-sm-success_1-4",
+      "mean_ns": 7597736,
+      "median_ns": 7431216,
+      "min_ns": 5420766,
+      "max_ns": 10802839,
+      "stddev_ns": 1102592,
+      "iterations": 659
+    },
+    {
+      "name": "game-sm-success_2-1",
+      "mean_ns": 9754744,
+      "median_ns": 9575922,
+      "min_ns": 7033024,
+      "max_ns": 13245466,
+      "stddev_ns": 1122835,
+      "iterations": 513
+    },
+    {
+      "name": "game-sm-success_2-2",
+      "mean_ns": 6714433,
+      "median_ns": 6585518,
+      "min_ns": 4532138,
+      "max_ns": 11305061,
+      "stddev_ns": 1104822,
+      "iterations": 745
+    },
+    {
+      "name": "game-sm-success_2-3",
+      "mean_ns": 12949473,
+      "median_ns": 12972830,
+      "min_ns": 9699255,
+      "max_ns": 16173313,
+      "stddev_ns": 1045682,
+      "iterations": 387
+    },
+    {
+      "name": "game-sm-success_2-4",
+      "mean_ns": 7791686,
+      "median_ns": 7647095,
+      "min_ns": 5403939,
+      "max_ns": 10937955,
+      "stddev_ns": 1112771,
+      "iterations": 642
+    },
+    {
+      "name": "game-sm-success_2-5",
+      "mean_ns": 12986027,
+      "median_ns": 13075434,
+      "min_ns": 9511951,
+      "max_ns": 18827726,
+      "stddev_ns": 1163650,
+      "iterations": 386
+    },
+    {
+      "name": "game-sm-success_2-6",
+      "mean_ns": 7601028,
+      "median_ns": 7443975,
+      "min_ns": 5400845,
+      "max_ns": 13576041,
+      "stddev_ns": 1125625,
+      "iterations": 658
+    },
+    {
+      "name": "guardrail-sorted-large",
+      "mean_ns": 10819056,
+      "median_ns": 10542182,
+      "min_ns": 7887127,
+      "max_ns": 16882417,
+      "stddev_ns": 1338535,
+      "iterations": 463
+    },
+    {
+      "name": "guardrail-sorted-small",
+      "mean_ns": 1381354,
+      "median_ns": 1285837,
+      "min_ns": 815294,
+      "max_ns": 11152881,
+      "stddev_ns": 524255,
+      "iterations": 3619
+    },
+    {
+      "name": "guardrail-unsorted-large",
+      "mean_ns": 12594880,
+      "median_ns": 12389988,
+      "min_ns": 10264057,
+      "max_ns": 17345895,
+      "stddev_ns": 1332470,
+      "iterations": 398
+    },
+    {
+      "name": "guardrail-unsorted-small",
+      "mean_ns": 1378283,
+      "median_ns": 1315806,
+      "min_ns": 791189,
+      "max_ns": 6376553,
+      "stddev_ns": 504883,
+      "iterations": 3627
+    },
+    {
+      "name": "multisig-sm-01",
+      "mean_ns": 9675778,
+      "median_ns": 9469106,
+      "min_ns": 6546359,
+      "max_ns": 13615352,
+      "stddev_ns": 1165987,
+      "iterations": 517
+    },
+    {
+      "name": "multisig-sm-02",
+      "mean_ns": 9494900,
+      "median_ns": 9314013,
+      "min_ns": 6487945,
+      "max_ns": 13618028,
+      "stddev_ns": 1177114,
+      "iterations": 527
+    },
+    {
+      "name": "multisig-sm-03",
+      "mean_ns": 9647197,
+      "median_ns": 9507694,
+      "min_ns": 6356243,
+      "max_ns": 12891042,
+      "stddev_ns": 1172800,
+      "iterations": 519
+    },
+    {
+      "name": "multisig-sm-04",
+      "mean_ns": 9447050,
+      "median_ns": 9306450,
+      "min_ns": 6448158,
+      "max_ns": 12882252,
+      "stddev_ns": 1214102,
+      "iterations": 530
+    },
+    {
+      "name": "multisig-sm-05",
+      "mean_ns": 10800665,
+      "median_ns": 10856724,
+      "min_ns": 8202745,
+      "max_ns": 15177904,
+      "stddev_ns": 1014146,
+      "iterations": 463
+    },
+    {
+      "name": "multisig-sm-06",
+      "mean_ns": 9626849,
+      "median_ns": 9519391,
+      "min_ns": 6573113,
+      "max_ns": 12802241,
+      "stddev_ns": 1194105,
+      "iterations": 520
+    },
+    {
+      "name": "multisig-sm-07",
+      "mean_ns": 9638943,
+      "median_ns": 9571841,
+      "min_ns": 6656059,
+      "max_ns": 12808835,
+      "stddev_ns": 1081941,
+      "iterations": 519
+    },
+    {
+      "name": "multisig-sm-08",
+      "mean_ns": 9739491,
+      "median_ns": 9561858,
+      "min_ns": 6615362,
+      "max_ns": 15617462,
+      "stddev_ns": 1179731,
+      "iterations": 514
+    },
+    {
+      "name": "multisig-sm-09",
+      "mean_ns": 9796107,
+      "median_ns": 9639133,
+      "min_ns": 6345680,
+      "max_ns": 14280585,
+      "stddev_ns": 1147251,
+      "iterations": 511
+    },
+    {
+      "name": "multisig-sm-10",
+      "mean_ns": 11181560,
+      "median_ns": 11151086,
+      "min_ns": 8347840,
+      "max_ns": 14206988,
+      "stddev_ns": 893025,
+      "iterations": 448
+    },
+    {
+      "name": "ping-pong-1",
+      "mean_ns": 8246567,
+      "median_ns": 8070013,
+      "min_ns": 5182897,
+      "max_ns": 12344410,
+      "stddev_ns": 1182618,
+      "iterations": 607
+    },
+    {
+      "name": "ping-pong-2",
+      "mean_ns": 8348755,
+      "median_ns": 8164851,
+      "min_ns": 5258456,
+      "max_ns": 13875627,
+      "stddev_ns": 1292057,
+      "iterations": 599
+    },
+    {
+      "name": "ping-pong_2-1",
+      "mean_ns": 6315131,
+      "median_ns": 6174697,
+      "min_ns": 4059059,
+      "max_ns": 11051109,
+      "stddev_ns": 1216335,
+      "iterations": 792
+    },
+    {
+      "name": "prism-1",
+      "mean_ns": 5613132,
+      "median_ns": 5530663,
+      "min_ns": 3776965,
+      "max_ns": 8600848,
+      "stddev_ns": 1059659,
+      "iterations": 891
+    },
+    {
+      "name": "prism-2",
+      "mean_ns": 10656601,
+      "median_ns": 10611002,
+      "min_ns": 7419776,
+      "max_ns": 13141232,
+      "stddev_ns": 1031360,
+      "iterations": 470
+    },
+    {
+      "name": "prism-3",
+      "mean_ns": 9270572,
+      "median_ns": 9185089,
+      "min_ns": 6895091,
+      "max_ns": 12173492,
+      "stddev_ns": 1040281,
+      "iterations": 540
+    },
+    {
+      "name": "pubkey-1",
+      "mean_ns": 4877299,
+      "median_ns": 4836461,
+      "min_ns": 3306886,
+      "max_ns": 8695168,
+      "stddev_ns": 1025682,
+      "iterations": 1026
+    },
+    {
+      "name": "stablecoin_1-1",
+      "mean_ns": 16483487,
+      "median_ns": 16335988,
+      "min_ns": 12584064,
+      "max_ns": 20505082,
+      "stddev_ns": 1489584,
+      "iterations": 304
+    },
+    {
+      "name": "stablecoin_1-2",
+      "mean_ns": 6824910,
+      "median_ns": 6639744,
+      "min_ns": 4834799,
+      "max_ns": 10323982,
+      "stddev_ns": 1167418,
+      "iterations": 733
+    },
+    {
+      "name": "stablecoin_1-3",
+      "mean_ns": 18455484,
+      "median_ns": 18409961,
+      "min_ns": 14418627,
+      "max_ns": 22482373,
+      "stddev_ns": 1533016,
+      "iterations": 271
+    },
+    {
+      "name": "stablecoin_1-4",
+      "mean_ns": 7058199,
+      "median_ns": 6938023,
+      "min_ns": 4992794,
+      "max_ns": 12861480,
+      "stddev_ns": 1131007,
+      "iterations": 709
+    },
+    {
+      "name": "stablecoin_1-5",
+      "mean_ns": 21791425,
+      "median_ns": 21831449,
+      "min_ns": 17802798,
+      "max_ns": 25143048,
+      "stddev_ns": 1432584,
+      "iterations": 230
+    },
+    {
+      "name": "stablecoin_1-6",
+      "mean_ns": 8688792,
+      "median_ns": 8476854,
+      "min_ns": 6109299,
+      "max_ns": 13479190,
+      "stddev_ns": 1268190,
+      "iterations": 576
+    },
+    {
+      "name": "stablecoin_2-1",
+      "mean_ns": 16599340,
+      "median_ns": 16568444,
+      "min_ns": 12746278,
+      "max_ns": 24040649,
+      "stddev_ns": 1565536,
+      "iterations": 302
+    },
+    {
+      "name": "stablecoin_2-2",
+      "mean_ns": 6511816,
+      "median_ns": 6361776,
+      "min_ns": 4664490,
+      "max_ns": 10099766,
+      "stddev_ns": 1016547,
+      "iterations": 768
+    },
+    {
+      "name": "stablecoin_2-3",
+      "mean_ns": 18058198,
+      "median_ns": 17943081,
+      "min_ns": 14506220,
+      "max_ns": 22760375,
+      "stddev_ns": 1476087,
+      "iterations": 277
+    },
+    {
+      "name": "stablecoin_2-4",
+      "mean_ns": 7110399,
+      "median_ns": 6925035,
+      "min_ns": 4991087,
+      "max_ns": 10329244,
+      "stddev_ns": 1159690,
+      "iterations": 704
+    },
+    {
+      "name": "token-account-1",
+      "mean_ns": 5007086,
+      "median_ns": 4910236,
+      "min_ns": 3112330,
+      "max_ns": 9996141,
+      "stddev_ns": 955607,
+      "iterations": 999
+    },
+    {
+      "name": "token-account-2",
+      "mean_ns": 8107471,
+      "median_ns": 8018318,
+      "min_ns": 5276334,
+      "max_ns": 11202475,
+      "stddev_ns": 1131910,
+      "iterations": 617
+    },
+    {
+      "name": "uniswap-1",
+      "mean_ns": 7876613,
+      "median_ns": 7971991,
+      "min_ns": 5278275,
+      "max_ns": 10794004,
+      "stddev_ns": 992896,
+      "iterations": 635
+    },
+    {
+      "name": "uniswap-2",
+      "mean_ns": 6601887,
+      "median_ns": 6410659,
+      "min_ns": 4279021,
+      "max_ns": 10421918,
+      "stddev_ns": 1108549,
+      "iterations": 758
+    },
+    {
+      "name": "uniswap-3",
+      "mean_ns": 25233820,
+      "median_ns": 25324556,
+      "min_ns": 21043975,
+      "max_ns": 29306498,
+      "stddev_ns": 1539504,
+      "iterations": 199
+    },
+    {
+      "name": "uniswap-4",
+      "mean_ns": 11145967,
+      "median_ns": 10919152,
+      "min_ns": 8636660,
+      "max_ns": 15903139,
+      "stddev_ns": 1160741,
+      "iterations": 449
+    },
+    {
+      "name": "uniswap-5",
+      "mean_ns": 21090509,
+      "median_ns": 21218795,
+      "min_ns": 16149544,
+      "max_ns": 25699671,
+      "stddev_ns": 1563590,
+      "iterations": 238
+    },
+    {
+      "name": "uniswap-6",
+      "mean_ns": 10572827,
+      "median_ns": 10313323,
+      "min_ns": 7469881,
+      "max_ns": 16785234,
+      "stddev_ns": 1294929,
+      "iterations": 473
+    },
+    {
+      "name": "vesting-1",
+      "mean_ns": 7675378,
+      "median_ns": 7424717,
+      "min_ns": 5011481,
+      "max_ns": 12431547,
+      "stddev_ns": 1157565,
+      "iterations": 652
+    }
+  ]
+}
