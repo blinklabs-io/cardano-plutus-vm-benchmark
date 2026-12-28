@@ -88,6 +88,7 @@ class BloodPinTests(unittest.TestCase):
     """Runs the whole script against stubbed git and curl."""
 
     SHA = "a" * 40
+    OLD_SHA = "b" * 40
     ARCHIVE = b"blood archive"
     CI = 'env:\n  BLOOD_VERSION: "0.0.25"\n\njobs:\n  blood:\n    key: ${{ env.BLOOD_VERSION }}\n'
 
@@ -96,6 +97,7 @@ class BloodPinTests(unittest.TestCase):
         script = Path(__file__).with_name("update-pins.sh").resolve()
         vms = script.read_text().split("GIT_VMS=(", 1)[1].split(")", 1)[0].split()
         env = "".join(f"{vm}_REPO=https://example.invalid/{vm}\n{vm}_SHA={self.SHA}\n" for vm in vms)
+        env = env.replace(f"NASH_SHA={self.SHA}", f"NASH_SHA={self.OLD_SHA}")
         env += "BLOOD_VERSION=0.0.24\nBLOOD_SHA256=old\n"
         env += "AMARU_UPLC_VERSION=1.0.0\nAMARU_UPLC_REPO=x\n"
         env += "PLUTUS_MACHINE_VERSION=3.1.0\nPLUTUS_MACHINE_REPO=x\n"
@@ -148,6 +150,7 @@ else:
     def test_blood_follows_the_pinned_nash_revision(self):
         result, pins, urls = self.run_script(self.CI)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(pins["NASH_SHA"], self.SHA)
         self.assertEqual(pins["BLOOD_VERSION"], "0.0.25")
         self.assertEqual(pins["BLOOD_SHA256"], hashlib.sha256(self.ARCHIVE).hexdigest())
         self.assertIn(
@@ -155,7 +158,7 @@ else:
         )
         self.assertIn("/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz", "\n".join(urls))
 
-    def test_missing_nash_workflow_or_version_keeps_the_blood_pin(self):
+    def test_missing_nash_workflow_or_version_keeps_the_nash_and_blood_pins(self):
         for ci, message in [
             (None, "BLOOD: cannot fetch nash CI at " + self.SHA),
             ("jobs: {}\n", "BLOOD: no BLOOD_VERSION in nash CI at " + self.SHA),
@@ -164,6 +167,7 @@ else:
                 result, pins, _ = self.run_script(ci)
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertIn(message, result.stderr)
+                self.assertEqual(pins["NASH_SHA"], self.OLD_SHA)
                 self.assertEqual(pins["BLOOD_VERSION"], "0.0.24")
                 self.assertEqual(pins["BLOOD_SHA256"], "old")
 

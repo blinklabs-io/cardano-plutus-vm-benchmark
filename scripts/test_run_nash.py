@@ -100,7 +100,7 @@ class RunNashTests(unittest.TestCase):
             for raw in ("nash-raw.json", "nash-eval-raw.json"):
                 self.assertEqual(len(json.loads((run_dir / raw).read_text())["benchmarks"]), 2, raw)
 
-    def test_missing_driver_is_an_error(self):
+    def test_missing_driver_is_an_error_and_leaves_no_earlier_csv(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "bench" / "nash").mkdir(parents=True)
@@ -110,6 +110,8 @@ class RunNashTests(unittest.TestCase):
             )
             run_dir = root / "out"
             run_dir.mkdir()
+            for name in ("nash.csv", "nash-eval.csv"):
+                (run_dir / name).write_text("from an earlier run\n")
             result = subprocess.run(
                 ["bash", str(runner), str(run_dir)], capture_output=True, text=True, cwd=root,
             )

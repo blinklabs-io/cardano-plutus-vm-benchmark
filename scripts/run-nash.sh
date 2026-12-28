@@ -7,6 +7,10 @@ BENCH_DIR="/bench/nash"
 
 echo "Nash UPLC VM (Blood / native)"
 
+# A run directory can be reused; a tier that fails must not keep the CSV of an
+# earlier run.
+rm -f "$RUN_DIR/nash.csv" "$RUN_DIR/nash-eval.csv"
+
 # The image contains the driver only on x86-64 (see the build-nash stages).
 if [[ ! -x "$BENCH_DIR/pvb" ]]; then
     echo "nash: no benchmark driver in this image (x86-64 only)" >&2
