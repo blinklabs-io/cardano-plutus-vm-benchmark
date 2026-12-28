@@ -17,6 +17,7 @@ ARG PYTHON_VERSION=3.14
 ARG JDK_VERSION=25
 ARG NODE_MAJOR=24
 ARG GRADLE_VERSION=9.4.1
+ARG BLOOD_VERSION=0.0.24
 
 # =============================================================================
 # Build stage: Chrysalis (.NET / BenchmarkDotNet)
@@ -271,6 +272,50 @@ RUN gradle :bean-benchmark:jmhJar --no-daemon \
     && cp bean-benchmark/build/libs/*-jmh.jar /bean-benchmark-jmh.jar
 
 # =============================================================================
+# Build stage: Nash UPLC VM (Blood / native)
+# =============================================================================
+# The Blood toolchain is the release nash's own CI builds with at the pinned
+# revision (BLOOD_VERSION), checked against the SHA-256 pinned in .env.
+# harness/nash is added to the pinned checkout as a workspace member next to
+# packages/uplc and built into a native executable; the toolchain is not needed
+# at runtime. BLOOD_SHA256 covers the x86-64 archive only, so an arm64 image is
+# built without the driver and run-nash.sh reports that it is missing.
+FROM ubuntu:24.04 AS build-nash-arm64
+RUN mkdir /out
+
+FROM ubuntu:24.04 AS build-nash-amd64
+
+ARG NASH_REPO
+ARG NASH_SHA
+ARG BLOOD_VERSION
+ARG BLOOD_SHA256
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates git curl clang \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL "https://github.com/anomalyco/blood/releases/download/v${BLOOD_VERSION}/blood-${BLOOD_VERSION}-linux-x86_64.tar.gz" -o /tmp/blood.tar.gz \
+    && echo "${BLOOD_SHA256}  /tmp/blood.tar.gz" | sha256sum -c - \
+    && mkdir -p /opt/blood \
+    && tar -xzf /tmp/blood.tar.gz -C /opt/blood \
+    && rm /tmp/blood.tar.gz
+ENV PATH=/opt/blood:${PATH}
+
+RUN git clone "$NASH_REPO" /src \
+    && cd /src && (git checkout "$NASH_SHA" || (git fetch origin "$NASH_SHA" && git checkout "$NASH_SHA"))
+
+# Add the benchmark driver as a workspace member of the pinned checkout.
+COPY harness/nash /src/packages/bench
+WORKDIR /src
+RUN sed -i 's|"packages/nash"]|"packages/nash", "packages/bench"]|' workspace.blood \
+    && grep -q '"packages/bench"' workspace.blood \
+    && blood pkg fetch \
+    && mkdir /out \
+    && blood build packages/bench --release --opt 3 -o /out/pvb
+
+FROM build-nash-${TARGETARCH} AS build-nash
+
+# =============================================================================
 # Build stage: plutus-core / Haskell (GHC / Criterion)
 # =============================================================================
 FROM ghcr.io/blinklabs-io/haskell:9.6.7-3.12.1.0-3 AS build-haskell
@@ -477,6 +522,9 @@ COPY --from=build-julc /src/julc-benchmark/build/libs/*-jmh.jar /bench/julc/julc
 COPY --from=build-bean /bean-benchmark-jmh.jar /bench/bean/bean-benchmark-jmh.jar
 COPY --from=build-bean /libblst.so /usr/local/lib/libblst.so
 RUN ldconfig
+
+# Nash: native benchmark driver (needs only libc at runtime)
+COPY --from=build-nash /out/ /bench/nash/
 
 # Install the JDK (full JDK: sbt recompiles Scalus Java sources with --release 11) for Scalus + GHC runtime deps for Haskell + libssl runtime for llvm-uplc
 RUN apt-get update && apt-get install -y --no-install-recommends \

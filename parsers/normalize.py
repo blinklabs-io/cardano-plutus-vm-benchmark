@@ -32,6 +32,7 @@ VMS = [
     "scalus-jit",
     "julc-java",
     "bean",
+    "nash",
     "llvm-uplc-jit",
 ]
 

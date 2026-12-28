@@ -12,7 +12,7 @@ from collections import defaultdict
 
 VM_ORDER = [
     "haskell", "scalus-jit", "scalus-cek",
-    "julc-java", "bean",
+    "julc-java", "bean", "nash",
     "llvm-uplc-jit",
     "amaru-uplc", "aiken", "plutus-machine", "plutus-machine-aot",
     "plutuz", "chrysalis", "chrysalis-aot",
@@ -35,6 +35,7 @@ VM_LABELS = {
     "scalus-jit": "Scalus UPLC→JVM JIT (Scala / JVM)",
     "julc-java": "Julc CEK (Java / GraalVM)",
     "bean": "Bean CEK (Java / JVM)",
+    "nash": "Nash UPLC VM (Blood / native)",
     "llvm-uplc-jit": "llvm-uplc post-JIT execution (C++ / LLVM)",
 }
 

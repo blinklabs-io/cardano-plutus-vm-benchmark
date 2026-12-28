@@ -1,0 +1,249 @@
+namespace pvb
+
+/// Warmup evaluations before sampling starts.
+priv const WARMUP_ITERATIONS: u64 = 5u64
+/// Sampling continues until both the iteration minimum and the time budget are reached.
+priv const MIN_ITERATIONS: u64 = 50u64
+priv const TIME_BUDGET_NS: u64 = 5_000_000_000u64
+
+/// One corpus program: its name (file name without `.flat`) and the file's bytes.
+priv struct Script {
+    name: str,
+    bytes: Vec<u8>,
+}
+
+/// Timing statistics for one program, in nanoseconds.
+@derive(Copy)
+priv struct Stats {
+    mean: f64,
+    median: f64,
+    min: u64,
+    max: u64,
+    stddev: f64,
+    iterations: u64,
+}
+
+/// A program decoded and compiled to IR, with the arena that holds its constants.
+priv struct Prepared {
+    ir: uplc.ProgramIR,
+    arena: uplc.VmArena,
+}
+
+/// Why a program could not be evaluated.
+@derive(Show)
+priv enum RunFailure {
+    Decode(str),
+    Eval(str),
+    BudgetChanged,
+}
+
+/// The unbounded ceiling every program is evaluated against, so no script is cut short by
+/// the per-transaction limit; the spent budget is read from the result.
+priv fn ceiling() -> uplc.ExBudget {
+    uplc.ExBudget { cpu: 1_000_000_000_000_000i64, mem: 1_000_000_000_000_000i64 }
+}
+
+/// Plutus V3 at protocol version 11, with the dynamic cost model Nash builds for it.
+priv fn cost_model() -> uplc.CostModel {
+    uplc.CostModel.default_for(.V3, uplc.PROTO_VAN_ROSSEM)
+}
+
+priv fn prepare(bytes: [u8]) -> Prepared fails { RunFailure } {
+    let arena = uplc.VmArena.new()
+    let ast = uplc.flat_decode(bytes, mut arena, true) catch {
+        err => fail .Decode(std.text.show(err))
+    }
+    let ir = uplc.compile_ir(ast, true)
+    Prepared { ir, arena }
+}
+
+priv fn evaluate(mut p: Prepared, cm: uplc.CostModel) -> uplc.EvalResult needs { uplc.Crypto } fails { RunFailure } {
+    uplc.run_ir_with_model(p.ir, mut p.arena, ceiling(), cm) catch {
+        err => fail .Eval(std.text.show(err))
+    }
+}
+
+/// Decode, compile and evaluate once: the work of one full-tier iteration.
+priv fn run_full(bytes: [u8], cm: uplc.CostModel) -> uplc.ExBudget needs { uplc.Crypto } fails { RunFailure } {
+    let p = prepare(bytes)?
+    let res = evaluate(mut p, cm)?
+    res.spent
+}
+
+/// Evaluate the prepared program once from the arena state right after decoding.
+priv fn run_prepared(mut p: Prepared, mark: uplc.ArenaMark, cm: uplc.CostModel) -> uplc.ExBudget needs { uplc.Crypto } fails { RunFailure } {
+    p.arena.reset_to(mark)
+    let res = evaluate(mut p, cm)?
+    res.spent
+}
+
+/// Evaluate once and return the spent budget and the printed result value.
+priv fn reference_run(bytes: [u8], cm: uplc.CostModel) -> (uplc.ExBudget, str) needs { uplc.Crypto } fails { RunFailure } {
+    let p = prepare(bytes)?
+    let res = evaluate(mut p, cm)?
+    (res.spent, uplc.format_val(p.arena, res.value))
+}
+
+priv fn compute_stats(samples: Vec<u64>) -> Stats {
+    let n = samples.len()
+    let sum = 0u64
+    for s in samples {
+        sum = sum + s
+    }
+    let mean = sum.to_f64() / n.to_f64()
+    let var = 0.0f64
+    for s in samples {
+        let d = s.to_f64() - mean
+        var = var + d * d
+    }
+    let sorted = samples.clone()
+    sorted.sort()
+    let mid = n / 2u64
+    let median = if n % 2u64 == 1u64 {
+        sorted[mid].to_f64()
+    } else {
+        (sorted[mid - 1u64].to_f64() + sorted[mid].to_f64()) / 2.0f64
+    }
+    Stats {
+        mean,
+        median,
+        min: sorted[0u64],
+        max: sorted[n - 1u64],
+        stddev: (var / n.to_f64()).sqrt(),
+        iterations: n,
+    }
+}
+
+/// Time full-tier iterations (arena, decode, IR compile, evaluate) until the iteration
+/// minimum and the time budget are both met.
+priv fn sample_full(bytes: [u8], cm: uplc.CostModel, expected: uplc.ExBudget) -> Stats needs { uplc.Crypto, std.sys.Clock } fails { RunFailure } {
+    for _ in 0..WARMUP_ITERATIONS {
+        let spent = run_full(bytes, cm)?
+        if spent != expected {
+            fail .BudgetChanged
+        }
+    }
+    let samples = Vec.new<u64>()
+    let total = 0u64
+    while samples.len() < MIN_ITERATIONS || total < TIME_BUDGET_NS {
+        let t = std.time.Timer.start()
+        let spent = run_full(bytes, cm)?
+        let ns = t.elapsed_ns()
+        if spent != expected {
+            fail .BudgetChanged
+        }
+        samples.push(ns)
+        total = total + ns
+    }
+    compute_stats(samples)
+}
+
+/// Time eval-tier iterations: the program is decoded once, and only evaluation is timed.
+/// The arena reset is untimed and keeps the buffers that earlier iterations grew.
+priv fn sample_eval(bytes: [u8], cm: uplc.CostModel, expected: uplc.ExBudget) -> Stats needs { uplc.Crypto, std.sys.Clock } fails { RunFailure } {
+    let p = prepare(bytes)?
+    let mark = p.arena.mark()
+    for _ in 0..WARMUP_ITERATIONS {
+        let spent = run_prepared(mut p, mark, cm)?
+        if spent != expected {
+            fail .BudgetChanged
+        }
+    }
+    let samples = Vec.new<u64>()
+    let total = 0u64
+    while samples.len() < MIN_ITERATIONS || total < TIME_BUDGET_NS {
+        p.arena.reset_to(mark)
+        let t = std.time.Timer.start()
+        let res = evaluate(mut p, cm)?
+        let ns = t.elapsed_ns()
+        if res.spent != expected {
+            fail .BudgetChanged
+        }
+        samples.push(ns)
+        total = total + ns
+    }
+    compute_stats(samples)
+}
+
+priv fn json_num(f: f64) -> str {
+    let n = f.to_u64()
+    "$n"
+}
+
+priv fn list_scripts(dir: str) -> Vec<Script> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let entries = std.sys.Fs.list(dir)?
+    let names = Vec.new<str>()
+    for e in entries {
+        if e.name.ends_with(".flat") {
+            names.push(e.name.clone())
+        }
+    }
+    names.sort()
+    let out = Vec.new<Script>()
+    for n in names {
+        let bytes = std.sys.Fs.read(std.path.join(dir, n))?
+        out.push(Script { name: n[0u64..n.len() - 5u64].clone(), bytes })
+    }
+    out
+}
+
+priv fn bench(tier: str, dir: str, out_path: str) -> u8 needs { uplc.Crypto, std.sys.Clock, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let scripts = list_scripts(dir)?
+    let cm = cost_model()
+    let json = std.bytes.Bytes.new()
+    json.push_str("{\"benchmarks\":[")
+    let first = true
+    for s in scripts {
+        // The reference evaluation: every timed iteration must spend the same
+        // budget. The result value is printed here and not compared again.
+        let reference = try reference_run(s.bytes.view_of(), cm)
+        let .Ok(ref_run) = reference else {
+            match reference {
+                .Err(e) => std.sys.Stdio.eprintln("EVAL_FAIL: ${s.name}: $e")
+                .Ok(_) => ()
+            }
+            continue
+        }
+        let spent = ref_run.0
+        std.sys.Stdio.eprintln("RESULT ${s.name} cpu=${spent.cpu} mem=${spent.mem} value=${ref_run.1}")
+        let sampled = if tier == "eval" {
+            try sample_eval(s.bytes.view_of(), cm, spent)
+        } else {
+            try sample_full(s.bytes.view_of(), cm, spent)
+        }
+        let .Ok(st) = sampled else {
+            match sampled {
+                .Err(e) => std.sys.Stdio.eprintln("EVAL_FAIL: ${s.name}: $e")
+                .Ok(_) => ()
+            }
+            continue
+        }
+        if !first {
+            json.push_str(",")
+        }
+        first = false
+        json.push_str("{\"name\":\"${s.name}\",\"mean_ns\":${json_num(st.mean)},\"median_ns\":${json_num(st.median)},\"min_ns\":${st.min},\"max_ns\":${st.max},\"stddev_ns\":${json_num(st.stddev)},\"iterations\":${st.iterations}}")
+        std.sys.Stdio.eprintln("${s.name} ${tier} mean=${json_num(st.mean)}ns iterations=${st.iterations}")
+    }
+    json.push_str("]}")
+    std.sys.Fs.write(out_path, std.bytes.Bytes.into_vec(json))?
+    0u8
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 3u64 {
+            std.sys.Stdio.eprintln("usage: pvb <full|eval> <data-dir> <out.json>")
+            return 2u8
+        }
+        provide { uplc.PureCrypto } {
+            bench(args[0u64], args[1u64], args[2u64]) catch {
+                e => {
+                    std.sys.Stdio.eprintln("pvb: $e")
+                    1u8
+                }
+            }
+        }
+    }
+}

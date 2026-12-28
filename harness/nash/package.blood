@@ -1,0 +1,10 @@
+/// Benchmark driver for the Nash UPLC VM (`uplc`), built inside the pinned nash workspace.
+Package {
+    name: "pvb"
+    version: "0.1.0"
+    src: "src"
+    entry: "pvb.main"
+    deps: [
+        Dep { name: "uplc" }
+    ]
+}

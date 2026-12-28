@@ -20,6 +20,7 @@ Both tiers include whatever per-run setup a VM performs for each evaluation (for
 | llvm-uplc | — | `uplcbench --mode compiled`; decoding and JIT compilation are before timing |
 | Julc | — | `CekJavaBenchmark.bench`; decoding is in `@Setup`, and each call prepares the program (builtin availability walk and cost model construction) |
 | Bean CEK | `BeanCekBenchmark.bench`: decodes and evaluates in each iteration | `BeanCekBenchmark.benchEval`: `UplcFlatDecoder.decode` in `@Setup`, each iteration evaluates `program.term()` |
+| Nash UPLC VM | our harness (`harness/nash`): each iteration builds an arena, decodes the `.flat` file with `uplc.flat_decode` (with scope check), compiles it to IR with `uplc.compile_ir` and evaluates it | our harness: decoding and IR compilation happen once before timing; each iteration evaluates the compiled program, after an untimed reset of the arena to its state after decoding |
 | Amaru UPLC | our harness | our harness, `PVB_TIER=eval` |
 | Aiken UPLC | our harness (`harness/aiken`): flat decode, conversion to named De Bruijn and evaluation, as aiken's own ledger path does | our harness, `PVB_TIER=eval`: each iteration evaluates a clone of the decoded program, made in Criterion's untimed setup |
 | Harmonic Labs plutus-machine (Bun, and Bun AOT) | our harness | our harness, `PVB_TIER=eval` |
@@ -32,14 +33,17 @@ Plutigo and plutus-core evaluate every script as a Plutus V3 program, as plutus-
 
 Where the eval tier reuses one decoded program across iterations and the term representation is mutable (plutus-machine, opshin, blaze-plutus), and for Aiken, whose eval consumes a clone that shares the decoded terms, the harness first checks that evaluation leaves the decoded program unchanged, and records the script as failed if it does not.
 
+Nash's eval tier reuses one arena as well as one compiled program. The reset (`reset_to`) discards the values the previous evaluation added but keeps the capacity of the arena's buffers, so timed evaluations run on memory that the warmup already allocated. This differs from decoding a fresh program for each iteration, as Plutuz's eval tier does, and from Nash's full tier, where each iteration allocates a new arena inside the timer. The harness checks the budget of every iteration, not the decoded constants or the result value.
+
 ## VM Versions
 
 The benchmark tracks the newest code of each VM, not only its latest stable release. `scripts/update-pins.sh` pins:
 
 - each VM built from git to the newest commit on its default branch, by full commit SHA. The label is the commit's tag when it is tagged, otherwise `<branch>@<commit>`;
-- each VM used through a package registry (Amaru UPLC on crates.io, plutus-machine on npm) to its newest published version, pre-releases included, with its adapter lockfile regenerated.
+- each VM used through a package registry (Amaru UPLC on crates.io, plutus-machine on npm) to its newest published version, pre-releases included, with its adapter lockfile regenerated;
+- the Blood toolchain that builds Nash to the version in the CI workflow of the pinned nash revision, with the SHA-256 of its x86-64 archive.
 
-Each run records the label, commit and toolchain of every VM in `versions.csv`, and the page lists them under **VM Versions & Toolchain**. Toolchain versions (compilers and runtimes) are updated separately.
+Each run records the label, commit and toolchain of every VM in `versions.csv`, and the page lists them under **VM Versions & Toolchain**. Other toolchain versions (compilers and runtimes) are updated separately.
 
 ## Runtimes
 
@@ -99,6 +103,7 @@ Each VM uses its own benchmark framework rather than a uniform harness:
 | Plutuz | Custom | 5 iterations | 50 | 5s |
 | opshin-uplc | Custom | 3 iterations | 20 | 2s |
 | llvm-uplc | Custom (`uplcbench`) | 5 iterations | 50 | 5s |
+| Nash | Custom (`harness/nash`) | 5 iterations | 50 | 5s |
 | Scalus, Julc, Bean | JMH (`-wi 1 -i 3 -f 1`) | 1 iteration | 3 | 5s |
 
 Each framework handles warmup, iteration count, and outlier detection using its own proven methodology. Reimplementing this in a uniform harness would be less accurate and harder to maintain.
@@ -112,6 +117,7 @@ Each framework handles warmup, iteration count, and outlier detection using its 
 - **Implementation-owned benchmark paths**: each VM uses its native benchmark when one is published. The Amaru adapter exercises the released crate through the same Criterion loop as its source benchmark. The plutus-machine adapter exercises the exact npm package used by Pebble, on Bun; the runner fails if the benchmark reports another runtime.
 - **Amaru release profile**: its adapter is compiled with fat LTO and one codegen unit. Its default V3/PV11 cost model is constructed once per process and cloned for each `Program::eval`, matching the upstream adapter.
 - **Bean CEK**: the harness (`harness/bean`) builds `plutus-uplc` from the pinned checkout as a Gradle subproject and runs a fat JMH JAR on the runner's OpenJDK. It evaluates every program as Plutus V3 in restricting mode (`CekMachine.evaluateWithinBudget`) with bean's default variant-E (PV11 PlutusV3) cost model, whose machine and builtin tables are parsed once into static fields; each iteration constructs a fresh `CostModel` against an unbounded ceiling, so no JSON cost-model parsing is timed. Its BLS12-381 and Ed25519 builtins call native libraries through the FFM API (`--enable-native-access=ALL-UNNAMED`): the runner image provides `libsodium` and the `build-bean` stage builds `libblst.so` (supranational/blst v0.3.16, as bean's nix pins do) for them.
+- **Nash UPLC VM**: `harness/nash` is a Blood package added to the pinned checkout as a workspace member next to `packages/uplc` and built to a native executable (`blood build --release --opt 3`) with the Blood release that the pinned revision's CI uses, verified against the SHA-256 in `.env`. That checksum covers the x86-64 archive only, so an arm64 image contains no Nash driver. The harness evaluates every program as Plutus V3 at protocol version 11 with `CostModel.default_for(.V3, PROTO_VAN_ROSSEM)`, constructed once per process, against an effectively unbounded ceiling, with the default pure-Blood crypto layer (no native libraries). Nash has no JIT and its decoder can be timed, so it appears in both tiers. On all 89 `plutus_use_cases` programs and the 102 programs of the default `mainnet_recent` sample (40 transactions, seed 1), its CPU and memory budgets equal those of plutigo v0.13.6. Before timing, the driver evaluates each program once and prints `RESULT <script> cpu=<n> mem=<n> value=<v>`, or `EVAL_FAIL: <script>: <reason>` when decoding or evaluation fails; every timed iteration must spend the same budget as that reference run, otherwise the script is recorded as failed. Sampling follows Plutuz: 5 warmup evaluations, then iterations until at least 50 are timed and 5 seconds of timed work have elapsed. Nash's mainnet figures in its own README were measured by its authors with a different harness and are not used here.
 - **Aiken UPLC**: the harness builds the `uplc` crate of aiken-lang/aiken from source, with the release profile of the Amaru adapter (fat LTO, one codegen unit) and aiken's own `Cargo.lock`. It evaluates each program as Plutus V3 at protocol version 11 with the crate's default V3 cost model for that protocol version, and runs one process per script.
 
 ## Unified Output
