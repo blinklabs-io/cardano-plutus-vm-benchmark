@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -81,6 +82,94 @@ sys.stdout.write(responses[sys.argv[2] + ' ' + sys.argv[3]])
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(message, result.stderr)
                 self.assertEqual(actual, original)
+
+
+class BloodPinTests(unittest.TestCase):
+    """Runs the whole script against stubbed git and curl."""
+
+    SHA = "a" * 40
+    OLD_SHA = "b" * 40
+    ARCHIVE = b"blood archive"
+    CI = 'env:\n  BLOOD_VERSION: "0.0.25"\n\njobs:\n  blood:\n    key: ${{ env.BLOOD_VERSION }}\n'
+
+    def run_script(self, ci):
+        """Run update-pins.sh; `ci` is nash's workflow, or None when it is absent."""
+        script = Path(__file__).with_name("update-pins.sh").resolve()
+        vms = script.read_text().split("GIT_VMS=(", 1)[1].split(")", 1)[0].split()
+        env = "".join(f"{vm}_REPO=https://example.invalid/{vm}\n{vm}_SHA={self.SHA}\n" for vm in vms)
+        env = env.replace(f"NASH_SHA={self.SHA}", f"NASH_SHA={self.OLD_SHA}")
+        env += "BLOOD_VERSION=0.0.24\nBLOOD_SHA256=old\n"
+        env += "AMARU_UPLC_VERSION=1.0.0\nAMARU_UPLC_REPO=x\n"
+        env += "PLUTUS_MACHINE_VERSION=3.1.0\nPLUTUS_MACHINE_REPO=x\n"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".env").write_text(env)
+            (root / "Dockerfile").write_text("")
+            bindir = root / "bin"
+            bindir.mkdir()
+            urls = root / "urls"
+            stubs = {
+                "git": f"""#!/usr/bin/env python3
+import sys
+if "--symref" in sys.argv:
+    print("ref: refs/heads/main\\tHEAD")
+if "--tags" not in sys.argv:
+    print("{self.SHA}\\tHEAD")
+""",
+                "curl": f"""#!/usr/bin/env python3
+import sys
+url = sys.argv[-1]
+open({str(urls)!r}, "a").write(url + "\\n")
+ci = {ci!r}
+if "/rvcas/nash/" in url:
+    if ci is None:
+        sys.exit(22)
+    sys.stdout.write(ci)
+elif "/blood/releases/" in url:
+    sys.stdout.buffer.write({self.ARCHIVE!r})
+elif "crates.io" in url:
+    print('{{"crate": {{"max_version": "1.0.0"}}}}')
+else:
+    print('{{"time": {{"3.1.0": "2026-01-01"}}}}')
+""",
+                "docker": "#!/bin/sh\nexit 97\n",
+            }
+            for name, body in stubs.items():
+                (bindir / name).write_text(body)
+                (bindir / name).chmod(0o755)
+            result = subprocess.run(
+                ["bash", str(script)], text=True, capture_output=True, cwd=root,
+                env={**os.environ, "PATH": str(bindir) + os.pathsep + os.environ["PATH"]},
+            )
+            pins = dict(
+                line.split("=", 1) for line in (root / ".env").read_text().splitlines()
+                if "=" in line and not line.startswith("#")
+            )
+            return result, pins, urls.read_text().splitlines()
+
+    def test_blood_follows_the_pinned_nash_revision(self):
+        result, pins, urls = self.run_script(self.CI)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(pins["NASH_SHA"], self.SHA)
+        self.assertEqual(pins["BLOOD_VERSION"], "0.0.25")
+        self.assertEqual(pins["BLOOD_SHA256"], hashlib.sha256(self.ARCHIVE).hexdigest())
+        self.assertIn(
+            f"https://raw.githubusercontent.com/rvcas/nash/{self.SHA}/.github/workflows/ci.yml", urls
+        )
+        self.assertIn("/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz", "\n".join(urls))
+
+    def test_missing_nash_workflow_or_version_keeps_the_nash_and_blood_pins(self):
+        for ci, message in [
+            (None, "BLOOD: cannot fetch nash CI at " + self.SHA),
+            ("jobs: {}\n", "BLOOD: no BLOOD_VERSION in nash CI at " + self.SHA),
+        ]:
+            with self.subTest(ci=ci):
+                result, pins, _ = self.run_script(ci)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(message, result.stderr)
+                self.assertEqual(pins["NASH_SHA"], self.OLD_SHA)
+                self.assertEqual(pins["BLOOD_VERSION"], "0.0.24")
+                self.assertEqual(pins["BLOOD_SHA256"], "old")
 
 
 if __name__ == "__main__":

@@ -10,8 +10,9 @@
 #
 # Pins stay exact (full commit SHAs, exact package versions), so a run is
 # still reproducible from the .env committed with it. Toolchain versions are
-# not changed. Run from the repository root; needs git, curl, python3 and
-# docker (for the Cargo and npm lockfiles).
+# not changed, except Blood, which follows the pinned nash revision. Run from
+# the repository root; needs git, curl, python3 and docker (for the Cargo and
+# npm lockfiles).
 set -euo pipefail
 
 ENV_FILE=".env"
@@ -46,8 +47,24 @@ open(path, "w").write("\n".join(lines))
 EOF
 }
 
+# Blood toolchain: the release nash's own CI builds with at the given nash
+# commit, and the SHA-256 of its Linux x86-64 tarball (the Dockerfile verifies
+# it). Runs before NASH_SHA is written, so a failure leaves the nash and Blood
+# pins as they were.
+update_blood() {
+    local nash_sha="$1" nash_ci blood blood_sha
+    nash_ci=$(curl -fsSL "https://raw.githubusercontent.com/rvcas/nash/${nash_sha}/.github/workflows/ci.yml") ||
+        { echo "BLOOD: cannot fetch nash CI at ${nash_sha}" >&2; exit 1; }
+    blood=$(printf '%s\n' "$nash_ci" | sed -n 's/^ *BLOOD_VERSION: "\([^"]*\)".*/\1/p' | head -1)
+    [[ -n "$blood" ]] || { echo "BLOOD: no BLOOD_VERSION in nash CI at ${nash_sha}" >&2; exit 1; }
+    blood_sha=$(curl -fsSL "https://github.com/anomalyco/blood/releases/download/v${blood}/blood-${blood}-linux-x86_64.tar.gz" | sha256sum | cut -d' ' -f1)
+    env_set BLOOD_VERSION "$blood"
+    env_set BLOOD_SHA256 "$blood_sha"
+    echo "BLOOD: ${blood} ${blood_sha}"
+}
+
 # Git-sourced VMs: <env prefix>
-GIT_VMS=(CHRYSALIS AIKEN PLUTIGO BLAZE PLUTUZ OPSHIN HASKELL SCALUS JULC BEAN LLVM_UPLC)
+GIT_VMS=(CHRYSALIS AIKEN PLUTIGO BLAZE PLUTUZ OPSHIN HASKELL SCALUS JULC BEAN NASH LLVM_UPLC)
 
 for vm in "${GIT_VMS[@]}"; do
     repo=$(env_get "${vm}_REPO")
@@ -61,6 +78,9 @@ for vm in "${GIT_VMS[@]}"; do
     # older release's.)
     tag=$(git ls-remote --tags "$repo" | awk -v s="$sha" '$1 == s && !found { sub("refs/tags/", "", $2); sub("\\^\\{\\}$", "", $2); print $2; found = 1 }')
     label="${tag:-${branch}@${sha:0:7}}"
+    if [[ "$vm" == NASH ]]; then
+        update_blood "$sha"
+    fi
     env_set "${vm}_SHA" "$sha"
     env_set "${vm}_VERSION" "$label"
     if [[ "$vm" == AIKEN && "$old" != "$sha" ]]; then

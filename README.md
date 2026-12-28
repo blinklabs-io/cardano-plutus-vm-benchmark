@@ -2,7 +2,7 @@
 
 Reproducible, cross-language benchmark suite for Plutus (UPLC) virtual machine implementations.
 
-Builds 13 VMs from source or released packages inside Docker, runs each VM's benchmark framework, and generates a unified comparison report. [View full results](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/)
+Builds 14 VMs from source or released packages inside Docker, runs each VM's benchmark framework, and generates a unified comparison report. [View full results](https://blinklabs-io.github.io/cardano-plutus-vm-benchmark/)
 
 This version is maintained by [Blink Labs](https://blinklabs.io). It continues the [original benchmark by SAIB Inc.](https://github.com/SAIB-Inc/cardano-plutus-vm-benchmark) and tracks the newest code of each VM rather than only its latest stable release (see [Updating VM Versions](#updating-vm-versions)).
 
@@ -122,6 +122,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **Scalus** | Scala / JVM | JMH | [scalus3/scalus](https://github.com/scalus3/scalus) |
 | **Julc** | Java | JMH (CEK) | [bloxbean/julc](https://github.com/bloxbean/julc) |
 | **Bean** | Java / JVM | JMH (CEK) | [zw3rk/bean](https://github.com/zw3rk/bean) (`plutus-uplc`) |
+| **Nash** | Blood / native (x86-64 images only) | Custom (`harness/nash`, JSON) | [rvcas/nash](https://github.com/rvcas/nash) (`packages/uplc`) |
 | **llvm-uplc** | C++ / LLVM | Custom (`uplcbench`, JSON) | [SeungheonOh/llvm-uplc](https://github.com/SeungheonOh/llvm-uplc) |
 
 ## What's Measured
@@ -174,7 +175,9 @@ release. `scripts/update-pins.sh` moves every pin in `.env` forward:
   labelled with its tag when that commit is tagged, otherwise `<branch>@<commit>`;
 - a VM used through a package registry (Amaru UPLC on crates.io,
   plutus-machine on npm) is pinned to its newest published version,
-  pre-releases included, and its adapter lockfile is regenerated.
+  pre-releases included, and its adapter lockfile is regenerated;
+- the Blood toolchain that builds Nash is pinned to the version in the CI
+  workflow of the pinned nash revision, with the SHA-256 of its x86-64 archive.
 
 Pins stay exact (full commit SHAs and exact package versions), so every run
 can be rebuilt from the `.env` committed with it.
