@@ -57,6 +57,12 @@ WORKDIR /src/bench
 RUN cargo build --locked --release --bin aiken-bench \
     && cp target/release/aiken-bench /aiken-bench-bin
 
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /aiken-bench-bin
+
 # =============================================================================
 # Build stage: Amaru UPLC (Rust / Criterion)
 # =============================================================================
@@ -75,6 +81,12 @@ RUN cargo build --locked --release --bench use_cases \
     && test -n "$bench_bin" \
     && cp "$bench_bin" /use_cases-bin
 
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /use_cases-bin
+
 # =============================================================================
 # Build stage: Plutigo (Go / testing.B)
 # =============================================================================
@@ -89,6 +101,12 @@ RUN git clone "$PLUTIGO_REPO" /src \
 WORKDIR /src
 RUN go mod download
 RUN CGO_ENABLED=0 go test -c -o /plutigo-bench ./tests/
+
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /plutigo-bench
 
 # =============================================================================
 # Build stage: blaze-plutus (TypeScript / Vitest bench)
@@ -153,6 +171,12 @@ COPY harness/plutuz/eval-tier.patch /tmp/eval-tier.patch
 RUN git apply /tmp/eval-tier.patch
 RUN zig build -Doptimize=ReleaseFast
 
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /src/zig-out/bin/bench
+
 # =============================================================================
 # Build stage: opshin-uplc (Python)
 # =============================================================================
@@ -175,6 +199,13 @@ RUN apt-get update && apt-get install -y sudo && rm -rf /var/lib/apt/lists/* \
 WORKDIR /src
 # cbor2 6 removed CBORDecodeValueError, which cbor2pure (via pycardano) imports
 RUN pip install --no-cache-dir . "cbor2<6"
+
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's). The
+# runtime stage copies this Python as well as the library.
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /usr/local/bin/python3 /usr/local/lib/libsecp256k1.so
 
 # =============================================================================
 # Build stage: Scalus (Scala / JVM / JMH)
@@ -229,6 +260,12 @@ WORKDIR /src
 # Build fat JMH benchmark JAR (includes all dependencies)
 RUN ./gradlew :julc-benchmark:jmhJar --no-daemon
 
+# Fail the build if the JDK is for another architecture than the image (a base
+# image tag can resolve to a platform other than the build's). The runtime
+# stage copies this JDK.
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /root/.sdkman/candidates/java/current/bin/java
 
 # =============================================================================
 # Build stage: Bean (Java / JVM / JMH)
@@ -270,6 +307,12 @@ RUN echo 'include("bean-benchmark")' >> /src/settings.gradle.kts
 WORKDIR /src
 RUN gradle :bean-benchmark:jmhJar --no-daemon \
     && cp bean-benchmark/build/libs/*-jmh.jar /bean-benchmark-jmh.jar
+
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /libblst.so
 
 # =============================================================================
 # Build stage: Nash UPLC VM (Blood / native)
@@ -313,6 +356,12 @@ RUN sed -i 's|"packages/nash"]|"packages/nash", "packages/bench"]|' workspace.bl
     && mkdir /out \
     && blood build packages/bench --release --opt 3 -o /out/pvb
 
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /out/pvb
+
 FROM build-nash-${TARGETARCH} AS build-nash
 
 # =============================================================================
@@ -354,6 +403,12 @@ RUN cat /tmp/validation-flat.cabal >> plutus-benchmark/plutus-benchmark.cabal
 RUN cabal build plutus-benchmark:bench:validation plutus-benchmark:bench:validation-flat -j \
     && cp "$(cabal list-bin plutus-benchmark:bench:validation)" /validation-bin \
     && cp "$(cabal list-bin plutus-benchmark:bench:validation-flat)" /validation-flat-bin
+
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /validation-bin /validation-flat-bin
 
 # =============================================================================
 # Build stage: llvm-uplc (C++ / LLVM LLJIT)
@@ -416,6 +471,12 @@ RUN set -eux; \
         -DCMAKE_CXX_COMPILER="clang++-${LLVM_MAJOR}" \
         -DLLVM_DIR="/usr/lib/llvm-${LLVM_MAJOR}/lib/cmake/llvm"; \
     cmake --build build --target uplcbench -j"$(nproc)"
+
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's).
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /src/build/tools/bench/uplcbench
 
 # =============================================================================
 # Runtime stage: single ubuntu:24.04 image for all benchmarks

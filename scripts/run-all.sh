@@ -161,6 +161,30 @@ fi
 
 # Exit status a runner uses when its benchmark ran on the wrong runtime.
 RUNTIME_MISMATCH=3
+# Exit status of this script when a VM's native binary is missing or built for
+# another architecture. Unlike failing programs, that fails the whole run.
+RUNNER_UNUSABLE=4
+UNUSABLE_VMS=()
+
+# Native binaries each runner executes that a build stage or Bun produced. VMs
+# that run on a runtime installed in this image are not listed. opshin runs on
+# the Python, and julc-java on the JDK, copied from its build stage.
+OPSHIN_PYTHON="python${PYTHON_VERSION:-3.14}"
+declare -A VM_BINARIES=(
+    [aiken]="/bench/aiken/bin/aiken-bench"
+    [amaru-uplc]="/bench/amaru-uplc/bin/use_cases"
+    [plutigo]="/bench/plutigo/plutigo-bench"
+    [plutuz]="/bench/plutuz/zig-out/bin/bench"
+    [haskell]="/bench/haskell/bin/validation /bench/haskell/bin/validation-flat"
+    [llvm-uplc-jit]="/bench/llvm-uplc/uplcbench"
+    [plutus-machine-aot]="/bench/plutus-machine/bench/bench-aot"
+    [opshin]="$(command -v "$OPSHIN_PYTHON" || echo "/usr/local/bin/$OPSHIN_PYTHON")"
+    [julc-java]="/opt/jdk-25/bin/java"
+)
+# The arm64 image is built without the nash driver.
+if [[ "$(uname -m)" == x86_64 ]]; then
+    VM_BINARIES[nash]="/bench/nash/pvb"
+fi
 
 run_vm() {
     local vm_name="$1"
@@ -175,6 +199,23 @@ run_vm() {
     echo "---------------------------------------------"
     echo " Running: ${vm_name}"
     echo "---------------------------------------------"
+
+    # A binary for another architecture (BuildKit falls back to one when a base
+    # image has no entry for the platform) fails to exec, and the runner would
+    # report every program as failed. Do not run it.
+    if [[ -n "${VM_BINARIES[$vm_name]:-}" ]]; then
+        local binaries
+        read -ra binaries <<< "${VM_BINARIES[$vm_name]}"
+        if ! bash /bench/scripts/check-elf-arch.sh host "${binaries[@]}"; then
+            echo "ERROR: ${vm_name} cannot run its benchmark binary here (missing or wrong architecture)"
+            # versions.csv already names this build, so a reused RUN_DIR must
+            # not keep anything this VM's runner wrote for an earlier one.
+            rm -f "$RUN_DIR/$vm_name"{,-eval}{.csv,-raw.log,-raw.json,-criterion.csv,-jmh.csv}
+            rm -rf "$RUN_DIR/criterion-output-$vm_name"{,-eval}
+            UNUSABLE_VMS+=("$vm_name")
+            return 0
+        fi
+    fi
 
     local rc=0
     "${PRIORITY[@]}" bash "$script" "$RUN_DIR" || rc=$?
@@ -215,3 +256,10 @@ echo "============================================="
 echo " Benchmark suite complete"
 echo " Results: ${RUN_DIR}"
 echo "============================================="
+
+if (( ${#UNUSABLE_VMS[@]} > 0 )); then
+    echo ""
+    echo "ERROR: run failed: no usable benchmark binary for: ${UNUSABLE_VMS[*]}"
+    echo "       These VMs were not measured; do not publish this run."
+    exit "$RUNNER_UNUSABLE"
+fi
