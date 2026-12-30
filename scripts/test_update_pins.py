@@ -183,7 +183,7 @@ class PinFileTests(unittest.TestCase):
                 ["bash", str(script)], text=True, capture_output=True, cwd=root,
             )
             self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertIn("run from the repository root", result.stderr)
+            self.assertIn("pins.env or Dockerfile not found", result.stderr)
             self.assertEqual((root / ".env").read_text(), "NASH_SHA=x\n")
 
 

@@ -137,7 +137,8 @@ A second corpus, `data/mainnet_recent/`, holds 1360 validator evaluations from r
 
 The pinned versions live in `pins.env`, which Docker Compose does not load by
 name, so every `docker compose` command passes `--env-file pins.env` (`run.sh`
-does this for you).
+does this for you). Without the flag, for example a plain `docker compose build`,
+Compose stops with an error instead of building with empty pins.
 
 ```bash
 # Build and run all benchmarks
@@ -204,7 +205,7 @@ data/mainnet_recent/      # 1360 applied mainnet validators (BENCH_CORPUS=mainne
 tools/mainnet-corpus/     # Generator for data/mainnet_recent
 Dockerfile                # Multi-stage: build all VMs, single ubuntu:24.04 runtime
 docker-compose.yml        # One-command orchestration
-pins.env          # Pinned git SHAs and toolchain versions
+pins.env                  # Pinned git SHAs and toolchain versions
 scripts/                  # Per-VM runner scripts, orchestrator, update-pins.sh
 parsers/                  # Output normalizers (one per framework)
 report/                   # Unified CSV -> markdown report generator

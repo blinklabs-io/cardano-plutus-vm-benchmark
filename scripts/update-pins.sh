@@ -16,7 +16,7 @@
 set -euo pipefail
 
 ENV_FILE="pins.env"
-[[ -f "$ENV_FILE" && -f Dockerfile ]] || { echo "run from the repository root" >&2; exit 1; }
+[[ -f "$ENV_FILE" && -f Dockerfile ]] || { echo "$ENV_FILE or Dockerfile not found; run from the repository root" >&2; exit 1; }
 
 env_get() { sed -n "s/^$1=//p" "$ENV_FILE" | head -1; }
 
