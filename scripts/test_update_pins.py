@@ -103,7 +103,7 @@ class BloodPinTests(unittest.TestCase):
         env += "PLUTUS_MACHINE_VERSION=3.1.0\nPLUTUS_MACHINE_REPO=x\n"
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / ".env").write_text(env)
+            (root / "pins.env").write_text(env)
             (root / "Dockerfile").write_text("")
             bindir = root / "bin"
             bindir.mkdir()
@@ -142,7 +142,7 @@ else:
                 env={**os.environ, "PATH": str(bindir) + os.pathsep + os.environ["PATH"]},
             )
             pins = dict(
-                line.split("=", 1) for line in (root / ".env").read_text().splitlines()
+                line.split("=", 1) for line in (root / "pins.env").read_text().splitlines()
                 if "=" in line and not line.startswith("#")
             )
             return result, pins, urls.read_text().splitlines()
@@ -170,6 +170,21 @@ else:
                 self.assertEqual(pins["NASH_SHA"], self.OLD_SHA)
                 self.assertEqual(pins["BLOOD_VERSION"], "0.0.24")
                 self.assertEqual(pins["BLOOD_SHA256"], "old")
+
+
+class PinFileTests(unittest.TestCase):
+    def test_refuses_to_run_without_the_pin_file(self):
+        script = Path(__file__).with_name("update-pins.sh").resolve()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Dockerfile").write_text("")
+            (root / ".env").write_text("NASH_SHA=x\n")  # the old name is not a pin file
+            result = subprocess.run(
+                ["bash", str(script)], text=True, capture_output=True, cwd=root,
+            )
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("run from the repository root", result.stderr)
+            self.assertEqual((root / ".env").read_text(), "NASH_SHA=x\n")
 
 
 if __name__ == "__main__":

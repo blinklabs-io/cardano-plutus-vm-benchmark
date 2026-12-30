@@ -5,4 +5,4 @@ set -euo pipefail
 export HOST_UID=$(id -u)
 export HOST_GID=$(id -g)
 
-docker compose run --rm benchmark "$@"
+docker compose --env-file pins.env run --rm benchmark "$@"

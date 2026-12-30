@@ -47,7 +47,7 @@ services:
       - SYS_NICE
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     env_file:
-      - .env
+      - pins.env
     environment:
       - HOST_CPU
       - BENCH_CORPUS

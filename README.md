@@ -135,26 +135,30 @@ A second corpus, `data/mainnet_recent/`, holds 1360 validator evaluations from r
 
 ## Quick Start
 
+The pinned versions live in `pins.env`, which Docker Compose does not load by
+name, so every `docker compose` command passes `--env-file pins.env` (`run.sh`
+does this for you).
+
 ```bash
 # Build and run all benchmarks
-docker compose up
+docker compose --env-file pins.env up
 
 # Or step by step
-docker compose build
-docker compose run --rm benchmark
+docker compose --env-file pins.env build
+docker compose --env-file pins.env run --rm benchmark
 
 # Run specific VMs only
-docker compose run --rm -e BENCH_VMS=chrysalis,amaru-uplc benchmark
+docker compose --env-file pins.env run --rm -e BENCH_VMS=chrysalis,amaru-uplc benchmark
 
 # Run on the mainnet corpus instead of plutus_use_cases (40 transactions, seed 1)
-docker compose run --rm -e BENCH_CORPUS=mainnet_recent benchmark
+docker compose --env-file pins.env run --rm -e BENCH_CORPUS=mainnet_recent benchmark
 
 # Another seed, a larger sample, or the whole mainnet corpus
-docker compose run --rm -e BENCH_CORPUS=mainnet_recent -e BENCH_SEED=7 -e BENCH_SAMPLE=100 benchmark
-docker compose run --rm -e BENCH_CORPUS=mainnet_recent -e BENCH_SAMPLE=all benchmark
+docker compose --env-file pins.env run --rm -e BENCH_CORPUS=mainnet_recent -e BENCH_SEED=7 -e BENCH_SAMPLE=100 benchmark
+docker compose --env-file pins.env run --rm -e BENCH_CORPUS=mainnet_recent -e BENCH_SAMPLE=all benchmark
 
 # Record the host CPU when the container cannot see it (e.g. Docker on macOS)
-HOST_CPU="Apple M4 Pro" docker compose run --rm benchmark
+HOST_CPU="Apple M4 Pro" docker compose --env-file pins.env run --rm benchmark
 ```
 
 Results are written to `./results/<date>/`:
@@ -169,7 +173,7 @@ The page shows the newest run of each corpus (`python report/generate_report.py 
 ## Updating VM Versions
 
 The benchmark tracks the newest code of each VM, not only its latest stable
-release. `scripts/update-pins.sh` moves every pin in `.env` forward:
+release. `scripts/update-pins.sh` moves every pin in `pins.env` forward:
 
 - a VM built from git is pinned to the newest commit on its default branch,
   labelled with its tag when that commit is tagged, otherwise `<branch>@<commit>`;
@@ -180,12 +184,12 @@ release. `scripts/update-pins.sh` moves every pin in `.env` forward:
   workflow of the pinned nash revision, with the SHA-256 of its x86-64 archive.
 
 Pins stay exact (full commit SHAs and exact package versions), so every run
-can be rebuilt from the `.env` committed with it.
+can be rebuilt from the `pins.env` committed with it.
 
 ```bash
 scripts/update-pins.sh
-docker compose build --no-cache
-docker compose run --rm benchmark
+docker compose --env-file pins.env build --no-cache
+docker compose --env-file pins.env run --rm benchmark
 ```
 
 Each run records the VM release labels, source commit SHAs, and toolchain
@@ -200,7 +204,7 @@ data/mainnet_recent/      # 1360 applied mainnet validators (BENCH_CORPUS=mainne
 tools/mainnet-corpus/     # Generator for data/mainnet_recent
 Dockerfile                # Multi-stage: build all VMs, single ubuntu:24.04 runtime
 docker-compose.yml        # One-command orchestration
-.env              # Pinned git SHAs and toolchain versions
+pins.env          # Pinned git SHAs and toolchain versions
 scripts/                  # Per-VM runner scripts, orchestrator, update-pins.sh
 parsers/                  # Output normalizers (one per framework)
 report/                   # Unified CSV -> markdown report generator

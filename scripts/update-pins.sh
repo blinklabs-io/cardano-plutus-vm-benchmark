@@ -1,5 +1,5 @@
 #!/bin/bash
-# Move every VM pin in .env to the newest upstream source.
+# Move every VM pin in pins.env to the newest upstream source.
 #
 # This benchmark tracks the latest code of each VM, not its latest stable
 # release:
@@ -9,13 +9,13 @@
 #     pre-releases included, and its adapter lockfile is regenerated.
 #
 # Pins stay exact (full commit SHAs, exact package versions), so a run is
-# still reproducible from the .env committed with it. Toolchain versions are
+# still reproducible from the pins.env committed with it. Toolchain versions are
 # not changed, except Blood, which follows the pinned nash revision. Run from
 # the repository root; needs git, curl, python3 and docker (for the Cargo and
 # npm lockfiles).
 set -euo pipefail
 
-ENV_FILE=".env"
+ENV_FILE="pins.env"
 [[ -f "$ENV_FILE" && -f Dockerfile ]] || { echo "run from the repository root" >&2; exit 1; }
 
 env_get() { sed -n "s/^$1=//p" "$ENV_FILE" | head -1; }
