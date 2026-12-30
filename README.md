@@ -122,7 +122,7 @@ Ranked per transaction: a VM's time for a transaction is the sum of its times fo
 | **Scalus** | Scala / JVM | JMH | [scalus3/scalus](https://github.com/scalus3/scalus) |
 | **Julc** | Java | JMH (CEK) | [bloxbean/julc](https://github.com/bloxbean/julc) |
 | **Bean** | Java / JVM | JMH (CEK) | [zw3rk/bean](https://github.com/zw3rk/bean) (`plutus-uplc`) |
-| **Nash** | Blood / native (x86-64 images only) | Custom (`harness/nash`, JSON) | [rvcas/nash](https://github.com/rvcas/nash) (`packages/uplc`) |
+| **Nash** | Blood / native (x86-64 images only) | Custom (`harness/nash`, JSON) | [orbistry/nash](https://github.com/orbistry/nash) (`packages/uplc`) |
 | **llvm-uplc** | C++ / LLVM | Custom (`uplcbench`, JSON) | [SeungheonOh/llvm-uplc](https://github.com/SeungheonOh/llvm-uplc) |
 
 ## What's Measured

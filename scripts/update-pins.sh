@@ -53,7 +53,7 @@ EOF
 # pins as they were.
 update_blood() {
     local nash_sha="$1" nash_ci blood blood_sha
-    nash_ci=$(curl -fsSL "https://raw.githubusercontent.com/rvcas/nash/${nash_sha}/.github/workflows/ci.yml") ||
+    nash_ci=$(curl -fsSL "https://raw.githubusercontent.com/orbistry/nash/${nash_sha}/.github/workflows/ci.yml") ||
         { echo "BLOOD: cannot fetch nash CI at ${nash_sha}" >&2; exit 1; }
     blood=$(printf '%s\n' "$nash_ci" | sed -n 's/^ *BLOOD_VERSION: "\([^"]*\)".*/\1/p' | head -1)
     [[ -n "$blood" ]] || { echo "BLOOD: no BLOOD_VERSION in nash CI at ${nash_sha}" >&2; exit 1; }
