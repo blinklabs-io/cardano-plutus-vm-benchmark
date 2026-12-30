@@ -168,7 +168,7 @@ UNUSABLE_VMS=()
 
 # Native binaries each runner executes that a build stage or Bun produced. VMs
 # that run on a runtime installed in this image are not listed. opshin runs on
-# the Python copied from its build stage.
+# the Python, and julc-java on the JDK, copied from its build stage.
 OPSHIN_PYTHON="python${PYTHON_VERSION:-3.14}"
 declare -A VM_BINARIES=(
     [aiken]="/bench/aiken/bin/aiken-bench"
@@ -179,6 +179,7 @@ declare -A VM_BINARIES=(
     [llvm-uplc-jit]="/bench/llvm-uplc/uplcbench"
     [plutus-machine-aot]="/bench/plutus-machine/bench/bench-aot"
     [opshin]="$(command -v "$OPSHIN_PYTHON" || echo "/usr/local/bin/$OPSHIN_PYTHON")"
+    [julc-java]="/opt/jdk-25/bin/java"
 )
 # The arm64 image is built without the nash driver.
 if [[ "$(uname -m)" == x86_64 ]]; then
@@ -208,8 +209,9 @@ run_vm() {
         if ! bash /bench/scripts/check-elf-arch.sh host "${binaries[@]}"; then
             echo "ERROR: ${vm_name} cannot run its benchmark binary here (missing or wrong architecture)"
             # versions.csv already names this build, so a reused RUN_DIR must
-            # not keep this VM's results from an earlier one.
-            rm -f "$RUN_DIR/$vm_name"{,-eval}{.csv,-raw.log,-raw.json}
+            # not keep anything this VM's runner wrote for an earlier one.
+            rm -f "$RUN_DIR/$vm_name"{,-eval}{.csv,-raw.log,-raw.json,-criterion.csv,-jmh.csv}
+            rm -rf "$RUN_DIR/criterion-output-$vm_name"{,-eval}
             UNUSABLE_VMS+=("$vm_name")
             return 0
         fi

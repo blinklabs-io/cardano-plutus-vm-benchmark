@@ -32,8 +32,9 @@ I386 = elf(3, bits=32)
 
 def run_all(vms, runners, binaries=None, stale=(), machine=None):
     """Run run-all.sh with fake runner scripts {vm: exit status}, binaries
-    {path under /bench: contents} and files already in the run directory.
-    /bench/path is on PATH; machine overrides what uname -m prints.
+    {path under /bench: contents} and files already in the run directory (a
+    name with a slash makes a directory). /opt/jdk-25 becomes /bench/jdk-25,
+    /bench/path is on PATH, and machine overrides what uname -m prints.
     The result's `files` lists the run directory afterwards."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -55,12 +56,13 @@ def run_all(vms, runners, binaries=None, stale=(), machine=None):
             runner.write_text(f'#!/bin/bash\necho "fake {vm}"\nexit {status}\n')
         text = re.sub(
             r"(?<!\w)/bench(?=[/\"\s])", str(bench), (SCRIPTS / "run-all.sh").read_text()
-        )
+        ).replace("/opt/jdk-25/", f"{bench}/jdk-25/")
         script = root / "run-all.sh"
         script.write_text(text)
         run_dir = root / "results" / "run"
         run_dir.mkdir(parents=True)
         for name in stale:
+            (run_dir / name).parent.mkdir(exist_ok=True)
             (run_dir / name).write_text("stale\n")
         path = bench / "path"
         path.mkdir(exist_ok=True)
@@ -120,6 +122,7 @@ class RunAllTests(unittest.TestCase):
             "llvm-uplc-jit": ["llvm-uplc/uplcbench"],
             "plutus-machine-aot": ["plutus-machine/bench/bench-aot"],
             "opshin": ["path/python0.0-test"],
+            "julc-java": ["jdk-25/bin/java"],
         }
         binaries = {p: elf(HOST_MACHINE) for paths in vms.values() for p in paths}
         result = run_all(list(vms), {vm: 0 for vm in vms}, binaries)
@@ -163,6 +166,46 @@ class RunAllTests(unittest.TestCase):
         self.assertNotIn("plutuz.csv", result.files)
         self.assertNotIn("plutuz-eval.csv", result.files)
         self.assertIn("aiken.csv", result.files)
+
+    def test_wrong_architecture_julc_jdk_fails_the_run(self):
+        result = run_all(["julc-java"], {"julc-java": 0}, {"jdk-25/bin/java": I386})
+        out = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 4, out)
+        self.assertIn("no usable benchmark binary for: julc-java", out)
+        self.assertNotIn("fake julc-java", out)
+
+    def test_unusable_vm_leaves_none_of_its_runner_outputs(self):
+        # What each run-<vm>.sh writes to the run directory.
+        tiers = ("", "-eval")
+        logs = {
+            vm: [f"{vm}{t}{kind}" for t in tiers for kind in (".csv", "-raw.log")]
+            for vm in ("aiken", "amaru-uplc", "plutigo", "plutuz", "haskell",
+                       "opshin", "nash", "plutus-machine-aot")
+        }
+        for vm in ("aiken", "amaru-uplc"):
+            logs[vm] += [f"criterion-output-{vm}{t}/estimates.json" for t in tiers]
+        for vm in ("plutuz", "nash", "plutus-machine-aot"):
+            logs[vm] += [f"{vm}{t}-raw.json" for t in tiers]
+        logs["haskell"] += [f"haskell{t}-criterion.csv" for t in tiers]
+        logs["llvm-uplc-jit"] = [
+            "llvm-uplc-jit-eval.csv", "llvm-uplc-jit-raw.log", "llvm-uplc-jit-raw.json",
+        ]
+        logs["julc-java"] = [
+            "julc-java-eval.csv", "julc-java-raw.log", "julc-java-jmh.csv",
+        ]
+        for vm, outputs in logs.items():
+            with self.subTest(vm=vm):
+                others = [f for v, fs in logs.items() if v != vm for f in fs]
+                others += ["plutus-machine.csv", "bean-jmh.csv"]
+                # No binaries exist, so the VM is unusable.
+                result = run_all(
+                    [vm], {vm: 0}, stale=outputs + others, machine="x86_64",
+                )
+                self.assertEqual(result.returncode, 4, result.stdout + result.stderr)
+                left = {f.split("/")[0] for f in outputs} & result.files
+                self.assertEqual(left, set())
+                kept = {f.split("/")[0] for f in others}
+                self.assertEqual(kept - result.files, set())
 
     def test_runtime_mismatch_still_aborts_immediately(self):
         result = run_all(["mismatch", "good"], {"mismatch": 3, "good": 0})

@@ -260,6 +260,12 @@ WORKDIR /src
 # Build fat JMH benchmark JAR (includes all dependencies)
 RUN ./gradlew :julc-benchmark:jmhJar --no-daemon
 
+# Fail the build if the JDK is for another architecture than the image (a base
+# image tag can resolve to a platform other than the build's). The runtime
+# stage copies this JDK.
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /root/.sdkman/candidates/java/current/bin/java
 
 # =============================================================================
 # Build stage: Bean (Java / JVM / JMH)
