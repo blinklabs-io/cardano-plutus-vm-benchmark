@@ -161,6 +161,21 @@ fi
 
 # Exit status a runner uses when its benchmark ran on the wrong runtime.
 RUNTIME_MISMATCH=3
+# Exit status of this script when a VM's native binary is missing or built for
+# another architecture. Unlike failing programs, that fails the whole run.
+RUNNER_UNUSABLE=4
+UNUSABLE_VMS=()
+
+# Native binaries each runner executes. VMs that run on a managed runtime, and
+# nash (x86-64 only, so absent on arm64 by design), are not listed.
+declare -A VM_BINARIES=(
+    [aiken]="/bench/aiken/bin/aiken-bench"
+    [amaru-uplc]="/bench/amaru-uplc/bin/use_cases"
+    [plutigo]="/bench/plutigo/plutigo-bench"
+    [plutuz]="/bench/plutuz/zig-out/bin/bench"
+    [haskell]="/bench/haskell/bin/validation /bench/haskell/bin/validation-flat"
+    [llvm-uplc-jit]="/bench/llvm-uplc/uplcbench"
+)
 
 run_vm() {
     local vm_name="$1"
@@ -175,6 +190,19 @@ run_vm() {
     echo "---------------------------------------------"
     echo " Running: ${vm_name}"
     echo "---------------------------------------------"
+
+    # A binary for another architecture (BuildKit falls back to one when a base
+    # image has no entry for the platform) fails to exec, and the runner would
+    # report every program as failed. Do not run it.
+    if [[ -n "${VM_BINARIES[$vm_name]:-}" ]]; then
+        local binaries
+        read -ra binaries <<< "${VM_BINARIES[$vm_name]}"
+        if ! bash /bench/scripts/check-elf-arch.sh host "${binaries[@]}"; then
+            echo "ERROR: ${vm_name} cannot run its benchmark binary here (missing or wrong architecture)"
+            UNUSABLE_VMS+=("$vm_name")
+            return 0
+        fi
+    fi
 
     local rc=0
     "${PRIORITY[@]}" bash "$script" "$RUN_DIR" || rc=$?
@@ -215,3 +243,10 @@ echo "============================================="
 echo " Benchmark suite complete"
 echo " Results: ${RUN_DIR}"
 echo "============================================="
+
+if (( ${#UNUSABLE_VMS[@]} > 0 )); then
+    echo ""
+    echo "ERROR: run failed: no usable benchmark binary for: ${UNUSABLE_VMS[*]}"
+    echo "       These VMs were not measured; do not publish this run."
+    exit "$RUNNER_UNUSABLE"
+fi
