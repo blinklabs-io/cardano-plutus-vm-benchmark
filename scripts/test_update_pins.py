@@ -121,7 +121,7 @@ import sys
 url = sys.argv[-1]
 open({str(urls)!r}, "a").write(url + "\\n")
 ci = {ci!r}
-if "/rvcas/nash/" in url:
+if "/orbistry/nash/" in url:
     if ci is None:
         sys.exit(22)
     sys.stdout.write(ci)
@@ -154,7 +154,7 @@ else:
         self.assertEqual(pins["BLOOD_VERSION"], "0.0.25")
         self.assertEqual(pins["BLOOD_SHA256"], hashlib.sha256(self.ARCHIVE).hexdigest())
         self.assertIn(
-            f"https://raw.githubusercontent.com/rvcas/nash/{self.SHA}/.github/workflows/ci.yml", urls
+            f"https://raw.githubusercontent.com/orbistry/nash/{self.SHA}/.github/workflows/ci.yml", urls
         )
         self.assertIn("/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz", "\n".join(urls))
 
