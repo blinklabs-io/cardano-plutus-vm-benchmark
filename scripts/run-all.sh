@@ -166,8 +166,10 @@ RUNTIME_MISMATCH=3
 RUNNER_UNUSABLE=4
 UNUSABLE_VMS=()
 
-# Native binaries each runner executes. VMs that run on a managed runtime, and
-# nash (x86-64 only, so absent on arm64 by design), are not listed.
+# Native binaries each runner executes that a build stage or Bun produced. VMs
+# that run on a runtime installed in this image are not listed. opshin runs on
+# the Python copied from its build stage.
+OPSHIN_PYTHON="python${PYTHON_VERSION:-3.14}"
 declare -A VM_BINARIES=(
     [aiken]="/bench/aiken/bin/aiken-bench"
     [amaru-uplc]="/bench/amaru-uplc/bin/use_cases"
@@ -175,7 +177,13 @@ declare -A VM_BINARIES=(
     [plutuz]="/bench/plutuz/zig-out/bin/bench"
     [haskell]="/bench/haskell/bin/validation /bench/haskell/bin/validation-flat"
     [llvm-uplc-jit]="/bench/llvm-uplc/uplcbench"
+    [plutus-machine-aot]="/bench/plutus-machine/bench/bench-aot"
+    [opshin]="$(command -v "$OPSHIN_PYTHON" || echo "/usr/local/bin/$OPSHIN_PYTHON")"
 )
+# The arm64 image is built without the nash driver.
+if [[ "$(uname -m)" == x86_64 ]]; then
+    VM_BINARIES[nash]="/bench/nash/pvb"
+fi
 
 run_vm() {
     local vm_name="$1"
@@ -199,6 +207,9 @@ run_vm() {
         read -ra binaries <<< "${VM_BINARIES[$vm_name]}"
         if ! bash /bench/scripts/check-elf-arch.sh host "${binaries[@]}"; then
             echo "ERROR: ${vm_name} cannot run its benchmark binary here (missing or wrong architecture)"
+            # versions.csv already names this build, so a reused RUN_DIR must
+            # not keep this VM's results from an earlier one.
+            rm -f "$RUN_DIR/$vm_name"{,-eval}{.csv,-raw.log,-raw.json}
             UNUSABLE_VMS+=("$vm_name")
             return 0
         fi

@@ -200,6 +200,13 @@ WORKDIR /src
 # cbor2 6 removed CBORDecodeValueError, which cbor2pure (via pycardano) imports
 RUN pip install --no-cache-dir . "cbor2<6"
 
+# Fail the build if the output is for another architecture than the image
+# (a base image tag can resolve to a platform other than the build's). The
+# runtime stage copies this Python as well as the library.
+ARG TARGETARCH
+COPY scripts/check-elf-arch.sh /usr/local/bin/check-elf-arch
+RUN check-elf-arch "$TARGETARCH" /usr/local/bin/python3 /usr/local/lib/libsecp256k1.so
+
 # =============================================================================
 # Build stage: Scalus (Scala / JVM / JMH)
 # =============================================================================

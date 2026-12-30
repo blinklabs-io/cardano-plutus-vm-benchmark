@@ -3,8 +3,8 @@
 #
 # Exits non-zero unless every file is a 64-bit little-endian ELF whose machine
 # is <arch> (amd64, arm64, x86_64 or aarch64; "host" means `uname -m`). The
-# Dockerfile runs it in each stage that compiles native code with $TARGETARCH,
-# and the runners run it with "host" before they execute their binary.
+# Dockerfile runs it with $TARGETARCH in each stage that compiles native code,
+# and run-all.sh runs it with "host" before it starts a VM's runner.
 # Exit status: 0 all match, 1 a file is for another architecture or not an
 # ELF, 2 a file is missing or the arguments are wrong.
 set -eu

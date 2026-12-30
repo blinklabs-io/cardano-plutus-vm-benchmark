@@ -30,9 +30,11 @@ HOST_MACHINE = {"x86_64": 62, "aarch64": 183, "arm64": 183}[platform.machine()]
 I386 = elf(3, bits=32)
 
 
-def run_all(vms, runners, binaries=None):
-    """Run run-all.sh with fake runner scripts {vm: exit status} and binaries
-    {path under /bench: contents}."""
+def run_all(vms, runners, binaries=None, stale=(), machine=None):
+    """Run run-all.sh with fake runner scripts {vm: exit status}, binaries
+    {path under /bench: contents} and files already in the run directory.
+    /bench/path is on PATH; machine overrides what uname -m prints.
+    The result's `files` lists the run directory afterwards."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         bench = root / "bench"
@@ -56,17 +58,29 @@ def run_all(vms, runners, binaries=None):
         )
         script = root / "run-all.sh"
         script.write_text(text)
-        results = root / "results"
-        results.mkdir()
+        run_dir = root / "results" / "run"
+        run_dir.mkdir(parents=True)
+        for name in stale:
+            (run_dir / name).write_text("stale\n")
+        path = bench / "path"
+        path.mkdir(exist_ok=True)
+        if machine:
+            uname = path / "uname"
+            uname.write_text(f'#!/bin/sh\n[ "$1" = -m ] && echo {machine} || echo test\n')
+            uname.chmod(0o755)
         env = {
             **os.environ,
-            "RESULTS_DIR": str(results),
+            "PATH": f"{path}:{os.environ['PATH']}",
+            "PYTHON_VERSION": "0.0-test",
+            "RUN_DIR": str(run_dir),
             "BENCH_VMS": ",".join(vms),
             "HOST_CPU": "test",
         }
-        return subprocess.run(
+        result = subprocess.run(
             ["bash", str(script)], capture_output=True, text=True, env=env, cwd=root,
         )
+        result.files = {f.name for f in run_dir.iterdir()}
+        return result
 
 
 class RunAllTests(unittest.TestCase):
@@ -104,6 +118,8 @@ class RunAllTests(unittest.TestCase):
             "plutuz": ["plutuz/zig-out/bin/bench"],
             "haskell": ["haskell/bin/validation", "haskell/bin/validation-flat"],
             "llvm-uplc-jit": ["llvm-uplc/uplcbench"],
+            "plutus-machine-aot": ["plutus-machine/bench/bench-aot"],
+            "opshin": ["path/python0.0-test"],
         }
         binaries = {p: elf(HOST_MACHINE) for paths in vms.values() for p in paths}
         result = run_all(list(vms), {vm: 0 for vm in vms}, binaries)
@@ -113,11 +129,40 @@ class RunAllTests(unittest.TestCase):
             self.assertIn(f"OK: {vm} completed", out)
 
     def test_vm_without_a_listed_binary_is_not_checked(self):
-        # nash is absent on arm64 by design; managed-runtime VMs have no ELF.
-        result = run_all(["nash"], {"nash": 1})
+        result = run_all(["bean"], {"bean": 1})
+        out = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, out)
+        self.assertIn("FAIL: bean exited with code 1", out)
+
+    def test_nash_is_required_on_x86_64_only(self):
+        # The arm64 image is built without the nash driver.
+        result = run_all(["nash"], {"nash": 1}, machine="aarch64")
         out = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, out)
         self.assertIn("FAIL: nash exited with code 1", out)
+
+        result = run_all(["nash"], {"nash": 0}, machine="x86_64")
+        out = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 4, out)
+        self.assertIn("no usable benchmark binary for: nash", out)
+
+    def test_wrong_architecture_opshin_python_fails_the_run(self):
+        result = run_all(["opshin"], {"opshin": 0}, {"path/python0.0-test": I386})
+        out = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 4, out)
+        self.assertIn("no usable benchmark binary for: opshin", out)
+
+    def test_unusable_vm_leaves_no_results_from_an_earlier_run(self):
+        # versions.csv already names the new revision, so rows kept from an
+        # earlier run would be reported as measurements of it.
+        result = run_all(
+            ["plutuz"], {"plutuz": 0},
+            stale=["plutuz.csv", "plutuz-eval.csv", "aiken.csv"],
+        )
+        self.assertEqual(result.returncode, 4, result.stdout + result.stderr)
+        self.assertNotIn("plutuz.csv", result.files)
+        self.assertNotIn("plutuz-eval.csv", result.files)
+        self.assertIn("aiken.csv", result.files)
 
     def test_runtime_mismatch_still_aborts_immediately(self):
         result = run_all(["mismatch", "good"], {"mismatch": 3, "good": 0})
