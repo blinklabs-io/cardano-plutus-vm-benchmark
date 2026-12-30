@@ -30,8 +30,8 @@ Please be respectful and constructive in all interactions. We're building tools 
 ### Running Locally
 
 ```bash
-docker compose build
-docker compose run --rm benchmark
+docker compose --env-file pins.env build
+docker compose --env-file pins.env run --rm benchmark
 ```
 
 ## Development Workflow
@@ -47,8 +47,8 @@ docker compose run --rm benchmark
 
 3. Test the full pipeline:
    ```bash
-   docker compose build
-   docker compose run --rm benchmark
+   docker compose --env-file pins.env build
+   docker compose --env-file pins.env run --rm benchmark
    ```
 
 4. Commit your changes following the [commit conventions](#commit-conventions)
@@ -106,7 +106,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org/) for clear an
 ```
 feat(docker): add Haskell plutus-core benchmark
 fix(parsers): handle missing stddev in Go bench output
-chore: update pinned SHAs in .env
+chore: update pinned SHAs in pins.env
 bench: results 2026-03-15
 docs: add methodology section on geometric mean
 ```
@@ -140,7 +140,7 @@ To add a new Plutus VM implementation:
 3. Add an output parser in `parsers/parse_<vm_name>.py`
 4. Add the VM's CSV filename to `parsers/normalize.py`
 5. Add the VM to `VM_ORDER` and `VM_LABELS` in `report/generate_report.py`
-6. Add an exact source revision or released package version to `.env`
+6. Add an exact source revision or released package version to `pins.env`
 7. Update `README.md` and `METHODOLOGY.md`
 
 ## Updating VM Versions
@@ -150,10 +150,10 @@ release.
 
 1. Run `scripts/update-pins.sh` to move every VM to its newest default-branch
    commit or newest published package version. To pin one VM by hand, set its
-   full commit SHA in `.env`, or its exact package version and lockfile for
+   full commit SHA in `pins.env`, or its exact package version and lockfile for
    release-package adapters.
 2. Check that the patches in `harness/` still apply, and test with
-   `docker compose build --no-cache && docker compose run --rm benchmark`
+   `docker compose --env-file pins.env build --no-cache && docker compose --env-file pins.env run --rm benchmark`
 3. Submit PR with commit message: `chore: update <vm-name> to <commit/tag>`
 
 ### What NOT to Do

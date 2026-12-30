@@ -3,36 +3,38 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # Compose does not load pins.env by name; a missing commit pin is an error
+      # so that no image is built with empty args.
       args:
         - CHRYSALIS_REPO
-        - CHRYSALIS_SHA
+        - CHRYSALIS_SHA=${CHRYSALIS_SHA:?pass --env-file pins.env}
         - AMARU_UPLC_RUST_VERSION
         - AIKEN_REPO
-        - AIKEN_SHA
+        - AIKEN_SHA=${AIKEN_SHA:?pass --env-file pins.env}
         - AIKEN_RUST_VERSION
         - PLUTIGO_REPO
-        - PLUTIGO_SHA
+        - PLUTIGO_SHA=${PLUTIGO_SHA:?pass --env-file pins.env}
         - BLAZE_REPO
-        - BLAZE_SHA
+        - BLAZE_SHA=${BLAZE_SHA:?pass --env-file pins.env}
         - PLUTUZ_REPO
-        - PLUTUZ_SHA
+        - PLUTUZ_SHA=${PLUTUZ_SHA:?pass --env-file pins.env}
         - OPSHIN_REPO
-        - OPSHIN_SHA
+        - OPSHIN_SHA=${OPSHIN_SHA:?pass --env-file pins.env}
         - HASKELL_REPO
-        - HASKELL_SHA
+        - HASKELL_SHA=${HASKELL_SHA:?pass --env-file pins.env}
         - SCALUS_REPO
-        - SCALUS_SHA
+        - SCALUS_SHA=${SCALUS_SHA:?pass --env-file pins.env}
         - JULC_REPO
-        - JULC_SHA
+        - JULC_SHA=${JULC_SHA:?pass --env-file pins.env}
         - BEAN_REPO
-        - BEAN_SHA
+        - BEAN_SHA=${BEAN_SHA:?pass --env-file pins.env}
         - GRADLE_VERSION
         - NASH_REPO
-        - NASH_SHA
+        - NASH_SHA=${NASH_SHA:?pass --env-file pins.env}
         - BLOOD_VERSION
         - BLOOD_SHA256
         - LLVM_UPLC_REPO
-        - LLVM_UPLC_SHA
+        - LLVM_UPLC_SHA=${LLVM_UPLC_SHA:?pass --env-file pins.env}
         - DOTNET_VERSION
         - GO_VERSION
         - BUN_VERSION
@@ -47,7 +49,7 @@ services:
       - SYS_NICE
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     env_file:
-      - .env
+      - pins.env
     environment:
       - HOST_CPU
       - BENCH_CORPUS

@@ -5,7 +5,7 @@
 #   docker build -t plutus-bench .
 #   docker run -v ./results:/results plutus-bench
 
-# Toolchain versions come from .env through docker-compose build args; the
+# Toolchain versions come from pins.env through docker-compose build args; the
 # defaults only apply to a bare `docker build`. ARGs declared before the first
 # FROM are usable in FROM lines and must be re-declared inside a stage.
 ARG DOTNET_VERSION=10.0
@@ -275,7 +275,7 @@ RUN gradle :bean-benchmark:jmhJar --no-daemon \
 # Build stage: Nash UPLC VM (Blood / native)
 # =============================================================================
 # The Blood toolchain is the release nash's own CI builds with at the pinned
-# revision (BLOOD_VERSION), checked against the SHA-256 pinned in .env.
+# revision (BLOOD_VERSION), checked against the SHA-256 pinned in pins.env.
 # harness/nash is added to the pinned checkout as a workspace member next to
 # packages/uplc and built into a native executable; the toolchain is not needed
 # at runtime. BLOOD_SHA256 covers the x86-64 archive only, so an arm64 image is
