@@ -1,0 +1,922 @@
+{
+  "benchmarks": [
+    {
+      "name": "04cb6786e24f2690d94e908b31b02213b0befe91ac58923ac57951726df25cc9-spend-1",
+      "mean_ns": 256570,
+      "median_ns": 201932,
+      "min_ns": 144281,
+      "max_ns": 3690154,
+      "stddev_ns": 163285,
+      "iterations": 19454
+    },
+    {
+      "name": "0fc112573cf010b19921588bbc2b86a62e66b980e891ef482fd3e310c6d4ace8-spend-0",
+      "mean_ns": 239672,
+      "median_ns": 182489,
+      "min_ns": 141717,
+      "max_ns": 1402673,
+      "stddev_ns": 148652,
+      "iterations": 20829
+    },
+    {
+      "name": "1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-0",
+      "mean_ns": 11992425,
+      "median_ns": 11856756,
+      "min_ns": 8153110,
+      "max_ns": 18142517,
+      "stddev_ns": 1529117,
+      "iterations": 417
+    },
+    {
+      "name": "1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-2",
+      "mean_ns": 720912,
+      "median_ns": 586919,
+      "min_ns": 483671,
+      "max_ns": 2810885,
+      "stddev_ns": 302257,
+      "iterations": 6934
+    },
+    {
+      "name": "1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-3",
+      "mean_ns": 716036,
+      "median_ns": 586758,
+      "min_ns": 444967,
+      "max_ns": 3916731,
+      "stddev_ns": 302448,
+      "iterations": 6977
+    },
+    {
+      "name": "206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-0",
+      "mean_ns": 13976863,
+      "median_ns": 13913173,
+      "min_ns": 9915184,
+      "max_ns": 20491013,
+      "stddev_ns": 1535954,
+      "iterations": 358
+    },
+    {
+      "name": "206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-1",
+      "mean_ns": 737798,
+      "median_ns": 578271,
+      "min_ns": 486916,
+      "max_ns": 3094700,
+      "stddev_ns": 316047,
+      "iterations": 6774
+    },
+    {
+      "name": "316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-spend-0",
+      "mean_ns": 1524301,
+      "median_ns": 1240640,
+      "min_ns": 979688,
+      "max_ns": 5882777,
+      "stddev_ns": 526804,
+      "iterations": 3280
+    },
+    {
+      "name": "316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-withdraw-0",
+      "mean_ns": 8553722,
+      "median_ns": 8361019,
+      "min_ns": 5526124,
+      "max_ns": 13615841,
+      "stddev_ns": 1418273,
+      "iterations": 585
+    },
+    {
+      "name": "3598b54af22fda534e594138b0703ff7971c24c75a63190ec303a3ce497ab244-spend-0",
+      "mean_ns": 250172,
+      "median_ns": 194372,
+      "min_ns": 155324,
+      "max_ns": 5124599,
+      "stddev_ns": 166596,
+      "iterations": 19962
+    },
+    {
+      "name": "37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-0",
+      "mean_ns": 610130,
+      "median_ns": 506046,
+      "min_ns": 419288,
+      "max_ns": 2001836,
+      "stddev_ns": 257830,
+      "iterations": 8192
+    },
+    {
+      "name": "37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-1",
+      "mean_ns": 8367003,
+      "median_ns": 8325941,
+      "min_ns": 5920030,
+      "max_ns": 11846897,
+      "stddev_ns": 1069765,
+      "iterations": 598
+    },
+    {
+      "name": "3cff44e46e2d4712017a72cd2fe5272270af0f55745fec48b74442fd017df379-spend-0",
+      "mean_ns": 6955487,
+      "median_ns": 6696938,
+      "min_ns": 4969656,
+      "max_ns": 12117929,
+      "stddev_ns": 1295190,
+      "iterations": 719
+    },
+    {
+      "name": "3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-1",
+      "mean_ns": 8609855,
+      "median_ns": 8415313,
+      "min_ns": 5956848,
+      "max_ns": 12228647,
+      "stddev_ns": 1214339,
+      "iterations": 581
+    },
+    {
+      "name": "3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-2",
+      "mean_ns": 655048,
+      "median_ns": 530759,
+      "min_ns": 441278,
+      "max_ns": 4590089,
+      "stddev_ns": 275211,
+      "iterations": 7628
+    },
+    {
+      "name": "43dfbfbefaa184ed1010ecd05c2f5b96dd29bc062d08bc97f26187a1bd30738f-spend-0",
+      "mean_ns": 381040,
+      "median_ns": 309020,
+      "min_ns": 245213,
+      "max_ns": 1972435,
+      "stddev_ns": 188874,
+      "iterations": 13111
+    },
+    {
+      "name": "4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-0",
+      "mean_ns": 17139893,
+      "median_ns": 17119766,
+      "min_ns": 13584518,
+      "max_ns": 21474198,
+      "stddev_ns": 1562364,
+      "iterations": 292
+    },
+    {
+      "name": "4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-1",
+      "mean_ns": 15179048,
+      "median_ns": 15108533,
+      "min_ns": 11831606,
+      "max_ns": 21541941,
+      "stddev_ns": 1568501,
+      "iterations": 330
+    },
+    {
+      "name": "4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-3",
+      "mean_ns": 9821417,
+      "median_ns": 9635922,
+      "min_ns": 6689387,
+      "max_ns": 16245856,
+      "stddev_ns": 1464370,
+      "iterations": 510
+    },
+    {
+      "name": "520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-0",
+      "mean_ns": 1664610,
+      "median_ns": 1417848,
+      "min_ns": 1070370,
+      "max_ns": 5669409,
+      "stddev_ns": 503072,
+      "iterations": 3003
+    },
+    {
+      "name": "520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-1",
+      "mean_ns": 1519269,
+      "median_ns": 1234945,
+      "min_ns": 1012342,
+      "max_ns": 5567224,
+      "stddev_ns": 522856,
+      "iterations": 3291
+    },
+    {
+      "name": "520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-2",
+      "mean_ns": 1539310,
+      "median_ns": 1286416,
+      "min_ns": 1001038,
+      "max_ns": 4181082,
+      "stddev_ns": 516456,
+      "iterations": 3248
+    },
+    {
+      "name": "520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-4",
+      "mean_ns": 945776,
+      "median_ns": 780327,
+      "min_ns": 662181,
+      "max_ns": 2666267,
+      "stddev_ns": 347564,
+      "iterations": 5285
+    },
+    {
+      "name": "520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-withdraw-0",
+      "mean_ns": 34623306,
+      "median_ns": 34253322,
+      "min_ns": 29962222,
+      "max_ns": 49441094,
+      "stddev_ns": 2645809,
+      "iterations": 145
+    },
+    {
+      "name": "5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-0",
+      "mean_ns": 11840550,
+      "median_ns": 11640195,
+      "min_ns": 9254653,
+      "max_ns": 20381992,
+      "stddev_ns": 1547478,
+      "iterations": 423
+    },
+    {
+      "name": "5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-1",
+      "mean_ns": 649008,
+      "median_ns": 550392,
+      "min_ns": 440798,
+      "max_ns": 4238697,
+      "stddev_ns": 253619,
+      "iterations": 7701
+    },
+    {
+      "name": "5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-withdraw-0",
+      "mean_ns": 1006759,
+      "median_ns": 791301,
+      "min_ns": 676003,
+      "max_ns": 3107264,
+      "stddev_ns": 396309,
+      "iterations": 4965
+    },
+    {
+      "name": "56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-1",
+      "mean_ns": 6043105,
+      "median_ns": 5917789,
+      "min_ns": 4135471,
+      "max_ns": 10221195,
+      "stddev_ns": 1125169,
+      "iterations": 828
+    },
+    {
+      "name": "56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-3",
+      "mean_ns": 2285223,
+      "median_ns": 1973478,
+      "min_ns": 1516230,
+      "max_ns": 5173387,
+      "stddev_ns": 721040,
+      "iterations": 2188
+    },
+    {
+      "name": "5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-0",
+      "mean_ns": 709223,
+      "median_ns": 573619,
+      "min_ns": 443914,
+      "max_ns": 3658120,
+      "stddev_ns": 315694,
+      "iterations": 7047
+    },
+    {
+      "name": "5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-2",
+      "mean_ns": 1212521,
+      "median_ns": 958841,
+      "min_ns": 786605,
+      "max_ns": 8534851,
+      "stddev_ns": 475459,
+      "iterations": 4123
+    },
+    {
+      "name": "5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-withdraw-0",
+      "mean_ns": 15095822,
+      "median_ns": 15361902,
+      "min_ns": 11410101,
+      "max_ns": 20090048,
+      "stddev_ns": 1566583,
+      "iterations": 332
+    },
+    {
+      "name": "5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-0",
+      "mean_ns": 1294109,
+      "median_ns": 1087223,
+      "min_ns": 890920,
+      "max_ns": 3278269,
+      "stddev_ns": 424791,
+      "iterations": 3863
+    },
+    {
+      "name": "5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-1",
+      "mean_ns": 676538,
+      "median_ns": 531074,
+      "min_ns": 453438,
+      "max_ns": 3460799,
+      "stddev_ns": 295068,
+      "iterations": 7387
+    },
+    {
+      "name": "5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-withdraw-0",
+      "mean_ns": 14923633,
+      "median_ns": 14798144,
+      "min_ns": 12465235,
+      "max_ns": 18128173,
+      "stddev_ns": 1296714,
+      "iterations": 336
+    },
+    {
+      "name": "5e1d902963b3cef77bd9bff968f8f93229853319bc7e606302094a80ac4e8bbc-spend-1",
+      "mean_ns": 262303,
+      "median_ns": 211328,
+      "min_ns": 167586,
+      "max_ns": 1770171,
+      "stddev_ns": 155611,
+      "iterations": 19038
+    },
+    {
+      "name": "7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-0",
+      "mean_ns": 1545803,
+      "median_ns": 1239537,
+      "min_ns": 1022092,
+      "max_ns": 5304347,
+      "stddev_ns": 556853,
+      "iterations": 3234
+    },
+    {
+      "name": "7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-2",
+      "mean_ns": 1030182,
+      "median_ns": 838016,
+      "min_ns": 671430,
+      "max_ns": 3063992,
+      "stddev_ns": 402620,
+      "iterations": 4852
+    },
+    {
+      "name": "7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-3",
+      "mean_ns": 1498291,
+      "median_ns": 1206233,
+      "min_ns": 1012376,
+      "max_ns": 4781915,
+      "stddev_ns": 510430,
+      "iterations": 3337
+    },
+    {
+      "name": "7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-4",
+      "mean_ns": 1620399,
+      "median_ns": 1370034,
+      "min_ns": 1050441,
+      "max_ns": 3883890,
+      "stddev_ns": 544665,
+      "iterations": 3085
+    },
+    {
+      "name": "7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-withdraw-0",
+      "mean_ns": 35545568,
+      "median_ns": 35365104,
+      "min_ns": 28312534,
+      "max_ns": 50935247,
+      "stddev_ns": 3558946,
+      "iterations": 141
+    },
+    {
+      "name": "81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-spend-0",
+      "mean_ns": 1096462,
+      "median_ns": 945316,
+      "min_ns": 702368,
+      "max_ns": 4409781,
+      "stddev_ns": 374213,
+      "iterations": 4559
+    },
+    {
+      "name": "81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-withdraw-0",
+      "mean_ns": 7789553,
+      "median_ns": 7699979,
+      "min_ns": 5177057,
+      "max_ns": 11745488,
+      "stddev_ns": 1294487,
+      "iterations": 642
+    },
+    {
+      "name": "8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-1",
+      "mean_ns": 1210384,
+      "median_ns": 977507,
+      "min_ns": 807948,
+      "max_ns": 3511513,
+      "stddev_ns": 445999,
+      "iterations": 4130
+    },
+    {
+      "name": "8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-2",
+      "mean_ns": 676643,
+      "median_ns": 556598,
+      "min_ns": 454769,
+      "max_ns": 2138055,
+      "stddev_ns": 281465,
+      "iterations": 7386
+    },
+    {
+      "name": "8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-withdraw-0",
+      "mean_ns": 14781167,
+      "median_ns": 14797390,
+      "min_ns": 11386308,
+      "max_ns": 19415802,
+      "stddev_ns": 1243016,
+      "iterations": 339
+    },
+    {
+      "name": "8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-spend-0",
+      "mean_ns": 701368,
+      "median_ns": 590358,
+      "min_ns": 481795,
+      "max_ns": 2481147,
+      "stddev_ns": 276628,
+      "iterations": 7126
+    },
+    {
+      "name": "8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-withdraw-0",
+      "mean_ns": 3742107,
+      "median_ns": 3484239,
+      "min_ns": 2517548,
+      "max_ns": 8319045,
+      "stddev_ns": 941671,
+      "iterations": 1336
+    },
+    {
+      "name": "89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-0",
+      "mean_ns": 700871,
+      "median_ns": 560539,
+      "min_ns": 445069,
+      "max_ns": 3732139,
+      "stddev_ns": 300770,
+      "iterations": 7132
+    },
+    {
+      "name": "89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-1",
+      "mean_ns": 1187582,
+      "median_ns": 939757,
+      "min_ns": 785099,
+      "max_ns": 3167404,
+      "stddev_ns": 444959,
+      "iterations": 4210
+    },
+    {
+      "name": "89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-withdraw-0",
+      "mean_ns": 15293303,
+      "median_ns": 14991171,
+      "min_ns": 11487420,
+      "max_ns": 21957429,
+      "stddev_ns": 1809671,
+      "iterations": 327
+    },
+    {
+      "name": "8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-1",
+      "mean_ns": 12836847,
+      "median_ns": 12575479,
+      "min_ns": 9372980,
+      "max_ns": 19298378,
+      "stddev_ns": 1657957,
+      "iterations": 390
+    },
+    {
+      "name": "8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-2",
+      "mean_ns": 688562,
+      "median_ns": 573704,
+      "min_ns": 473706,
+      "max_ns": 3154802,
+      "stddev_ns": 276356,
+      "iterations": 7258
+    },
+    {
+      "name": "8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-withdraw-0",
+      "mean_ns": 1070444,
+      "median_ns": 844272,
+      "min_ns": 723317,
+      "max_ns": 4167697,
+      "stddev_ns": 407108,
+      "iterations": 4670
+    },
+    {
+      "name": "90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-0",
+      "mean_ns": 1532735,
+      "median_ns": 1238310,
+      "min_ns": 1030321,
+      "max_ns": 4113237,
+      "stddev_ns": 530708,
+      "iterations": 3263
+    },
+    {
+      "name": "90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-1",
+      "mean_ns": 1510786,
+      "median_ns": 1214516,
+      "min_ns": 1007838,
+      "max_ns": 4733002,
+      "stddev_ns": 533846,
+      "iterations": 3310
+    },
+    {
+      "name": "90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-2",
+      "mean_ns": 1021501,
+      "median_ns": 846773,
+      "min_ns": 671707,
+      "max_ns": 3021836,
+      "stddev_ns": 379502,
+      "iterations": 4894
+    },
+    {
+      "name": "90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-3",
+      "mean_ns": 1494607,
+      "median_ns": 1194372,
+      "min_ns": 999726,
+      "max_ns": 5541457,
+      "stddev_ns": 545972,
+      "iterations": 3346
+    },
+    {
+      "name": "90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-withdraw-0",
+      "mean_ns": 34190251,
+      "median_ns": 34179685,
+      "min_ns": 28586889,
+      "max_ns": 40352790,
+      "stddev_ns": 2181487,
+      "iterations": 147
+    },
+    {
+      "name": "9821e1defa09d0e9407e4ce6622ead240125df3df75fba63539c55afd841d6f8-spend-1",
+      "mean_ns": 279433,
+      "median_ns": 223777,
+      "min_ns": 166996,
+      "max_ns": 1879637,
+      "stddev_ns": 161922,
+      "iterations": 17871
+    },
+    {
+      "name": "9b456b77cfc279bd3d80822b553952720e452fddc05c47cac387f1d4f6da6700-spend-1",
+      "mean_ns": 267349,
+      "median_ns": 218058,
+      "min_ns": 150991,
+      "max_ns": 3423489,
+      "stddev_ns": 163378,
+      "iterations": 18679
+    },
+    {
+      "name": "9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-spend-0",
+      "mean_ns": 1157734,
+      "median_ns": 943149,
+      "min_ns": 723708,
+      "max_ns": 3360705,
+      "stddev_ns": 423459,
+      "iterations": 4319
+    },
+    {
+      "name": "9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-withdraw-0",
+      "mean_ns": 7328527,
+      "median_ns": 7186681,
+      "min_ns": 4888813,
+      "max_ns": 12077534,
+      "stddev_ns": 1157482,
+      "iterations": 683
+    },
+    {
+      "name": "a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-0",
+      "mean_ns": 1149359,
+      "median_ns": 907080,
+      "min_ns": 776430,
+      "max_ns": 4482762,
+      "stddev_ns": 437590,
+      "iterations": 4349
+    },
+    {
+      "name": "a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-2",
+      "mean_ns": 640066,
+      "median_ns": 521029,
+      "min_ns": 435764,
+      "max_ns": 2536254,
+      "stddev_ns": 271275,
+      "iterations": 7808
+    },
+    {
+      "name": "a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-withdraw-0",
+      "mean_ns": 14402140,
+      "median_ns": 14499991,
+      "min_ns": 11109513,
+      "max_ns": 19205967,
+      "stddev_ns": 1263475,
+      "iterations": 348
+    },
+    {
+      "name": "a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-0",
+      "mean_ns": 800056,
+      "median_ns": 665556,
+      "min_ns": 511028,
+      "max_ns": 3252271,
+      "stddev_ns": 312354,
+      "iterations": 6247
+    },
+    {
+      "name": "a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-1",
+      "mean_ns": 1246954,
+      "median_ns": 1010558,
+      "min_ns": 853414,
+      "max_ns": 3547616,
+      "stddev_ns": 446830,
+      "iterations": 4009
+    },
+    {
+      "name": "a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-3",
+      "mean_ns": 773858,
+      "median_ns": 630896,
+      "min_ns": 504854,
+      "max_ns": 2747022,
+      "stddev_ns": 324189,
+      "iterations": 6459
+    },
+    {
+      "name": "a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-withdraw-0",
+      "mean_ns": 19313491,
+      "median_ns": 18888371,
+      "min_ns": 15171043,
+      "max_ns": 27292682,
+      "stddev_ns": 2190454,
+      "iterations": 259
+    },
+    {
+      "name": "b045c8789a4d7d250c7971e12d4bd0a7e423015e18489e91b1d42967c0c1aea6-spend-0",
+      "mean_ns": 4281355,
+      "median_ns": 4143727,
+      "min_ns": 2712832,
+      "max_ns": 7678536,
+      "stddev_ns": 911022,
+      "iterations": 1168
+    },
+    {
+      "name": "beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-1",
+      "mean_ns": 2930443,
+      "median_ns": 2580695,
+      "min_ns": 1928278,
+      "max_ns": 6710187,
+      "stddev_ns": 803883,
+      "iterations": 1706
+    },
+    {
+      "name": "beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-3",
+      "mean_ns": 6491359,
+      "median_ns": 6238877,
+      "min_ns": 4301367,
+      "max_ns": 11459016,
+      "stddev_ns": 1325950,
+      "iterations": 771
+    },
+    {
+      "name": "c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-0",
+      "mean_ns": 1711735,
+      "median_ns": 1466805,
+      "min_ns": 1123173,
+      "max_ns": 4718958,
+      "stddev_ns": 552161,
+      "iterations": 2921
+    },
+    {
+      "name": "c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-1",
+      "mean_ns": 6305700,
+      "median_ns": 6206432,
+      "min_ns": 4244219,
+      "max_ns": 10414619,
+      "stddev_ns": 1130832,
+      "iterations": 793
+    },
+    {
+      "name": "c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-0",
+      "mean_ns": 30447406,
+      "median_ns": 30394870,
+      "min_ns": 24670824,
+      "max_ns": 39935600,
+      "stddev_ns": 2449714,
+      "iterations": 165
+    },
+    {
+      "name": "c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-2",
+      "mean_ns": 28978441,
+      "median_ns": 28578324,
+      "min_ns": 24341978,
+      "max_ns": 36305292,
+      "stddev_ns": 2563447,
+      "iterations": 173
+    },
+    {
+      "name": "c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-3",
+      "mean_ns": 9037206,
+      "median_ns": 9013560,
+      "min_ns": 5926423,
+      "max_ns": 12770049,
+      "stddev_ns": 1189461,
+      "iterations": 554
+    },
+    {
+      "name": "c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-0",
+      "mean_ns": 889013,
+      "median_ns": 748873,
+      "min_ns": 571132,
+      "max_ns": 5154251,
+      "stddev_ns": 326368,
+      "iterations": 5622
+    },
+    {
+      "name": "c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-1",
+      "mean_ns": 841643,
+      "median_ns": 681200,
+      "min_ns": 568785,
+      "max_ns": 2852082,
+      "stddev_ns": 337255,
+      "iterations": 5939
+    },
+    {
+      "name": "c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-2",
+      "mean_ns": 1299159,
+      "median_ns": 1079578,
+      "min_ns": 938576,
+      "max_ns": 3169648,
+      "stddev_ns": 440297,
+      "iterations": 3848
+    },
+    {
+      "name": "c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-4",
+      "mean_ns": 841483,
+      "median_ns": 662057,
+      "min_ns": 562296,
+      "max_ns": 4182453,
+      "stddev_ns": 338670,
+      "iterations": 5940
+    },
+    {
+      "name": "c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-withdraw-0",
+      "mean_ns": 24095807,
+      "median_ns": 23653690,
+      "min_ns": 19032901,
+      "max_ns": 33392848,
+      "stddev_ns": 2913008,
+      "iterations": 208
+    },
+    {
+      "name": "c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-2",
+      "mean_ns": 3347139,
+      "median_ns": 3187643,
+      "min_ns": 1893378,
+      "max_ns": 6943659,
+      "stddev_ns": 909032,
+      "iterations": 1494
+    },
+    {
+      "name": "c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-3",
+      "mean_ns": 18511464,
+      "median_ns": 18524910,
+      "min_ns": 13618621,
+      "max_ns": 25588034,
+      "stddev_ns": 1759945,
+      "iterations": 271
+    },
+    {
+      "name": "d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-spend-2",
+      "mean_ns": 1208723,
+      "median_ns": 987584,
+      "min_ns": 765658,
+      "max_ns": 3252681,
+      "stddev_ns": 464403,
+      "iterations": 4135
+    },
+    {
+      "name": "d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-0",
+      "mean_ns": 1115680,
+      "median_ns": 891050,
+      "min_ns": 726558,
+      "max_ns": 4138046,
+      "stddev_ns": 428325,
+      "iterations": 4481
+    },
+    {
+      "name": "d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-1",
+      "mean_ns": 7343486,
+      "median_ns": 7276078,
+      "min_ns": 4951176,
+      "max_ns": 10950691,
+      "stddev_ns": 1085926,
+      "iterations": 682
+    },
+    {
+      "name": "dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-0",
+      "mean_ns": 1226474,
+      "median_ns": 1034317,
+      "min_ns": 806574,
+      "max_ns": 4354208,
+      "stddev_ns": 404655,
+      "iterations": 4076
+    },
+    {
+      "name": "dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-1",
+      "mean_ns": 671220,
+      "median_ns": 526086,
+      "min_ns": 439653,
+      "max_ns": 2487605,
+      "stddev_ns": 295269,
+      "iterations": 7446
+    },
+    {
+      "name": "dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-withdraw-0",
+      "mean_ns": 15358950,
+      "median_ns": 15503082,
+      "min_ns": 11961761,
+      "max_ns": 21089068,
+      "stddev_ns": 1448339,
+      "iterations": 326
+    },
+    {
+      "name": "e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-0",
+      "mean_ns": 718695,
+      "median_ns": 594173,
+      "min_ns": 469785,
+      "max_ns": 3664012,
+      "stddev_ns": 306308,
+      "iterations": 6954
+    },
+    {
+      "name": "e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-2",
+      "mean_ns": 1156686,
+      "median_ns": 915346,
+      "min_ns": 783385,
+      "max_ns": 3393545,
+      "stddev_ns": 441986,
+      "iterations": 4322
+    },
+    {
+      "name": "e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-withdraw-0",
+      "mean_ns": 15675217,
+      "median_ns": 15303566,
+      "min_ns": 11669778,
+      "max_ns": 29455445,
+      "stddev_ns": 2338858,
+      "iterations": 319
+    },
+    {
+      "name": "e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-0",
+      "mean_ns": 702687,
+      "median_ns": 572683,
+      "min_ns": 443790,
+      "max_ns": 2381976,
+      "stddev_ns": 299901,
+      "iterations": 7112
+    },
+    {
+      "name": "e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-1",
+      "mean_ns": 8620485,
+      "median_ns": 8543442,
+      "min_ns": 5833923,
+      "max_ns": 14810085,
+      "stddev_ns": 1282430,
+      "iterations": 580
+    },
+    {
+      "name": "f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-0",
+      "mean_ns": 671140,
+      "median_ns": 539094,
+      "min_ns": 456437,
+      "max_ns": 3608287,
+      "stddev_ns": 291420,
+      "iterations": 7447
+    },
+    {
+      "name": "f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-2",
+      "mean_ns": 12468385,
+      "median_ns": 12443024,
+      "min_ns": 9298106,
+      "max_ns": 17278537,
+      "stddev_ns": 1241511,
+      "iterations": 402
+    },
+    {
+      "name": "f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-withdraw-0",
+      "mean_ns": 1096059,
+      "median_ns": 951256,
+      "min_ns": 785791,
+      "max_ns": 3631853,
+      "stddev_ns": 349205,
+      "iterations": 4561
+    },
+    {
+      "name": "f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-1",
+      "mean_ns": 1129753,
+      "median_ns": 910655,
+      "min_ns": 791498,
+      "max_ns": 4017151,
+      "stddev_ns": 415758,
+      "iterations": 4424
+    },
+    {
+      "name": "f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-2",
+      "mean_ns": 661295,
+      "median_ns": 529902,
+      "min_ns": 434794,
+      "max_ns": 4242972,
+      "stddev_ns": 289190,
+      "iterations": 7557
+    },
+    {
+      "name": "f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-withdraw-0",
+      "mean_ns": 14655860,
+      "median_ns": 14729524,
+      "min_ns": 11715246,
+      "max_ns": 18593681,
+      "stddev_ns": 1260105,
+      "iterations": 342
+    }
+  ]
+}
