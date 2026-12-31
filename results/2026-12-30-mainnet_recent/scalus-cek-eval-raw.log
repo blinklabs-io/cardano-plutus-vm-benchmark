@@ -1,0 +1,3299 @@
+[[0minfo[0m] entering *experimental* thin client - BEEP WHIRR
+[[0minfo[0m] terminate the server with `shutdown`
+> bench/clean; bench/Jmh/run -i 3 -wi 1 -w 5s -r 5s -f 1 -t 1 -rff /results/2026-12-31/scalus-cek-eval-jmh.csv -p file=04cb6786e24f2690d94e908b31b02213b0befe91ac58923ac57951726df25cc9-spend-1.flat,0fc112573cf010b19921588bbc2b86a62e66b980e891ef482fd3e310c6d4ace8-spend-0.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-0.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-2.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-3.flat,206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-0.flat,206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-1.flat,316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-spend-0.flat,316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-withdraw-0.flat,3598b54af22fda534e594138b0703ff7971c24c75a63190ec303a3ce497ab244-spend-0.flat,37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-0.flat,37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-1.flat,3cff44e46e2d4712017a72cd2fe5272270af0f55745fec48b74442fd017df379-spend-0.flat,3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-1.flat,3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-2.flat,43dfbfbefaa184ed1010ecd05c2f5b96dd29bc062d08bc97f26187a1bd30738f-spend-0.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-0.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-1.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-3.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-0.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-1.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-2.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-4.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-withdraw-0.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-0.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-1.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-withdraw-0.flat,56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-1.flat,56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-3.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-0.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-2.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-withdraw-0.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-0.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-1.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-withdraw-0.flat,5e1d902963b3cef77bd9bff968f8f93229853319bc7e606302094a80ac4e8bbc-spend-1.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-0.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-2.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-3.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-4.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-withdraw-0.flat,81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-spend-0.flat,81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-withdraw-0.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-1.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-2.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-withdraw-0.flat,8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-spend-0.flat,8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-withdraw-0.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-0.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-1.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-withdraw-0.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-1.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-2.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-withdraw-0.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-0.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-1.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-2.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-3.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-withdraw-0.flat,9821e1defa09d0e9407e4ce6622ead240125df3df75fba63539c55afd841d6f8-spend-1.flat,9b456b77cfc279bd3d80822b553952720e452fddc05c47cac387f1d4f6da6700-spend-1.flat,9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-spend-0.flat,9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-withdraw-0.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-0.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-2.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-withdraw-0.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-0.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-1.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-3.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-withdraw-0.flat,b045c8789a4d7d250c7971e12d4bd0a7e423015e18489e91b1d42967c0c1aea6-spend-0.flat,beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-1.flat,beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-3.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-0.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-1.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-0.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-2.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-3.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-0.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-1.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-2.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-4.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-withdraw-0.flat,c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-2.flat,c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-3.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-spend-2.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-0.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-1.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-0.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-1.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-withdraw-0.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-0.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-2.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-withdraw-0.flat,e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-0.flat,e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-1.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-0.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-2.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-withdraw-0.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-1.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-2.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-withdraw-0.flat .*CekJVMBenchmark.benchEval$
+[success] elapsed time: 0 s, cache 0%, 1 onsite task
+[info] [bench] compiling 12 Scala sources to /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/classes ...
+[info] [bench] done compiling
+[info] running (fork) org.openjdk.jmh.generators.bytecode.JmhBytecodeGenerator /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/classes /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/src_managed/jmh /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/resource_managed/jmh default
+[info] Processing 18 classes from /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/classes with "reflection" generator
+[info] Writing out Java source to /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/src_managed/jmh and resources to /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/resource_managed/jmh
+[info] [bench] compiling 70 Java sources to /bench/scalus/target/out/jvm/scala-3.3.9/scalus-bench/jmh-classes ...
+[info] [bench] done compiling
+[[0minfo[0m] running (fork) org.openjdk.jmh.Main -i 3 -wi 1 -w 5s -r 5s -f 1 -t 1 -rff /results/2026-12-31/scalus-cek-eval-jmh.csv -p file=04cb6786e24f2690d94e908b31b02213b0befe91ac58923ac57951726df25cc9-spend-1.flat,0fc112573cf010b19921588bbc2b86a62e66b980e891ef482fd3e310c6d4ace8-spend-0.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-0.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-2.flat,1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-3.flat,206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-0.flat,206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-1.flat,316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-spend-0.flat,316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-withdraw-0.flat,3598b54af22fda534e594138b0703ff7971c24c75a63190ec303a3ce497ab244-spend-0.flat,37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-0.flat,37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-1.flat,3cff44e46e2d4712017a72cd2fe5272270af0f55745fec48b74442fd017df379-spend-0.flat,3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-1.flat,3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-2.flat,43dfbfbefaa184ed1010ecd05c2f5b96dd29bc062d08bc97f26187a1bd30738f-spend-0.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-0.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-1.flat,4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-3.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-0.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-1.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-2.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-4.flat,520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-withdraw-0.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-0.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-1.flat,5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-withdraw-0.flat,56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-1.flat,56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-3.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-0.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-2.flat,5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-withdraw-0.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-0.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-1.flat,5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-withdraw-0.flat,5e1d902963b3cef77bd9bff968f8f93229853319bc7e606302094a80ac4e8bbc-spend-1.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-0.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-2.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-3.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-4.flat,7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-withdraw-0.flat,81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-spend-0.flat,81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-withdraw-0.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-1.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-2.flat,8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-withdraw-0.flat,8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-spend-0.flat,8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-withdraw-0.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-0.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-1.flat,89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-withdraw-0.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-1.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-2.flat,8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-withdraw-0.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-0.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-1.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-2.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-3.flat,90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-withdraw-0.flat,9821e1defa09d0e9407e4ce6622ead240125df3df75fba63539c55afd841d6f8-spend-1.flat,9b456b77cfc279bd3d80822b553952720e452fddc05c47cac387f1d4f6da6700-spend-1.flat,9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-spend-0.flat,9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-withdraw-0.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-0.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-2.flat,a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-withdraw-0.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-0.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-1.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-3.flat,a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-withdraw-0.flat,b045c8789a4d7d250c7971e12d4bd0a7e423015e18489e91b1d42967c0c1aea6-spend-0.flat,beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-1.flat,beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-3.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-0.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-1.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-0.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-2.flat,c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-3.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-0.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-1.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-2.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-4.flat,c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-withdraw-0.flat,c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-2.flat,c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-3.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-spend-2.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-0.flat,d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-1.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-0.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-1.flat,dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-withdraw-0.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-0.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-2.flat,e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-withdraw-0.flat,e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-0.flat,e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-1.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-0.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-2.flat,f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-withdraw-0.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-1.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-2.flat,f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-withdraw-0.flat .*CekJVMBenchmark.benchEval$
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 04cb6786e24f2690d94e908b31b02213b0befe91ac58923ac57951726df25cc9-spend-1.flat)
+
+# Run progress: 0.00% complete, ETA 00:34:00
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3.002 us/op
+Iteration   1: 2.529 us/op
+Iteration   2: 2.456 us/op
+Iteration   3: 2.469 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.485 ±(99.9%) 0.707 us/op [Average]
+  (min, avg, max) = (2.456, 2.485, 2.529), stdev = 0.039
+  CI (99.9%): [1.778, 3.191] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 0fc112573cf010b19921588bbc2b86a62e66b980e891ef482fd3e310c6d4ace8-spend-0.flat)
+
+# Run progress: 0.98% complete, ETA 00:35:04
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.633 us/op
+Iteration   1: 2.541 us/op
+Iteration   2: 2.427 us/op
+Iteration   3: 2.424 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.464 ±(99.9%) 1.215 us/op [Average]
+  (min, avg, max) = (2.424, 2.464, 2.541), stdev = 0.067
+  CI (99.9%): [1.249, 3.679] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-0.flat)
+
+# Run progress: 1.96% complete, ETA 00:34:36
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 390.037 us/op
+Iteration   1: 339.576 us/op
+Iteration   2: 336.174 us/op
+Iteration   3: 336.578 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  337.443 ±(99.9%) 33.906 us/op [Average]
+  (min, avg, max) = (336.174, 337.443, 339.576), stdev = 1.859
+  CI (99.9%): [303.537, 371.349] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-2.flat)
+
+# Run progress: 2.94% complete, ETA 00:34:12
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 4.983 us/op
+Iteration   1: 4.629 us/op
+Iteration   2: 4.614 us/op
+Iteration   3: 4.651 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.631 ±(99.9%) 0.341 us/op [Average]
+  (min, avg, max) = (4.614, 4.631, 4.651), stdev = 0.019
+  CI (99.9%): [4.291, 4.972] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-3.flat)
+
+# Run progress: 3.92% complete, ETA 00:33:49
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.019 us/op
+Iteration   1: 4.979 us/op
+Iteration   2: 4.574 us/op
+Iteration   3: 4.584 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.712 ±(99.9%) 4.215 us/op [Average]
+  (min, avg, max) = (4.574, 4.712, 4.979), stdev = 0.231
+  CI (99.9%): [0.497, 8.928] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-0.flat)
+
+# Run progress: 4.90% complete, ETA 00:33:26
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 527.716 us/op
+Iteration   1: 477.308 us/op
+Iteration   2: 472.725 us/op
+Iteration   3: 474.310 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  474.781 ±(99.9%) 42.468 us/op [Average]
+  (min, avg, max) = (472.725, 474.781, 477.308), stdev = 2.328
+  CI (99.9%): [432.313, 517.249] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-1.flat)
+
+# Run progress: 5.88% complete, ETA 00:33:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3.889 us/op
+Iteration   1: 3.547 us/op
+Iteration   2: 3.557 us/op
+Iteration   3: 3.616 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  3.573 ±(99.9%) 0.683 us/op [Average]
+  (min, avg, max) = (3.547, 3.573, 3.616), stdev = 0.037
+  CI (99.9%): [2.891, 4.256] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-spend-0.flat)
+
+# Run progress: 6.86% complete, ETA 00:32:44
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 20.834 us/op
+Iteration   1: 18.100 us/op
+Iteration   2: 17.775 us/op
+Iteration   3: 17.838 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  17.905 ±(99.9%) 3.145 us/op [Average]
+  (min, avg, max) = (17.775, 17.905, 18.100), stdev = 0.172
+  CI (99.9%): [14.760, 21.049] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-withdraw-0.flat)
+
+# Run progress: 7.84% complete, ETA 00:32:23
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 555.432 us/op
+Iteration   1: 483.280 us/op
+Iteration   2: 479.571 us/op
+Iteration   3: 477.353 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  480.068 ±(99.9%) 54.639 us/op [Average]
+  (min, avg, max) = (477.353, 480.068, 483.280), stdev = 2.995
+  CI (99.9%): [425.429, 534.707] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 3598b54af22fda534e594138b0703ff7971c24c75a63190ec303a3ce497ab244-spend-0.flat)
+
+# Run progress: 8.82% complete, ETA 00:32:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.665 us/op
+Iteration   1: 2.431 us/op
+Iteration   2: 2.437 us/op
+Iteration   3: 2.444 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.438 ±(99.9%) 0.120 us/op [Average]
+  (min, avg, max) = (2.431, 2.438, 2.444), stdev = 0.007
+  CI (99.9%): [2.317, 2.558] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-0.flat)
+
+# Run progress: 9.80% complete, ETA 00:31:42
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 6.285 us/op
+Iteration   1: 5.679 us/op
+Iteration   2: 5.581 us/op
+Iteration   3: 5.685 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.648 ±(99.9%) 1.074 us/op [Average]
+  (min, avg, max) = (5.581, 5.648, 5.685), stdev = 0.059
+  CI (99.9%): [4.575, 6.722] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-1.flat)
+
+# Run progress: 10.78% complete, ETA 00:31:21
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 284.504 us/op
+Iteration   1: 250.329 us/op
+Iteration   2: 246.793 us/op
+Iteration   3: 247.232 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  248.118 ±(99.9%) 35.168 us/op [Average]
+  (min, avg, max) = (246.793, 248.118, 250.329), stdev = 1.928
+  CI (99.9%): [212.950, 283.286] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 3cff44e46e2d4712017a72cd2fe5272270af0f55745fec48b74442fd017df379-spend-0.flat)
+
+# Run progress: 11.76% complete, ETA 00:31:00
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 142.761 us/op
+Iteration   1: 129.934 us/op
+Iteration   2: 127.811 us/op
+Iteration   3: 128.851 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  128.865 ±(99.9%) 19.371 us/op [Average]
+  (min, avg, max) = (127.811, 128.865, 129.934), stdev = 1.062
+  CI (99.9%): [109.494, 148.236] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-1.flat)
+
+# Run progress: 12.75% complete, ETA 00:30:40
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 285.916 us/op
+Iteration   1: 242.354 us/op
+Iteration   2: 243.252 us/op
+Iteration   3: 243.787 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  243.131 ±(99.9%) 13.209 us/op [Average]
+  (min, avg, max) = (242.354, 243.131, 243.787), stdev = 0.724
+  CI (99.9%): [229.922, 256.340] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-2.flat)
+
+# Run progress: 13.73% complete, ETA 00:30:19
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 6.178 us/op
+Iteration   1: 5.661 us/op
+Iteration   2: 5.660 us/op
+Iteration   3: 5.650 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.657 ±(99.9%) 0.115 us/op [Average]
+  (min, avg, max) = (5.650, 5.657, 5.661), stdev = 0.006
+  CI (99.9%): [5.542, 5.772] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 43dfbfbefaa184ed1010ecd05c2f5b96dd29bc062d08bc97f26187a1bd30738f-spend-0.flat)
+
+# Run progress: 14.71% complete, ETA 00:29:58
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.920 us/op
+Iteration   1: 5.414 us/op
+Iteration   2: 5.424 us/op
+Iteration   3: 5.565 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.468 ±(99.9%) 1.532 us/op [Average]
+  (min, avg, max) = (5.414, 5.468, 5.565), stdev = 0.084
+  CI (99.9%): [3.935, 7.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-0.flat)
+
+# Run progress: 15.69% complete, ETA 00:29:37
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 414.568 us/op
+Iteration   1: 371.932 us/op
+Iteration   2: 367.223 us/op
+Iteration   3: 367.789 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  368.981 ±(99.9%) 46.903 us/op [Average]
+  (min, avg, max) = (367.223, 368.981, 371.932), stdev = 2.571
+  CI (99.9%): [322.079, 415.884] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-1.flat)
+
+# Run progress: 16.67% complete, ETA 00:29:17
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 303.822 us/op
+Iteration   1: 271.112 us/op
+Iteration   2: 271.612 us/op
+Iteration   3: 271.927 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  271.550 ±(99.9%) 7.502 us/op [Average]
+  (min, avg, max) = (271.112, 271.550, 271.927), stdev = 0.411
+  CI (99.9%): [264.048, 279.053] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-3.flat)
+
+# Run progress: 17.65% complete, ETA 00:28:56
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 199.407 us/op
+Iteration   1: 179.482 us/op
+Iteration   2: 180.651 us/op
+Iteration   3: 187.336 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  182.490 ±(99.9%) 77.304 us/op [Average]
+  (min, avg, max) = (179.482, 182.490, 187.336), stdev = 4.237
+  CI (99.9%): [105.186, 259.794] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-0.flat)
+
+# Run progress: 18.63% complete, ETA 00:28:35
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.449 us/op
+Iteration   1: 14.161 us/op
+Iteration   2: 14.229 us/op
+Iteration   3: 14.180 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.190 ±(99.9%) 0.638 us/op [Average]
+  (min, avg, max) = (14.161, 14.190, 14.229), stdev = 0.035
+  CI (99.9%): [13.552, 14.828] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-1.flat)
+
+# Run progress: 19.61% complete, ETA 00:28:14
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.581 us/op
+Iteration   1: 14.177 us/op
+Iteration   2: 14.170 us/op
+Iteration   3: 14.174 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.174 ±(99.9%) 0.070 us/op [Average]
+  (min, avg, max) = (14.170, 14.174, 14.177), stdev = 0.004
+  CI (99.9%): [14.104, 14.244] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-2.flat)
+
+# Run progress: 20.59% complete, ETA 00:27:53
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.340 us/op
+Iteration   1: 14.115 us/op
+Iteration   2: 14.318 us/op
+Iteration   3: 14.462 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.298 ±(99.9%) 3.185 us/op [Average]
+  (min, avg, max) = (14.115, 14.298, 14.462), stdev = 0.175
+  CI (99.9%): [11.113, 17.483] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-4.flat)
+
+# Run progress: 21.57% complete, ETA 00:27:33
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.241 us/op
+Iteration   1: 4.651 us/op
+Iteration   2: 4.655 us/op
+Iteration   3: 4.637 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.648 ±(99.9%) 0.178 us/op [Average]
+  (min, avg, max) = (4.637, 4.648, 4.655), stdev = 0.010
+  CI (99.9%): [4.470, 4.825] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-withdraw-0.flat)
+
+# Run progress: 22.55% complete, ETA 00:27:12
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 937.979 us/op
+Iteration   1: 798.073 us/op
+Iteration   2: 799.498 us/op
+Iteration   3: 799.314 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  798.962 ±(99.9%) 14.137 us/op [Average]
+  (min, avg, max) = (798.073, 798.962, 799.498), stdev = 0.775
+  CI (99.9%): [784.825, 813.099] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-0.flat)
+
+# Run progress: 23.53% complete, ETA 00:26:51
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 302.440 us/op
+Iteration   1: 270.852 us/op
+Iteration   2: 283.929 us/op
+Iteration   3: 271.550 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  275.444 ±(99.9%) 134.214 us/op [Average]
+  (min, avg, max) = (270.852, 275.444, 283.929), stdev = 7.357
+  CI (99.9%): [141.230, 409.658] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-1.flat)
+
+# Run progress: 24.51% complete, ETA 00:26:31
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.867 us/op
+Iteration   1: 5.379 us/op
+Iteration   2: 5.403 us/op
+Iteration   3: 5.415 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.399 ±(99.9%) 0.335 us/op [Average]
+  (min, avg, max) = (5.379, 5.399, 5.415), stdev = 0.018
+  CI (99.9%): [5.065, 5.734] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-withdraw-0.flat)
+
+# Run progress: 25.49% complete, ETA 00:26:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 8.302 us/op
+Iteration   1: 7.505 us/op
+Iteration   2: 7.527 us/op
+Iteration   3: 7.527 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  7.520 ±(99.9%) 0.228 us/op [Average]
+  (min, avg, max) = (7.505, 7.520, 7.527), stdev = 0.012
+  CI (99.9%): [7.292, 7.748] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-1.flat)
+
+# Run progress: 26.47% complete, ETA 00:25:49
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 97.352 us/op
+Iteration   1: 87.136 us/op
+Iteration   2: 89.633 us/op
+Iteration   3: 87.324 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  88.031 ±(99.9%) 25.365 us/op [Average]
+  (min, avg, max) = (87.136, 88.031, 89.633), stdev = 1.390
+  CI (99.9%): [62.666, 113.396] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-3.flat)
+
+# Run progress: 27.45% complete, ETA 00:25:29
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 37.332 us/op
+Iteration   1: 33.272 us/op
+Iteration   2: 32.746 us/op
+Iteration   3: 32.883 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  32.967 ±(99.9%) 4.976 us/op [Average]
+  (min, avg, max) = (32.746, 32.967, 33.272), stdev = 0.273
+  CI (99.9%): [27.991, 37.943] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-0.flat)
+
+# Run progress: 28.43% complete, ETA 00:25:08
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.188 us/op
+Iteration   1: 4.756 us/op
+Iteration   2: 4.766 us/op
+Iteration   3: 4.751 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.758 ±(99.9%) 0.144 us/op [Average]
+  (min, avg, max) = (4.751, 4.758, 4.766), stdev = 0.008
+  CI (99.9%): [4.614, 4.902] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-2.flat)
+
+# Run progress: 29.41% complete, ETA 00:24:48
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.427 us/op
+Iteration   1: 14.169 us/op
+Iteration   2: 14.399 us/op
+Iteration   3: 14.019 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.196 ±(99.9%) 3.487 us/op [Average]
+  (min, avg, max) = (14.019, 14.196, 14.399), stdev = 0.191
+  CI (99.9%): [10.709, 17.683] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-withdraw-0.flat)
+
+# Run progress: 30.39% complete, ETA 00:24:27
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 395.112 us/op
+Iteration   1: 341.874 us/op
+Iteration   2: 342.221 us/op
+Iteration   3: 341.292 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  341.796 ±(99.9%) 8.566 us/op [Average]
+  (min, avg, max) = (341.292, 341.796, 342.221), stdev = 0.470
+  CI (99.9%): [333.229, 350.362] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-0.flat)
+
+# Run progress: 31.37% complete, ETA 00:24:06
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.646 us/op
+Iteration   1: 14.201 us/op
+Iteration   2: 14.156 us/op
+Iteration   3: 14.168 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.175 ±(99.9%) 0.426 us/op [Average]
+  (min, avg, max) = (14.156, 14.175, 14.201), stdev = 0.023
+  CI (99.9%): [13.749, 14.602] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-1.flat)
+
+# Run progress: 32.35% complete, ETA 00:23:45
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.115 us/op
+Iteration   1: 4.900 us/op
+Iteration   2: 4.787 us/op
+Iteration   3: 4.727 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.805 ±(99.9%) 1.599 us/op [Average]
+  (min, avg, max) = (4.727, 4.805, 4.900), stdev = 0.088
+  CI (99.9%): [3.205, 6.404] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-withdraw-0.flat)
+
+# Run progress: 33.33% complete, ETA 00:23:25
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 427.868 us/op
+Iteration   1: 354.853 us/op
+Iteration   2: 353.658 us/op
+Iteration   3: 354.449 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  354.320 ±(99.9%) 11.094 us/op [Average]
+  (min, avg, max) = (353.658, 354.320, 354.853), stdev = 0.608
+  CI (99.9%): [343.226, 365.414] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 5e1d902963b3cef77bd9bff968f8f93229853319bc7e606302094a80ac4e8bbc-spend-1.flat)
+
+# Run progress: 34.31% complete, ETA 00:23:04
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.686 us/op
+Iteration   1: 2.429 us/op
+Iteration   2: 2.413 us/op
+Iteration   3: 2.418 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.420 ±(99.9%) 0.148 us/op [Average]
+  (min, avg, max) = (2.413, 2.420, 2.429), stdev = 0.008
+  CI (99.9%): [2.271, 2.568] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-0.flat)
+
+# Run progress: 35.29% complete, ETA 00:22:43
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.698 us/op
+Iteration   1: 14.645 us/op
+Iteration   2: 14.362 us/op
+Iteration   3: 14.196 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.401 ±(99.9%) 4.138 us/op [Average]
+  (min, avg, max) = (14.196, 14.401, 14.645), stdev = 0.227
+  CI (99.9%): [10.263, 18.539] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-2.flat)
+
+# Run progress: 36.27% complete, ETA 00:22:23
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.081 us/op
+Iteration   1: 4.653 us/op
+Iteration   2: 4.637 us/op
+Iteration   3: 4.669 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.653 ±(99.9%) 0.288 us/op [Average]
+  (min, avg, max) = (4.637, 4.653, 4.669), stdev = 0.016
+  CI (99.9%): [4.365, 4.940] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-3.flat)
+
+# Run progress: 37.25% complete, ETA 00:22:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.474 us/op
+Iteration   1: 14.186 us/op
+Iteration   2: 14.209 us/op
+Iteration   3: 14.122 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.173 ±(99.9%) 0.818 us/op [Average]
+  (min, avg, max) = (14.122, 14.173, 14.209), stdev = 0.045
+  CI (99.9%): [13.355, 14.990] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-4.flat)
+
+# Run progress: 38.24% complete, ETA 00:21:41
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 16.038 us/op
+Iteration   1: 14.248 us/op
+Iteration   2: 14.286 us/op
+Iteration   3: 14.234 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.256 ±(99.9%) 0.486 us/op [Average]
+  (min, avg, max) = (14.234, 14.256, 14.286), stdev = 0.027
+  CI (99.9%): [13.770, 14.742] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-withdraw-0.flat)
+
+# Run progress: 39.22% complete, ETA 00:21:21
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 935.815 us/op
+Iteration   1: 790.262 us/op
+Iteration   2: 788.922 us/op
+Iteration   3: 783.857 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  787.681 ±(99.9%) 61.631 us/op [Average]
+  (min, avg, max) = (783.857, 787.681, 790.262), stdev = 3.378
+  CI (99.9%): [726.050, 849.311] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-spend-0.flat)
+
+# Run progress: 40.20% complete, ETA 00:21:00
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 20.108 us/op
+Iteration   1: 17.825 us/op
+Iteration   2: 17.754 us/op
+Iteration   3: 17.764 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  17.781 ±(99.9%) 0.701 us/op [Average]
+  (min, avg, max) = (17.754, 17.781, 17.825), stdev = 0.038
+  CI (99.9%): [17.080, 18.482] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-withdraw-0.flat)
+
+# Run progress: 41.18% complete, ETA 00:20:39
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 564.464 us/op
+Iteration   1: 484.030 us/op
+Iteration   2: 486.887 us/op
+Iteration   3: 488.246 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  486.387 ±(99.9%) 39.260 us/op [Average]
+  (min, avg, max) = (484.030, 486.387, 488.246), stdev = 2.152
+  CI (99.9%): [447.128, 525.647] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-1.flat)
+
+# Run progress: 42.16% complete, ETA 00:20:19
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.459 us/op
+Iteration   1: 14.269 us/op
+Iteration   2: 14.217 us/op
+Iteration   3: 14.246 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.244 ±(99.9%) 0.480 us/op [Average]
+  (min, avg, max) = (14.217, 14.244, 14.269), stdev = 0.026
+  CI (99.9%): [13.764, 14.724] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-2.flat)
+
+# Run progress: 43.14% complete, ETA 00:19:58
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 4.996 us/op
+Iteration   1: 4.560 us/op
+Iteration   2: 4.564 us/op
+Iteration   3: 4.587 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.570 ±(99.9%) 0.271 us/op [Average]
+  (min, avg, max) = (4.560, 4.570, 4.587), stdev = 0.015
+  CI (99.9%): [4.299, 4.841] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-withdraw-0.flat)
+
+# Run progress: 44.12% complete, ETA 00:19:37
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 408.379 us/op
+Iteration   1: 346.075 us/op
+Iteration   2: 346.966 us/op
+Iteration   3: 354.066 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  349.036 ±(99.9%) 79.889 us/op [Average]
+  (min, avg, max) = (346.075, 349.036, 354.066), stdev = 4.379
+  CI (99.9%): [269.146, 428.925] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-spend-0.flat)
+
+# Run progress: 45.10% complete, ETA 00:19:17
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 8.800 us/op
+Iteration   1: 7.915 us/op
+Iteration   2: 7.905 us/op
+Iteration   3: 7.947 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  7.922 ±(99.9%) 0.401 us/op [Average]
+  (min, avg, max) = (7.905, 7.922, 7.947), stdev = 0.022
+  CI (99.9%): [7.521, 8.323] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-withdraw-0.flat)
+
+# Run progress: 46.08% complete, ETA 00:18:56
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 103.785 us/op
+Iteration   1: 93.813 us/op
+Iteration   2: 93.648 us/op
+Iteration   3: 96.398 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  94.620 ±(99.9%) 28.139 us/op [Average]
+  (min, avg, max) = (93.648, 94.620, 96.398), stdev = 1.542
+  CI (99.9%): [66.481, 122.758] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-0.flat)
+
+# Run progress: 47.06% complete, ETA 00:18:35
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 4.974 us/op
+Iteration   1: 4.650 us/op
+Iteration   2: 4.590 us/op
+Iteration   3: 4.611 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.617 ±(99.9%) 0.559 us/op [Average]
+  (min, avg, max) = (4.590, 4.617, 4.650), stdev = 0.031
+  CI (99.9%): [4.058, 5.176] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-1.flat)
+
+# Run progress: 48.04% complete, ETA 00:18:15
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.441 us/op
+Iteration   1: 14.173 us/op
+Iteration   2: 14.097 us/op
+Iteration   3: 14.264 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.178 ±(99.9%) 1.525 us/op [Average]
+  (min, avg, max) = (14.097, 14.178, 14.264), stdev = 0.084
+  CI (99.9%): [12.654, 15.703] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-withdraw-0.flat)
+
+# Run progress: 49.02% complete, ETA 00:17:54
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 394.245 us/op
+Iteration   1: 341.689 us/op
+Iteration   2: 340.995 us/op
+Iteration   3: 354.902 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  345.862 ±(99.9%) 142.970 us/op [Average]
+  (min, avg, max) = (340.995, 345.862, 354.902), stdev = 7.837
+  CI (99.9%): [202.891, 488.832] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-1.flat)
+
+# Run progress: 50.00% complete, ETA 00:17:33
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 319.578 us/op
+Iteration   1: 292.033 us/op
+Iteration   2: 289.839 us/op
+Iteration   3: 295.145 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  292.339 ±(99.9%) 48.644 us/op [Average]
+  (min, avg, max) = (289.839, 292.339, 295.145), stdev = 2.666
+  CI (99.9%): [243.695, 340.983] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-2.flat)
+
+# Run progress: 50.98% complete, ETA 00:17:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.848 us/op
+Iteration   1: 5.368 us/op
+Iteration   2: 5.409 us/op
+Iteration   3: 5.432 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.403 ±(99.9%) 0.594 us/op [Average]
+  (min, avg, max) = (5.368, 5.403, 5.432), stdev = 0.033
+  CI (99.9%): [4.809, 5.997] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-withdraw-0.flat)
+
+# Run progress: 51.96% complete, ETA 00:16:52
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 9.303 us/op
+Iteration   1: 8.471 us/op
+Iteration   2: 8.681 us/op
+Iteration   3: 8.530 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  8.561 ±(99.9%) 1.972 us/op [Average]
+  (min, avg, max) = (8.471, 8.561, 8.681), stdev = 0.108
+  CI (99.9%): [6.588, 10.533] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-0.flat)
+
+# Run progress: 52.94% complete, ETA 00:16:31
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.267 us/op
+Iteration   1: 14.217 us/op
+Iteration   2: 14.011 us/op
+Iteration   3: 14.060 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.096 ±(99.9%) 1.961 us/op [Average]
+  (min, avg, max) = (14.011, 14.096, 14.217), stdev = 0.107
+  CI (99.9%): [12.135, 16.057] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-1.flat)
+
+# Run progress: 53.92% complete, ETA 00:16:11
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.355 us/op
+Iteration   1: 14.130 us/op
+Iteration   2: 14.162 us/op
+Iteration   3: 14.252 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.181 ±(99.9%) 1.145 us/op [Average]
+  (min, avg, max) = (14.130, 14.181, 14.252), stdev = 0.063
+  CI (99.9%): [13.036, 15.327] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-2.flat)
+
+# Run progress: 54.90% complete, ETA 00:15:50
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.111 us/op
+Iteration   1: 4.690 us/op
+Iteration   2: 4.838 us/op
+Iteration   3: 4.685 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.738 ±(99.9%) 1.583 us/op [Average]
+  (min, avg, max) = (4.685, 4.738, 4.838), stdev = 0.087
+  CI (99.9%): [3.155, 6.321] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-3.flat)
+
+# Run progress: 55.88% complete, ETA 00:15:29
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.578 us/op
+Iteration   1: 14.373 us/op
+Iteration   2: 14.291 us/op
+Iteration   3: 14.535 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.400 ±(99.9%) 2.266 us/op [Average]
+  (min, avg, max) = (14.291, 14.400, 14.535), stdev = 0.124
+  CI (99.9%): [12.134, 16.666] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-withdraw-0.flat)
+
+# Run progress: 56.86% complete, ETA 00:15:09
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 885.170 us/op
+Iteration   1: 779.352 us/op
+Iteration   2: 778.430 us/op
+Iteration   3: 781.767 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  779.850 ±(99.9%) 31.435 us/op [Average]
+  (min, avg, max) = (778.430, 779.850, 781.767), stdev = 1.723
+  CI (99.9%): [748.415, 811.284] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 9821e1defa09d0e9407e4ce6622ead240125df3df75fba63539c55afd841d6f8-spend-1.flat)
+
+# Run progress: 57.84% complete, ETA 00:14:48
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.645 us/op
+Iteration   1: 2.430 us/op
+Iteration   2: 2.497 us/op
+Iteration   3: 2.435 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.454 ±(99.9%) 0.685 us/op [Average]
+  (min, avg, max) = (2.430, 2.454, 2.497), stdev = 0.038
+  CI (99.9%): [1.769, 3.139] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 9b456b77cfc279bd3d80822b553952720e452fddc05c47cac387f1d4f6da6700-spend-1.flat)
+
+# Run progress: 58.82% complete, ETA 00:14:27
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.740 us/op
+Iteration   1: 2.494 us/op
+Iteration   2: 2.475 us/op
+Iteration   3: 2.485 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  2.485 ±(99.9%) 0.171 us/op [Average]
+  (min, avg, max) = (2.475, 2.485, 2.494), stdev = 0.009
+  CI (99.9%): [2.313, 2.656] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-spend-0.flat)
+
+# Run progress: 59.80% complete, ETA 00:14:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 20.081 us/op
+Iteration   1: 18.125 us/op
+Iteration   2: 18.143 us/op
+Iteration   3: 18.251 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  18.173 ±(99.9%) 1.247 us/op [Average]
+  (min, avg, max) = (18.125, 18.173, 18.251), stdev = 0.068
+  CI (99.9%): [16.926, 19.420] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = 9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-withdraw-0.flat)
+
+# Run progress: 60.78% complete, ETA 00:13:46
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 452.264 us/op
+Iteration   1: 410.738 us/op
+Iteration   2: 397.288 us/op
+Iteration   3: 398.627 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  402.218 ±(99.9%) 135.174 us/op [Average]
+  (min, avg, max) = (397.288, 402.218, 410.738), stdev = 7.409
+  CI (99.9%): [267.044, 537.392] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-0.flat)
+
+# Run progress: 61.76% complete, ETA 00:13:25
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.605 us/op
+Iteration   1: 14.416 us/op
+Iteration   2: 14.630 us/op
+Iteration   3: 14.366 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.471 ±(99.9%) 2.556 us/op [Average]
+  (min, avg, max) = (14.366, 14.471, 14.630), stdev = 0.140
+  CI (99.9%): [11.914, 17.027] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-2.flat)
+
+# Run progress: 62.75% complete, ETA 00:13:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.160 us/op
+Iteration   1: 4.741 us/op
+Iteration   2: 4.808 us/op
+Iteration   3: 4.788 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.779 ±(99.9%) 0.626 us/op [Average]
+  (min, avg, max) = (4.741, 4.779, 4.808), stdev = 0.034
+  CI (99.9%): [4.153, 5.405] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-withdraw-0.flat)
+
+# Run progress: 63.73% complete, ETA 00:12:44
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 401.677 us/op
+Iteration   1: 354.907 us/op
+Iteration   2: 342.762 us/op
+Iteration   3: 343.500 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  347.057 ±(99.9%) 124.218 us/op [Average]
+  (min, avg, max) = (342.762, 347.057, 354.907), stdev = 6.809
+  CI (99.9%): [222.838, 471.275] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-0.flat)
+
+# Run progress: 64.71% complete, ETA 00:12:23
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.008 us/op
+Iteration   1: 4.666 us/op
+Iteration   2: 4.668 us/op
+Iteration   3: 4.717 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.684 ±(99.9%) 0.524 us/op [Average]
+  (min, avg, max) = (4.666, 4.684, 4.717), stdev = 0.029
+  CI (99.9%): [4.160, 5.208] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-1.flat)
+
+# Run progress: 65.69% complete, ETA 00:12:03
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.538 us/op
+Iteration   1: 14.601 us/op
+Iteration   2: 14.200 us/op
+Iteration   3: 14.284 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.362 ±(99.9%) 3.860 us/op [Average]
+  (min, avg, max) = (14.200, 14.362, 14.601), stdev = 0.212
+  CI (99.9%): [10.502, 18.221] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-3.flat)
+
+# Run progress: 66.67% complete, ETA 00:11:42
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.175 us/op
+Iteration   1: 4.776 us/op
+Iteration   2: 4.710 us/op
+Iteration   3: 4.741 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.742 ±(99.9%) 0.601 us/op [Average]
+  (min, avg, max) = (4.710, 4.742, 4.776), stdev = 0.033
+  CI (99.9%): [4.141, 5.343] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-withdraw-0.flat)
+
+# Run progress: 67.65% complete, ETA 00:11:21
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 510.654 us/op
+Iteration   1: 441.518 us/op
+Iteration   2: 456.710 us/op
+Iteration   3: 438.805 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  445.678 ±(99.9%) 176.049 us/op [Average]
+  (min, avg, max) = (438.805, 445.678, 456.710), stdev = 9.650
+  CI (99.9%): [269.629, 621.727] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = b045c8789a4d7d250c7971e12d4bd0a7e423015e18489e91b1d42967c0c1aea6-spend-0.flat)
+
+# Run progress: 68.63% complete, ETA 00:11:01
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 161.724 us/op
+Iteration   1: 144.013 us/op
+Iteration   2: 143.777 us/op
+Iteration   3: 144.797 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  144.196 ±(99.9%) 9.741 us/op [Average]
+  (min, avg, max) = (143.777, 144.196, 144.797), stdev = 0.534
+  CI (99.9%): [134.454, 153.937] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-1.flat)
+
+# Run progress: 69.61% complete, ETA 00:10:40
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 48.825 us/op
+Iteration   1: 42.609 us/op
+Iteration   2: 42.596 us/op
+Iteration   3: 42.672 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  42.626 ±(99.9%) 0.744 us/op [Average]
+  (min, avg, max) = (42.596, 42.626, 42.672), stdev = 0.041
+  CI (99.9%): [41.882, 43.369] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-3.flat)
+
+# Run progress: 70.59% complete, ETA 00:10:19
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 100.732 us/op
+Iteration   1: 88.642 us/op
+Iteration   2: 88.926 us/op
+Iteration   3: 88.364 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  88.644 ±(99.9%) 5.127 us/op [Average]
+  (min, avg, max) = (88.364, 88.644, 88.926), stdev = 0.281
+  CI (99.9%): [83.517, 93.771] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-0.flat)
+
+# Run progress: 71.57% complete, ETA 00:09:59
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 29.674 us/op
+Iteration   1: 26.307 us/op
+Iteration   2: 26.436 us/op
+Iteration   3: 26.308 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  26.350 ±(99.9%) 1.354 us/op [Average]
+  (min, avg, max) = (26.307, 26.350, 26.436), stdev = 0.074
+  CI (99.9%): [24.996, 27.704] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-1.flat)
+
+# Run progress: 72.55% complete, ETA 00:09:38
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 114.974 us/op
+Iteration   1: 100.971 us/op
+Iteration   2: 99.909 us/op
+Iteration   3: 99.755 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  100.212 ±(99.9%) 12.078 us/op [Average]
+  (min, avg, max) = (99.755, 100.212, 100.971), stdev = 0.662
+  CI (99.9%): [88.133, 112.290] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-0.flat)
+
+# Run progress: 73.53% complete, ETA 00:09:17
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 691.065 us/op
+Iteration   1: 618.135 us/op
+Iteration   2: 630.325 us/op
+Iteration   3: 614.640 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  621.033 ±(99.9%) 150.220 us/op [Average]
+  (min, avg, max) = (614.640, 621.033, 630.325), stdev = 8.234
+  CI (99.9%): [470.814, 771.253] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-2.flat)
+
+# Run progress: 74.51% complete, ETA 00:08:57
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 598.280 us/op
+Iteration   1: 541.684 us/op
+Iteration   2: 542.153 us/op
+Iteration   3: 556.477 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  546.771 ±(99.9%) 153.403 us/op [Average]
+  (min, avg, max) = (541.684, 546.771, 556.477), stdev = 8.409
+  CI (99.9%): [393.368, 700.174] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-3.flat)
+
+# Run progress: 75.49% complete, ETA 00:08:36
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 144.376 us/op
+Iteration   1: 130.371 us/op
+Iteration   2: 131.551 us/op
+Iteration   3: 129.767 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  130.563 ±(99.9%) 16.556 us/op [Average]
+  (min, avg, max) = (129.767, 130.563, 131.551), stdev = 0.908
+  CI (99.9%): [114.007, 147.119] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-0.flat)
+
+# Run progress: 76.47% complete, ETA 00:08:15
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.270 us/op
+Iteration   1: 4.774 us/op
+Iteration   2: 4.715 us/op
+Iteration   3: 4.738 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.742 ±(99.9%) 0.545 us/op [Average]
+  (min, avg, max) = (4.715, 4.742, 4.774), stdev = 0.030
+  CI (99.9%): [4.197, 5.287] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-1.flat)
+
+# Run progress: 77.45% complete, ETA 00:07:55
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.165 us/op
+Iteration   1: 4.734 us/op
+Iteration   2: 4.779 us/op
+Iteration   3: 4.900 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.804 ±(99.9%) 1.567 us/op [Average]
+  (min, avg, max) = (4.734, 4.804, 4.900), stdev = 0.086
+  CI (99.9%): [3.238, 6.371] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-2.flat)
+
+# Run progress: 78.43% complete, ETA 00:07:34
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.603 us/op
+Iteration   1: 14.220 us/op
+Iteration   2: 14.282 us/op
+Iteration   3: 14.229 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.244 ±(99.9%) 0.614 us/op [Average]
+  (min, avg, max) = (14.220, 14.244, 14.282), stdev = 0.034
+  CI (99.9%): [13.629, 14.858] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-4.flat)
+
+# Run progress: 79.41% complete, ETA 00:07:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.172 us/op
+Iteration   1: 4.781 us/op
+Iteration   2: 4.709 us/op
+Iteration   3: 4.667 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.719 ±(99.9%) 1.050 us/op [Average]
+  (min, avg, max) = (4.667, 4.719, 4.781), stdev = 0.058
+  CI (99.9%): [3.669, 5.770] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-withdraw-0.flat)
+
+# Run progress: 80.39% complete, ETA 00:06:53
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 602.206 us/op
+Iteration   1: 519.765 us/op
+Iteration   2: 534.536 us/op
+Iteration   3: 534.221 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  529.508 ±(99.9%) 153.947 us/op [Average]
+  (min, avg, max) = (519.765, 529.508, 534.536), stdev = 8.438
+  CI (99.9%): [375.561, 683.454] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-2.flat)
+
+# Run progress: 81.37% complete, ETA 00:06:32
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 65.050 us/op
+Iteration   1: 58.766 us/op
+Iteration   2: 58.641 us/op
+Iteration   3: 58.062 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  58.490 ±(99.9%) 6.852 us/op [Average]
+  (min, avg, max) = (58.062, 58.490, 58.766), stdev = 0.376
+  CI (99.9%): [51.638, 65.342] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-3.flat)
+
+# Run progress: 82.35% complete, ETA 00:06:11
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 843.210 us/op
+Iteration   1: 743.061 us/op
+Iteration   2: 744.862 us/op
+Iteration   3: 740.598 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  742.840 ±(99.9%) 39.047 us/op [Average]
+  (min, avg, max) = (740.598, 742.840, 744.862), stdev = 2.140
+  CI (99.9%): [703.793, 781.888] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-spend-2.flat)
+
+# Run progress: 83.33% complete, ETA 00:05:51
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 24.680 us/op
+Iteration   1: 21.881 us/op
+Iteration   2: 23.036 us/op
+Iteration   3: 21.925 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  22.281 ±(99.9%) 11.945 us/op [Average]
+  (min, avg, max) = (21.881, 22.281, 23.036), stdev = 0.655
+  CI (99.9%): [10.336, 34.226] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-0.flat)
+
+# Run progress: 84.31% complete, ETA 00:05:30
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 20.820 us/op
+Iteration   1: 18.631 us/op
+Iteration   2: 18.591 us/op
+Iteration   3: 18.610 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  18.610 ±(99.9%) 0.365 us/op [Average]
+  (min, avg, max) = (18.591, 18.610, 18.631), stdev = 0.020
+  CI (99.9%): [18.245, 18.975] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-1.flat)
+
+# Run progress: 85.29% complete, ETA 00:05:09
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 529.816 us/op
+Iteration   1: 453.825 us/op
+Iteration   2: 441.643 us/op
+Iteration   3: 440.217 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  445.228 ±(99.9%) 136.438 us/op [Average]
+  (min, avg, max) = (440.217, 445.228, 453.825), stdev = 7.479
+  CI (99.9%): [308.790, 581.666] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-0.flat)
+
+# Run progress: 86.27% complete, ETA 00:04:49
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.565 us/op
+Iteration   1: 14.208 us/op
+Iteration   2: 14.835 us/op
+Iteration   3: 14.275 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.439 ±(99.9%) 6.282 us/op [Average]
+  (min, avg, max) = (14.208, 14.439, 14.835), stdev = 0.344
+  CI (99.9%): [8.157, 20.721] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-1.flat)
+
+# Run progress: 87.25% complete, ETA 00:04:28
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.093 us/op
+Iteration   1: 4.682 us/op
+Iteration   2: 4.727 us/op
+Iteration   3: 4.683 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.697 ±(99.9%) 0.473 us/op [Average]
+  (min, avg, max) = (4.682, 4.697, 4.727), stdev = 0.026
+  CI (99.9%): [4.224, 5.170] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-withdraw-0.flat)
+
+# Run progress: 88.24% complete, ETA 00:04:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 411.623 us/op
+Iteration   1: 348.834 us/op
+Iteration   2: 347.959 us/op
+Iteration   3: 349.664 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  348.819 ±(99.9%) 15.555 us/op [Average]
+  (min, avg, max) = (347.959, 348.819, 349.664), stdev = 0.853
+  CI (99.9%): [333.264, 364.374] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-0.flat)
+
+# Run progress: 89.22% complete, ETA 00:03:47
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.069 us/op
+Iteration   1: 4.788 us/op
+Iteration   2: 4.712 us/op
+Iteration   3: 4.658 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.719 ±(99.9%) 1.187 us/op [Average]
+  (min, avg, max) = (4.658, 4.719, 4.788), stdev = 0.065
+  CI (99.9%): [3.532, 5.906] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-2.flat)
+
+# Run progress: 90.20% complete, ETA 00:03:26
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.620 us/op
+Iteration   1: 14.268 us/op
+Iteration   2: 14.220 us/op
+Iteration   3: 14.311 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.266 ±(99.9%) 0.829 us/op [Average]
+  (min, avg, max) = (14.220, 14.266, 14.311), stdev = 0.045
+  CI (99.9%): [13.438, 15.095] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-withdraw-0.flat)
+
+# Run progress: 91.18% complete, ETA 00:03:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 404.672 us/op
+Iteration   1: 353.769 us/op
+Iteration   2: 344.808 us/op
+Iteration   3: 348.165 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  348.914 ±(99.9%) 82.587 us/op [Average]
+  (min, avg, max) = (344.808, 348.914, 353.769), stdev = 4.527
+  CI (99.9%): [266.327, 431.501] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-0.flat)
+
+# Run progress: 92.16% complete, ETA 00:02:45
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 6.210 us/op
+Iteration   1: 5.790 us/op
+Iteration   2: 5.660 us/op
+Iteration   3: 5.613 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.687 ±(99.9%) 1.675 us/op [Average]
+  (min, avg, max) = (5.613, 5.687, 5.790), stdev = 0.092
+  CI (99.9%): [4.012, 7.362] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-1.flat)
+
+# Run progress: 93.14% complete, ETA 00:02:24
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 293.639 us/op
+Iteration   1: 246.658 us/op
+Iteration   2: 246.315 us/op
+Iteration   3: 248.216 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  247.063 ±(99.9%) 18.482 us/op [Average]
+  (min, avg, max) = (246.315, 247.063, 248.216), stdev = 1.013
+  CI (99.9%): [228.581, 265.545] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-0.flat)
+
+# Run progress: 94.12% complete, ETA 00:02:03
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.959 us/op
+Iteration   1: 5.468 us/op
+Iteration   2: 5.458 us/op
+Iteration   3: 5.407 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  5.445 ±(99.9%) 0.595 us/op [Average]
+  (min, avg, max) = (5.407, 5.445, 5.468), stdev = 0.033
+  CI (99.9%): [4.850, 6.039] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-2.flat)
+
+# Run progress: 95.10% complete, ETA 00:01:43
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 329.815 us/op
+Iteration   1: 298.015 us/op
+Iteration   2: 293.458 us/op
+Iteration   3: 288.794 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  293.422 ±(99.9%) 84.113 us/op [Average]
+  (min, avg, max) = (288.794, 293.422, 298.015), stdev = 4.611
+  CI (99.9%): [209.309, 377.535] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-withdraw-0.flat)
+
+# Run progress: 96.08% complete, ETA 00:01:22
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 9.229 us/op
+Iteration   1: 8.412 us/op
+Iteration   2: 8.428 us/op
+Iteration   3: 8.394 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  8.411 ±(99.9%) 0.314 us/op [Average]
+  (min, avg, max) = (8.394, 8.411, 8.428), stdev = 0.017
+  CI (99.9%): [8.098, 8.725] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-1.flat)
+
+# Run progress: 97.06% complete, ETA 00:01:01
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 15.923 us/op
+Iteration   1: 14.411 us/op
+Iteration   2: 14.275 us/op
+Iteration   3: 14.261 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  14.316 ±(99.9%) 1.512 us/op [Average]
+  (min, avg, max) = (14.261, 14.316, 14.411), stdev = 0.083
+  CI (99.9%): [12.804, 15.827] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-2.flat)
+
+# Run progress: 98.04% complete, ETA 00:00:41
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 5.235 us/op
+Iteration   1: 4.654 us/op
+Iteration   2: 4.699 us/op
+Iteration   3: 4.653 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  4.669 ±(99.9%) 0.474 us/op [Average]
+  (min, avg, max) = (4.653, 4.669, 4.699), stdev = 0.026
+  CI (99.9%): [4.194, 5.143] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+2-1-24.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-25-openjdk-amd64/bin/java
+# VM options: -Xss64m -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 1 iterations, 5 s each
+# Measurement: 3 iterations, 5 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: scalus.uplc.eval.CekJVMBenchmark.benchEval
+# Parameters: (file = f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-withdraw-0.flat)
+
+# Run progress: 99.02% complete, ETA 00:00:20
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/bench/scalus/target/bg-jobs/sbt_1fcda1fc/target/1fb95e14/1296d6b9/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 415.086 us/op
+Iteration   1: 343.317 us/op
+Iteration   2: 342.431 us/op
+Iteration   3: 340.482 us/op
+
+
+Result "scalus.uplc.eval.CekJVMBenchmark.benchEval":
+  342.076 ±(99.9%) 26.463 us/op [Average]
+  (min, avg, max) = (340.482, 342.076, 343.317), stdev = 1.451
+  CI (99.9%): [315.613, 368.540] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:35:07
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                                                            (file)  Mode  Cnt    Score     Error  Units
+CekJVMBenchmark.benchEval     04cb6786e24f2690d94e908b31b02213b0befe91ac58923ac57951726df25cc9-spend-1.flat  avgt    3    2.485 ±   0.707  us/op
+CekJVMBenchmark.benchEval     0fc112573cf010b19921588bbc2b86a62e66b980e891ef482fd3e310c6d4ace8-spend-0.flat  avgt    3    2.464 ±   1.215  us/op
+CekJVMBenchmark.benchEval     1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-0.flat  avgt    3  337.443 ±  33.906  us/op
+CekJVMBenchmark.benchEval     1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-2.flat  avgt    3    4.631 ±   0.341  us/op
+CekJVMBenchmark.benchEval     1fa35fdb02def65d70348c4a0a1a3b749a93c8f267dc8b531347936388028a18-spend-3.flat  avgt    3    4.712 ±   4.215  us/op
+CekJVMBenchmark.benchEval     206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-0.flat  avgt    3  474.781 ±  42.468  us/op
+CekJVMBenchmark.benchEval     206ac25b32f1ff0becac4a4ca788f833910b0fc2ad0ed3507577f89ed40a1f3d-spend-1.flat  avgt    3    3.573 ±   0.683  us/op
+CekJVMBenchmark.benchEval     316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-spend-0.flat  avgt    3   17.905 ±   3.145  us/op
+CekJVMBenchmark.benchEval  316b997bb14d86e3fa1af6dc4898b307f4ff182c1d511462cd3f455362836e47-withdraw-0.flat  avgt    3  480.068 ±  54.639  us/op
+CekJVMBenchmark.benchEval     3598b54af22fda534e594138b0703ff7971c24c75a63190ec303a3ce497ab244-spend-0.flat  avgt    3    2.438 ±   0.120  us/op
+CekJVMBenchmark.benchEval     37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-0.flat  avgt    3    5.648 ±   1.074  us/op
+CekJVMBenchmark.benchEval     37a68e7227267dc3ee41b94949c45a84a5c2a8d01cb1dc646333618af9eaee63-spend-1.flat  avgt    3  248.118 ±  35.168  us/op
+CekJVMBenchmark.benchEval     3cff44e46e2d4712017a72cd2fe5272270af0f55745fec48b74442fd017df379-spend-0.flat  avgt    3  128.865 ±  19.371  us/op
+CekJVMBenchmark.benchEval     3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-1.flat  avgt    3  243.131 ±  13.209  us/op
+CekJVMBenchmark.benchEval     3e3b0282bf031ff6fc34d7706ecba6c2dfb7676cf53d7d54f5fb9c1c5991753c-spend-2.flat  avgt    3    5.657 ±   0.115  us/op
+CekJVMBenchmark.benchEval     43dfbfbefaa184ed1010ecd05c2f5b96dd29bc062d08bc97f26187a1bd30738f-spend-0.flat  avgt    3    5.468 ±   1.532  us/op
+CekJVMBenchmark.benchEval     4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-0.flat  avgt    3  368.981 ±  46.903  us/op
+CekJVMBenchmark.benchEval     4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-1.flat  avgt    3  271.550 ±   7.502  us/op
+CekJVMBenchmark.benchEval     4d0688efbb6c86bed339d4e32c6d6bac32cd12f7b58a3f05ed6c1946c6abaa7f-spend-3.flat  avgt    3  182.490 ±  77.304  us/op
+CekJVMBenchmark.benchEval     520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-0.flat  avgt    3   14.190 ±   0.638  us/op
+CekJVMBenchmark.benchEval     520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-1.flat  avgt    3   14.174 ±   0.070  us/op
+CekJVMBenchmark.benchEval     520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-2.flat  avgt    3   14.298 ±   3.185  us/op
+CekJVMBenchmark.benchEval     520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-spend-4.flat  avgt    3    4.648 ±   0.178  us/op
+CekJVMBenchmark.benchEval  520e37a2777089921c50a8ff3d15f7742c58dfc5a548555ca1960f372206e602-withdraw-0.flat  avgt    3  798.962 ±  14.137  us/op
+CekJVMBenchmark.benchEval     5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-0.flat  avgt    3  275.444 ± 134.214  us/op
+CekJVMBenchmark.benchEval     5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-spend-1.flat  avgt    3    5.399 ±   0.335  us/op
+CekJVMBenchmark.benchEval  5580e04420083bd288188d7eef5c40398d334a4fba8b066a7f1b91e89c57e478-withdraw-0.flat  avgt    3    7.520 ±   0.228  us/op
+CekJVMBenchmark.benchEval     56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-1.flat  avgt    3   88.031 ±  25.365  us/op
+CekJVMBenchmark.benchEval     56c90a79fb6c5d5fcdfa7306c93f458ce90b97a8d4109b271a0c2d21e987b345-spend-3.flat  avgt    3   32.967 ±   4.976  us/op
+CekJVMBenchmark.benchEval     5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-0.flat  avgt    3    4.758 ±   0.144  us/op
+CekJVMBenchmark.benchEval     5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-spend-2.flat  avgt    3   14.196 ±   3.487  us/op
+CekJVMBenchmark.benchEval  5c86af86bef9773d582ed641789add4c32df3dbd442a2d7a523239006e721928-withdraw-0.flat  avgt    3  341.796 ±   8.566  us/op
+CekJVMBenchmark.benchEval     5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-0.flat  avgt    3   14.175 ±   0.426  us/op
+CekJVMBenchmark.benchEval     5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-spend-1.flat  avgt    3    4.805 ±   1.599  us/op
+CekJVMBenchmark.benchEval  5cf5f0fb43ef1f8664b037e06b8265b51b6857ab2e8c626fc2fa10a4157f9cdb-withdraw-0.flat  avgt    3  354.320 ±  11.094  us/op
+CekJVMBenchmark.benchEval     5e1d902963b3cef77bd9bff968f8f93229853319bc7e606302094a80ac4e8bbc-spend-1.flat  avgt    3    2.420 ±   0.148  us/op
+CekJVMBenchmark.benchEval     7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-0.flat  avgt    3   14.401 ±   4.138  us/op
+CekJVMBenchmark.benchEval     7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-2.flat  avgt    3    4.653 ±   0.288  us/op
+CekJVMBenchmark.benchEval     7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-3.flat  avgt    3   14.173 ±   0.818  us/op
+CekJVMBenchmark.benchEval     7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-spend-4.flat  avgt    3   14.256 ±   0.486  us/op
+CekJVMBenchmark.benchEval  7aad9d758bb8ba5a1a6db2c040863a6fb95a6d48e28f9d0013f00c3c0a9618f8-withdraw-0.flat  avgt    3  787.681 ±  61.631  us/op
+CekJVMBenchmark.benchEval     81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-spend-0.flat  avgt    3   17.781 ±   0.701  us/op
+CekJVMBenchmark.benchEval  81af9388c7fb7f1a557c802069ab2f8cae1b441dc46e3755d98e10c825a672f4-withdraw-0.flat  avgt    3  486.387 ±  39.260  us/op
+CekJVMBenchmark.benchEval     8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-1.flat  avgt    3   14.244 ±   0.480  us/op
+CekJVMBenchmark.benchEval     8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-spend-2.flat  avgt    3    4.570 ±   0.271  us/op
+CekJVMBenchmark.benchEval  8524a1608a92eeb70d670b153789a0344de435bf46ffa21720cae67355d70c08-withdraw-0.flat  avgt    3  349.036 ±  79.889  us/op
+CekJVMBenchmark.benchEval     8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-spend-0.flat  avgt    3    7.922 ±   0.401  us/op
+CekJVMBenchmark.benchEval  8864ea90e54f74150e7f58d4680e9b9a0959ace4d7048a942cd7a2adfb0a3e3d-withdraw-0.flat  avgt    3   94.620 ±  28.139  us/op
+CekJVMBenchmark.benchEval     89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-0.flat  avgt    3    4.617 ±   0.559  us/op
+CekJVMBenchmark.benchEval     89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-spend-1.flat  avgt    3   14.178 ±   1.525  us/op
+CekJVMBenchmark.benchEval  89553182a5487bd6705877584384095e764058416d9561ebd6ae9b7701ed9b01-withdraw-0.flat  avgt    3  345.862 ± 142.970  us/op
+CekJVMBenchmark.benchEval     8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-1.flat  avgt    3  292.339 ±  48.644  us/op
+CekJVMBenchmark.benchEval     8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-spend-2.flat  avgt    3    5.403 ±   0.594  us/op
+CekJVMBenchmark.benchEval  8d8b269e8998bbc54b0a770089ee9f36bf5a48eff7c1cdc7c92872b928c0d7c8-withdraw-0.flat  avgt    3    8.561 ±   1.972  us/op
+CekJVMBenchmark.benchEval     90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-0.flat  avgt    3   14.096 ±   1.961  us/op
+CekJVMBenchmark.benchEval     90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-1.flat  avgt    3   14.181 ±   1.145  us/op
+CekJVMBenchmark.benchEval     90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-2.flat  avgt    3    4.738 ±   1.583  us/op
+CekJVMBenchmark.benchEval     90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-spend-3.flat  avgt    3   14.400 ±   2.266  us/op
+CekJVMBenchmark.benchEval  90cb5b2794405aa739fd72c7d9807423a74d5c83bb94c6d22df53b473d7b0f9f-withdraw-0.flat  avgt    3  779.850 ±  31.435  us/op
+CekJVMBenchmark.benchEval     9821e1defa09d0e9407e4ce6622ead240125df3df75fba63539c55afd841d6f8-spend-1.flat  avgt    3    2.454 ±   0.685  us/op
+CekJVMBenchmark.benchEval     9b456b77cfc279bd3d80822b553952720e452fddc05c47cac387f1d4f6da6700-spend-1.flat  avgt    3    2.485 ±   0.171  us/op
+CekJVMBenchmark.benchEval     9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-spend-0.flat  avgt    3   18.173 ±   1.247  us/op
+CekJVMBenchmark.benchEval  9d61863e3a770cc83ec05bccd87b25c28eba22f423a0a63acbeea17fa23e5499-withdraw-0.flat  avgt    3  402.218 ± 135.174  us/op
+CekJVMBenchmark.benchEval     a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-0.flat  avgt    3   14.471 ±   2.556  us/op
+CekJVMBenchmark.benchEval     a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-spend-2.flat  avgt    3    4.779 ±   0.626  us/op
+CekJVMBenchmark.benchEval  a640b437d8b74eb832e1eb42b537419ef29ae4a7f027781817810ab3891217cf-withdraw-0.flat  avgt    3  347.057 ± 124.218  us/op
+CekJVMBenchmark.benchEval     a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-0.flat  avgt    3    4.684 ±   0.524  us/op
+CekJVMBenchmark.benchEval     a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-1.flat  avgt    3   14.362 ±   3.860  us/op
+CekJVMBenchmark.benchEval     a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-spend-3.flat  avgt    3    4.742 ±   0.601  us/op
+CekJVMBenchmark.benchEval  a9a1c75415a0b94d888b9de41a54e1937dfdccb3be31edf48b776d4832aa28b4-withdraw-0.flat  avgt    3  445.678 ± 176.049  us/op
+CekJVMBenchmark.benchEval     b045c8789a4d7d250c7971e12d4bd0a7e423015e18489e91b1d42967c0c1aea6-spend-0.flat  avgt    3  144.196 ±   9.741  us/op
+CekJVMBenchmark.benchEval     beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-1.flat  avgt    3   42.626 ±   0.744  us/op
+CekJVMBenchmark.benchEval     beaa9d1683d7bdde24a920f2561b0b9dbe90b652c18b3e59154cfd222c5f696f-spend-3.flat  avgt    3   88.644 ±   5.127  us/op
+CekJVMBenchmark.benchEval      c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-0.flat  avgt    3   26.350 ±   1.354  us/op
+CekJVMBenchmark.benchEval      c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-mint-1.flat  avgt    3  100.212 ±  12.078  us/op
+CekJVMBenchmark.benchEval     c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-0.flat  avgt    3  621.033 ± 150.220  us/op
+CekJVMBenchmark.benchEval     c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-2.flat  avgt    3  546.771 ± 153.403  us/op
+CekJVMBenchmark.benchEval     c02bca582fd48df4c2fa59247fccb5af4ae236e6e843c8e0a65988e03de16e31-spend-3.flat  avgt    3  130.563 ±  16.556  us/op
+CekJVMBenchmark.benchEval     c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-0.flat  avgt    3    4.742 ±   0.545  us/op
+CekJVMBenchmark.benchEval     c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-1.flat  avgt    3    4.804 ±   1.567  us/op
+CekJVMBenchmark.benchEval     c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-2.flat  avgt    3   14.244 ±   0.614  us/op
+CekJVMBenchmark.benchEval     c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-spend-4.flat  avgt    3    4.719 ±   1.050  us/op
+CekJVMBenchmark.benchEval  c0e22f7175c8d0cb4e309ecfb533bd6bf47461016dfd16667ac640be355565de-withdraw-0.flat  avgt    3  529.508 ± 153.947  us/op
+CekJVMBenchmark.benchEval     c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-2.flat  avgt    3   58.490 ±   6.852  us/op
+CekJVMBenchmark.benchEval     c6aa9ec93c2e4fe6396240b1fae8ed4a1e5960403af40ae1d52d0753beced05c-spend-3.flat  avgt    3  742.840 ±  39.047  us/op
+CekJVMBenchmark.benchEval     d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-spend-2.flat  avgt    3   22.281 ±  11.945  us/op
+CekJVMBenchmark.benchEval  d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-0.flat  avgt    3   18.610 ±   0.365  us/op
+CekJVMBenchmark.benchEval  d07abba71f61a3da474a8559df90d5403498c99d3bad640e4e413e97adbf5f45-withdraw-1.flat  avgt    3  445.228 ± 136.438  us/op
+CekJVMBenchmark.benchEval     dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-0.flat  avgt    3   14.439 ±   6.282  us/op
+CekJVMBenchmark.benchEval     dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-spend-1.flat  avgt    3    4.697 ±   0.473  us/op
+CekJVMBenchmark.benchEval  dfcf1fe2a0bca423b0e7260a24922c0437785c894ecb27fef5587c2d4d5f1227-withdraw-0.flat  avgt    3  348.819 ±  15.555  us/op
+CekJVMBenchmark.benchEval     e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-0.flat  avgt    3    4.719 ±   1.187  us/op
+CekJVMBenchmark.benchEval     e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-spend-2.flat  avgt    3   14.266 ±   0.829  us/op
+CekJVMBenchmark.benchEval  e03d515e7ff1e5754c4545babdecf3ef754e1b787db0f03cfede7e3dc2d6b826-withdraw-0.flat  avgt    3  348.914 ±  82.587  us/op
+CekJVMBenchmark.benchEval     e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-0.flat  avgt    3    5.687 ±   1.675  us/op
+CekJVMBenchmark.benchEval     e2fbfa2be7dc3f978d4131f60a99085b888b8b7a2123d41400dc4697d6a84df7-spend-1.flat  avgt    3  247.063 ±  18.482  us/op
+CekJVMBenchmark.benchEval     f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-0.flat  avgt    3    5.445 ±   0.595  us/op
+CekJVMBenchmark.benchEval     f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-spend-2.flat  avgt    3  293.422 ±  84.113  us/op
+CekJVMBenchmark.benchEval  f401f24221c086d2b5cac02a40dc568b40cdec2acc38326c0204db4958c1e57e-withdraw-0.flat  avgt    3    8.411 ±   0.314  us/op
+CekJVMBenchmark.benchEval     f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-1.flat  avgt    3   14.316 ±   1.512  us/op
+CekJVMBenchmark.benchEval     f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-spend-2.flat  avgt    3    4.669 ±   0.474  us/op
+CekJVMBenchmark.benchEval  f72cc6d135256d2dcb98b13d5ea222ca234bdae2b3540e446e1331cc50660edd-withdraw-0.flat  avgt    3  342.076 ±  26.463  us/op
+
+Benchmark result is saved to /results/2026-12-31/scalus-cek-eval-jmh.csv
+[[32msuccess[0m] Total time: 2122 s (0:35:22.0), completed Dec 31, 2026, 6:26:39 AM
+[0J
